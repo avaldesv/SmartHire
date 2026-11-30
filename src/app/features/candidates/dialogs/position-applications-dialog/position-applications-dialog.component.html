@@ -4,29 +4,31 @@
   } @else if (rows.length === 0) {
     <p class="empty-msg">{{ labels.empty }}</p>
   } @else {
-    <div class="applications-toolbar">
-      <button
-        mat-stroked-button
-        color="primary"
-        type="button"
-        (click)="bulkPreselect()"
-        [disabled]="!canEditSelection || bulkPreselecting || selectedPreselectableCount === 0"
-      >
-        <mat-icon>how_to_reg</mat-icon>
-        {{ labels.bulkPreselect }} ({{ selectedPreselectableCount }})
-      </button>
-      @if (isHomeContext) {
+    @if (canEditSelection) {
+      <div class="applications-toolbar">
         <button
           mat-stroked-button
+          color="primary"
           type="button"
-          (click)="bulkUnpreselect()"
-          [disabled]="!canEditSelection || bulkUnpreselecting || selectedUnpreselectableCount === 0"
+          (click)="bulkPreselect()"
+          [disabled]="bulkPreselecting || selectedPreselectableCount === 0"
         >
-          <mat-icon>person_remove</mat-icon>
-          {{ labels.bulkUnpreselect }} ({{ selectedUnpreselectableCount }})
+          <mat-icon>how_to_reg</mat-icon>
+          {{ labels.bulkPreselect }} ({{ selectedPreselectableCount }})
         </button>
-      }
-    </div>
+        @if (isHomeContext) {
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="bulkUnpreselect()"
+            [disabled]="bulkUnpreselecting || selectedUnpreselectableCount === 0"
+          >
+            <mat-icon>person_remove</mat-icon>
+            {{ labels.bulkUnpreselect }} ({{ selectedUnpreselectableCount }})
+          </button>
+        }
+      </div>
+    }
     <div class="sh-table-wrap">
       <table
         mat-table
@@ -166,7 +168,7 @@
                     <span>{{ labels.downloadCv }}</span>
                   </button>
                 }
-                @if (canReadSelection && !isHomeContext) {
+                @if (canEditSelection && !isHomeContext) {
                   <button mat-menu-item type="button" (click)="openGenerateDocuments(row)">
                     <mat-icon>description</mat-icon>
                     <span>{{ labels.generateDocuments }}</span>

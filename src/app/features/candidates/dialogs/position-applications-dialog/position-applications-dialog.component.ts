@@ -232,24 +232,22 @@ export class PositionApplicationsDialogComponent implements OnInit {
   }
 
   get columns(): string[] {
-    const cols = [
-      'select',
-      'candidate',
-      'email',
-      'status',
-      'source',
-      'compatibility',
-      'createdAt',
-    ];
+    const cols: string[] = [];
+    if (this.canEditSelection) {
+      cols.push('select');
+    }
+    cols.push('candidate', 'email', 'status', 'source', 'compatibility', 'createdAt');
     if (!this.isHomeContext) {
-      cols.push('contact', 'evaluation', 'appointment');
+      if (this.canEditSelection) {
+        cols.push('contact');
+      }
+      cols.push('evaluation');
+      if (this.canEditSelection) {
+        cols.push('appointment');
+      }
     }
     cols.push('actions');
     return cols;
-  }
-
-  get canReadSelection(): boolean {
-    return this.permission.hasAuthority(AppPermissions.SELECTION_READ);
   }
 
   get canReadCandidate(): boolean {
@@ -263,7 +261,7 @@ export class PositionApplicationsDialogComponent implements OnInit {
   hasRowActions(row: CandidateApplicationListItem): boolean {
     return (
       this.canReadCandidate ||
-      (this.canReadSelection && !this.isHomeContext) ||
+      (this.canEditSelection && !this.isHomeContext) ||
       this.canPreselect(row) ||
       this.canUnpreselect(row)
     );
@@ -620,7 +618,7 @@ export class PositionApplicationsDialogComponent implements OnInit {
   }
 
   openGenerateDocuments(row: CandidateApplicationListItem): void {
-    if (!this.canReadSelection) {
+    if (!this.canEditSelection || this.isHomeContext) {
       return;
     }
     this.dialog.open<GenerateDocumentDialogComponent, GenerateDocumentDialogData>(

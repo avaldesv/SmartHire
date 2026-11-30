@@ -13,7 +13,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSlideToggle, MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { AppPermissions } from '../../../core/auth/app-permissions';
 import { FeedbackDialogService } from '../../../core/feedback/feedback-dialog.service';
+import { PermissionService } from '../../../core/services/permission.service';
 import { debounceTime } from 'rxjs';
 import {
   CANDIDATES_LIST_COL_ACTIVE,
@@ -46,8 +48,6 @@ import {
   CANDIDATE_NOTES_TOOLTIP_HAS,
   CANDIDATE_NOTES_TOOLTIP_NONE,
 } from '../../../core/i18n/candidate-notes-labels';
-import { AppPermissions } from '../../../core/auth/app-permissions';
-import { PermissionService } from '../../../core/services/permission.service';
 import {
   CandidateChangeLogDialogComponent,
   candidateChangeLogDialogConfig,
@@ -130,6 +130,14 @@ export class CandidatesListComponent implements OnInit {
 
   readonly searchForm = this.fb.nonNullable.group({ search: [''] });
   readonly columns = ['id', 'firstName', 'lastName', 'email', 'phone', 'city', 'source', 'active', 'createdAt', 'blockStatus', 'actions'];
+
+  canCreate(): boolean {
+    return this.permissions.hasAuthority(AppPermissions.CANDIDATE_CREATE);
+  }
+
+  canEdit(): boolean {
+    return this.permissions.hasAuthority(AppPermissions.CANDIDATE_EDIT);
+  }
 
   ngOnInit(): void {
     this.load();

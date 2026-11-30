@@ -459,6 +459,9 @@ export class CandidateDocumentsDialogComponent implements OnInit, OnDestroy {
   }
 
   onValidateAction(row: CandidateDocumentListItem): void {
+    if (!this.canUploadDocuments) {
+      return;
+    }
     if (this.isValidationValidated(row)) {
       this.markNotValidated(row);
       return;
@@ -517,7 +520,7 @@ export class CandidateDocumentsDialogComponent implements OnInit, OnDestroy {
   }
 
   uploadDocument(documentTypeId: number, file: File): void {
-    if (this.uploadingTypeId != null) {
+    if (!this.canUploadDocuments || this.uploadingTypeId != null) {
       return;
     }
     this.uploadingTypeId = documentTypeId;
@@ -537,14 +540,14 @@ export class CandidateDocumentsDialogComponent implements OnInit, OnDestroy {
   }
 
   markValidated(row: CandidateDocumentListItem): void {
-    if (!row.id) {
+    if (!this.canUploadDocuments || !row.id) {
       return;
     }
     this.saveValidation(row, true);
   }
 
   markNotValidated(row: CandidateDocumentListItem): void {
-    if (!row.id) {
+    if (!this.canUploadDocuments || !row.id) {
       return;
     }
     this.dialog
@@ -566,7 +569,7 @@ export class CandidateDocumentsDialogComponent implements OnInit, OnDestroy {
   }
 
   private saveValidation(row: CandidateDocumentListItem, isValidated: boolean, rejectionReason?: string): void {
-    if (this.saving || !row.id) {
+    if (!this.canUploadDocuments || this.saving || !row.id) {
       return;
     }
     this.saving = true;

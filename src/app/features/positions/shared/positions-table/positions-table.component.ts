@@ -37,6 +37,7 @@ import {
   POSITIONS_ACTION_DUPLICATE,
   POSITIONS_ACTION_EXECUTE_CANCELLATION,
   POSITIONS_ACTION_GENERATE_PUBLICATION,
+  POSITIONS_ACTION_GO_PRESELECTION,
   POSITIONS_ACTION_GO_SELECTION_ARIA,
   POSITIONS_ACTION_HISTORY,
   POSITIONS_ACTION_MORE_ARIA,
@@ -350,6 +351,7 @@ export class PositionsTableComponent implements OnInit {
   readonly actionExcelBulk = EXCEL_BULK_ACTION;
   readonly actionHistoricReassign = HISTORIC_REASSIGN_ACTION;
   readonly actionEvaluatestBattery = EVALUATEST_BATTERY_MENU;
+  readonly actionGoPreselection = POSITIONS_ACTION_GO_PRESELECTION;
   readonly goSelectionAria = POSITIONS_ACTION_GO_SELECTION_ARIA;
   readonly goSelectionTooltip = POSITIONS_ACTION_GO_SELECTION_ARIA;
   readonly moreActionsAria = POSITIONS_ACTION_MORE_ARIA;
@@ -486,6 +488,28 @@ export class PositionsTableComponent implements OnInit {
 
   canEdit(): boolean {
     return this.isTenantAdmin() || this.permissions.hasAuthority(AppPermissions.REQUISITION_EDIT);
+  }
+
+  canCreate(): boolean {
+    return this.isTenantAdmin() || this.permissions.hasAuthority(AppPermissions.REQUISITION_CREATE);
+  }
+
+  /** Opens gestión IA / preselección. Read is enough to consult; writes stay behind SELECTION_EDIT. */
+  canOpenSelection(): boolean {
+    return this.isTenantAdmin() || this.permissions.hasAuthority(AppPermissions.SELECTION_READ);
+  }
+
+  /** Changes application status (pool, historic reassign). */
+  canEditSelection(): boolean {
+    return this.isTenantAdmin() || this.permissions.hasAuthority(AppPermissions.SELECTION_EDIT);
+  }
+
+  /** Creates candidates or applications from files. */
+  canImportCandidates(): boolean {
+    return (
+      this.isTenantAdmin() ||
+      this.permissions.hasAny([AppPermissions.SELECTION_EDIT, AppPermissions.CANDIDATE_CREATE])
+    );
   }
 
   canUpdateEvaluatestBattery(row: PositionListItem): boolean {
@@ -1016,6 +1040,9 @@ export class PositionsTableComponent implements OnInit {
   }
 
   openNewRequisition(): void {
+    if (!this.canCreate()) {
+      return;
+    }
     this.dialog
       .open(RequisitionScopeDialogComponent, {
         ...catalogDialogConfig('720px'),
@@ -1112,6 +1139,9 @@ export class PositionsTableComponent implements OnInit {
   }
 
   duplicatePosition(row: PositionListItem): void {
+    if (!this.canCreate()) {
+      return;
+    }
     const positionName = buildDuplicatedPositionName(row.name);
     this.positionService.duplicate(row.id, positionName).subscribe({
       next: (res) => {
@@ -1126,6 +1156,9 @@ export class PositionsTableComponent implements OnInit {
   }
 
   publishOnPortal(row: PositionListItem): void {
+    if (!this.canEdit() || this.isRowTerminal(row.status)) {
+      return;
+    }
     this.feedback
       .confirm({
         title: FEEDBACK_GENERIC_WARNING_TITLE,
@@ -1378,6 +1411,9 @@ export class PositionsTableComponent implements OnInit {
   }
 
   openPoolDialog(row: PositionListItem): void {
+    if (!this.canEditSelection()) {
+      return;
+    }
     const ref = this.dialog.open<CandidatePoolDialogComponent, CandidatePoolDialogData>(
       CandidatePoolDialogComponent,
       {
@@ -1416,7 +1452,7 @@ export class PositionsTableComponent implements OnInit {
   }
 
   generatePublication(row: PositionListItem): void {
-    if (row.status !== 'PUBLISHED') {
+    if (!this.canEdit() || row.status !== 'PUBLISHED') {
       return;
     }
     if (row.contactEmail && row.contactPhone) {
@@ -1434,6 +1470,9 @@ export class PositionsTableComponent implements OnInit {
   }
 
   openCvBulkUpload(row: PositionListItem): void {
+    if (!this.canImportCandidates()) {
+      return;
+    }
     this.dialog
       .open(CvBulkUploadDialogComponent, {
         ...catalogDialogConfig('560px'),
@@ -1449,6 +1488,9 @@ export class PositionsTableComponent implements OnInit {
   }
 
   openHistoricReassign(row: PositionListItem): void {
+    if (!this.canEditSelection()) {
+      return;
+    }
     this.dialog.open(HistoricReassignDialogComponent, {
       ...catalogDialogConfig('96vw', {
         maxWidth: '98vw',
@@ -1461,6 +1503,9 @@ export class PositionsTableComponent implements OnInit {
   }
 
   openExcelBulkUpload(row: PositionListItem): void {
+    if (!this.canImportCandidates()) {
+      return;
+    }
     this.dialog
       .open(ExcelBulkUploadDialogComponent, {
         ...catalogDialogConfig('920px', { maxWidth: '96vw' }),

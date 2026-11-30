@@ -9,6 +9,8 @@ import {
   CANDIDATE_PROFILE_EMERGENCY,
   CANDIDATE_PROFILE_SUBTITLE,
 } from '../../../core/i18n/candidate-profile-labels';
+import { AppPermissions } from '../../../core/auth/app-permissions';
+import { PermissionService } from '../../../core/services/permission.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { CandidateProfileViewComponent } from './candidate-profile-view.component';
 
@@ -21,6 +23,7 @@ import { CandidateProfileViewComponent } from './candidate-profile-view.componen
 })
 export class CandidateProfileComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
+  private readonly permission = inject(PermissionService);
 
   readonly labels = {
     subtitle: CANDIDATE_PROFILE_SUBTITLE,
@@ -29,6 +32,10 @@ export class CandidateProfileComponent implements OnInit {
     beneficiaries: CANDIDATE_PROFILE_BENEFICIARIES,
     emergency: CANDIDATE_PROFILE_EMERGENCY,
   };
+
+  get canEditCandidate(): boolean {
+    return this.permission.hasAuthority(AppPermissions.CANDIDATE_EDIT);
+  }
 
   candidateId = 0;
   candidateName = '';

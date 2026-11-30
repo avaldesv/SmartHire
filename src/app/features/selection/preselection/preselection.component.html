@@ -2,77 +2,81 @@
   <div class="loading-wrap"><mat-spinner diameter="36" /></div>
 } @else {
   <div class="sh-toolbar-actions">
-    <button mat-stroked-button (click)="openPoolDialog()"><mat-icon>person_add</mat-icon> {{ labels.addFromPool }}</button>
+    @if (canEditSelection) {
+      <button mat-stroked-button (click)="openPoolDialog()"><mat-icon>person_add</mat-icon> {{ labels.addFromPool }}</button>
+    }
     <button mat-stroked-button (click)="openApplicationsDialog()"><mat-icon>groups</mat-icon> {{ labels.viewApplicants }}</button>
-    <span class="toolbar-divider"></span>
-    <button
-      mat-stroked-button
-      color="primary"
-      (click)="bulkSelect()"
-      [disabled]="bulkLoading || selectedCount === 0"
-    >
-      <mat-icon>check_circle</mat-icon> {{ labels.bulkMarkSelected }} ({{ selectedCount }})
-    </button>
-    <button mat-stroked-button (click)="bulkDeselect()" [disabled]="bulkLoading || selectedCount === 0">
-      <mat-icon>remove_circle_outline</mat-icon> {{ labels.bulkRelease }} ({{ selectedCount }})
-    </button>
-    <button mat-stroked-button color="warn" (click)="releaseAll()" [disabled]="bulkLoading">
-      <mat-icon>clear_all</mat-icon> {{ labels.bulkReleaseAll }}
-    </button>
-    <span class="toolbar-divider"></span>
-    <button
-      mat-stroked-button
-      (click)="bulkContactSelectedCandidates()"
-      [disabled]="bulkLoading || selectedCount === 0 || !canEditSelection"
-    >
-      <mat-icon>phone</mat-icon> {{ labels.bulkContact }} ({{ selectedCount }})
-    </button>
-    <button
-      mat-stroked-button
-      (click)="bulkSendInterviewAppointments()"
-      [disabled]="bulkLoading || selectedCount === 0 || !canEditSelection"
-    >
-      <mat-icon>event</mat-icon> {{ labels.bulkAppointment }} ({{ selectedCount }})
-    </button>
-    @if (showWhatsappSurveyColumn) {
+    @if (canEditSelection) {
+      <span class="toolbar-divider"></span>
       <button
         mat-stroked-button
-        (click)="bulkSendWhatsappSurvey()"
+        color="primary"
+        (click)="bulkSelect()"
         [disabled]="bulkLoading || selectedCount === 0"
       >
-        <mat-icon>forum</mat-icon> {{ labels.bulkWhatsappSurvey }} ({{ selectedCount }})
+        <mat-icon>check_circle</mat-icon> {{ labels.bulkMarkSelected }} ({{ selectedCount }})
       </button>
-    }
-    <span class="toolbar-divider"></span>
-    <button mat-stroked-button (click)="action(labels.sendSmart)"><mat-icon>send</mat-icon> {{ labels.sendSmart }}</button>
-    @if (hasDocumentRequirements) {
+      <button mat-stroked-button (click)="bulkDeselect()" [disabled]="bulkLoading || selectedCount === 0">
+        <mat-icon>remove_circle_outline</mat-icon> {{ labels.bulkRelease }} ({{ selectedCount }})
+      </button>
+      <button mat-stroked-button color="warn" (click)="releaseAll()" [disabled]="bulkLoading">
+        <mat-icon>clear_all</mat-icon> {{ labels.bulkReleaseAll }}
+      </button>
+      <span class="toolbar-divider"></span>
       <button
         mat-stroked-button
-        (click)="bulkRequestDocumentsSelected()"
-        [disabled]="bulkLoading || selectedCount === 0 || !canEditSelection"
-        [matTooltip]="labels.requestDocuments"
+        (click)="bulkContactSelectedCandidates()"
+        [disabled]="bulkLoading || selectedCount === 0"
       >
-        <mat-icon>description</mat-icon> {{ labels.requestDocuments }}
+        <mat-icon>phone</mat-icon> {{ labels.bulkContact }} ({{ selectedCount }})
       </button>
-    }
-    @if (evaluatestEnabled) {
       <button
         mat-stroked-button
-        (click)="bulkInviteEvaluatestSelected()"
-        [disabled]="bulkLoading || selectedCount === 0 || !canEditSelection"
-        [matTooltip]="labels.bulkInviteEvaluatest"
+        (click)="bulkSendInterviewAppointments()"
+        [disabled]="bulkLoading || selectedCount === 0"
       >
-        <mat-icon>quiz</mat-icon> {{ labels.bulkInviteEvaluatest }}
+        <mat-icon>event</mat-icon> {{ labels.bulkAppointment }} ({{ selectedCount }})
+      </button>
+      @if (showWhatsappSurveyColumn) {
+        <button
+          mat-stroked-button
+          (click)="bulkSendWhatsappSurvey()"
+          [disabled]="bulkLoading || selectedCount === 0"
+        >
+          <mat-icon>forum</mat-icon> {{ labels.bulkWhatsappSurvey }} ({{ selectedCount }})
+        </button>
+      }
+      <span class="toolbar-divider"></span>
+      <button mat-stroked-button (click)="action(labels.sendSmart)"><mat-icon>send</mat-icon> {{ labels.sendSmart }}</button>
+      @if (hasDocumentRequirements) {
+        <button
+          mat-stroked-button
+          (click)="bulkRequestDocumentsSelected()"
+          [disabled]="bulkLoading || selectedCount === 0"
+          [matTooltip]="labels.requestDocuments"
+        >
+          <mat-icon>description</mat-icon> {{ labels.requestDocuments }}
+        </button>
+      }
+      @if (evaluatestEnabled) {
+        <button
+          mat-stroked-button
+          (click)="bulkInviteEvaluatestSelected()"
+          [disabled]="bulkLoading || selectedCount === 0"
+          [matTooltip]="labels.bulkInviteEvaluatest"
+        >
+          <mat-icon>quiz</mat-icon> {{ labels.bulkInviteEvaluatest }}
+        </button>
+      }
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="bulkChangeStage()"
+        [disabled]="bulkLoading || selectedCount === 0"
+      >
+        <mat-icon>swap_horiz</mat-icon> {{ labels.changeStage }} ({{ selectedCount }})
       </button>
     }
-    <button
-      mat-flat-button
-      color="primary"
-      (click)="bulkChangeStage()"
-      [disabled]="bulkLoading || selectedCount === 0 || !canEditSelection"
-    >
-      <mat-icon>swap_horiz</mat-icon> {{ labels.changeStage }} ({{ selectedCount }})
-    </button>
   </div>
 
   <div class="sh-card sh-table-wrap">
