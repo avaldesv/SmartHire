@@ -143,7 +143,9 @@ export class CandidateNotesDialogComponent implements OnInit {
   readonly columns = ['createdAt', 'userDisplayName', 'scope', 'noteText', 'actions'];
   readonly listColumns = this.canEdit ? this.columns : this.columns.filter((c) => c !== 'actions');
 
-  loading = true;
+  /** True until the first notes fetch finishes — avoids empty/list flash. */
+  initialLoading = true;
+  refreshing = false;
   saving = false;
   deletingId: number | null = null;
   rows: CandidateNoteItem[] = [];
@@ -170,34 +172,42 @@ export class CandidateNotesDialogComponent implements OnInit {
   }
 
   private loadInitial(): void {
-    this.loading = true;
+    this.initialLoading = true;
     this.candidateApi.listNotes(this.data.candidateId, this.pageIndex, this.pageSize).subscribe({
       next: (res) => {
         this.applyListResult(res.items, res.total);
-        this.loading = false;
         if (res.total === 0 && this.canEdit) {
           this.openedDirectToAdd = true;
           this.view = 'form';
           this.editingNoteId = null;
           this.noteForm.reset({ noteText: '', associateToPosition: true });
+        } else {
+          this.view = 'list';
         }
+        // Reveal content only after notes are loaded and view is decided.
+        this.initialLoading = false;
       },
       error: (err) => {
-        this.loading = false;
+        this.view = 'list';
+        this.initialLoading = false;
         this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_LOAD_ERROR });
       },
     });
   }
 
-  load(): void {
-    this.loading = true;
+  load(options?: { revealList?: boolean }): void {
+    this.refreshing = true;
     this.candidateApi.listNotes(this.data.candidateId, this.pageIndex, this.pageSize).subscribe({
       next: (res) => {
         this.applyListResult(res.items, res.total);
-        this.loading = false;
+        if (options?.revealList) {
+          this.view = 'list';
+          this.editingNoteId = null;
+        }
+        this.refreshing = false;
       },
       error: (err) => {
-        this.loading = false;
+        this.refreshing = false;
         this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_LOAD_ERROR });
       },
     });
@@ -284,8 +294,7 @@ export class CandidateNotesDialogComponent implements OnInit {
             this.openedDirectToAdd = false;
             this.feedback.showSuccess(CANDIDATE_NOTES_CREATE_SUCCESS);
             this.pageIndex = 0;
-            this.view = 'list';
-            this.load();
+            this.load({ revealList: true });
           },
           error: (err) => {
             onDone();
@@ -299,9 +308,7 @@ export class CandidateNotesDialogComponent implements OnInit {
       next: () => {
         onDone();
         this.feedback.showSuccess(CANDIDATE_NOTES_UPDATE_SUCCESS);
-        this.view = 'list';
-        this.editingNoteId = null;
-        this.load();
+        this.load({ revealList: true });
       },
       error: (err) => {
         onDone();
