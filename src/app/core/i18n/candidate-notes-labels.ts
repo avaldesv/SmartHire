@@ -1,6 +1,7 @@
 export const CANDIDATE_NOTES_TITLE = $localize`:@@candidates.notes.title:Notas del candidato`;
 export const CANDIDATE_NOTES_TOOLTIP_HAS = $localize`:@@candidates.notes.tooltip.has:Ver notas del candidato`;
 export const CANDIDATE_NOTES_TOOLTIP_NONE = $localize`:@@candidates.notes.tooltip.none:Agregar nota al candidato`;
+export const CANDIDATE_NOTES_TOOLTIP_POSITION = $localize`:@@candidates.notes.tooltip.position:Ver notas de esta requisición`;
 export const CANDIDATE_NOTES_COL_DATE = $localize`:@@candidates.notes.col.date:Fecha y hora`;
 export const CANDIDATE_NOTES_COL_USER = $localize`:@@candidates.notes.col.user:Usuario`;
 export const CANDIDATE_NOTES_COL_SCOPE = $localize`:@@candidates.notes.col.scope:Alcance`;

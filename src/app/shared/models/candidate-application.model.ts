@@ -27,6 +27,10 @@ export interface CandidateApplicationListItem {
   evaluatestInvited?: boolean | null;
   evaluatestCompleted?: boolean | null;
   evaluatestReminderExhausted?: boolean | null;
+  /** True when the candidate has at least one recruiter note (tenant scope). */
+  hasNotes?: boolean;
+  /** True when the candidate has a note scoped to this row's position. */
+  hasNotesForPosition?: boolean;
 }
 
 export interface ListCandidateApplicationsRequest {

@@ -1,44 +1,4 @@
+@use '../../../shared/styles/candidate-notes-icon';
+
 .search-field { min-width: 280px; flex: 1; }
 .loading-wrap { display: flex; justify-content: center; padding: 48px; }
-
-.name-notes-cell {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  min-width: 0;
-}
-
-.name-notes-cell__name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.candidate-notes-icon {
-  flex-shrink: 0;
-
-  &--empty mat-icon {
-    color: #64748b;
-    border: 1px solid #94a3b8;
-    border-radius: 4px;
-    box-sizing: content-box;
-    padding: 2px;
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-  }
-
-  &--has mat-icon {
-    color: #a16207;
-    background: #fef9c3;
-    border: 1px solid #eab308;
-    border-radius: 4px;
-    box-sizing: content-box;
-    padding: 2px;
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-  }
-}
