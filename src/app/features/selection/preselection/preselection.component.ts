@@ -109,7 +109,9 @@ import {
   PRESELECTION_BULK_REQUEST_DOCS_PARTIAL,
   PRESELECTION_BULK_REQUEST_DOCS_SUCCESS,
   PRESELECTION_ROW_ACTIONS_ARIA,
+  PRESELECTION_ROW_ADD_NOTE,
   PRESELECTION_ROW_DESELECT_SUCCESS,
+  PRESELECTION_ROW_VIEW_NOTES,
   PRESELECTION_SMART_SEND_ERROR,
   PRESELECTION_STUDIES_ALREADY_VALIDATED,
   PRESELECTION_STUDIES_VALIDATE_ERROR,
@@ -875,12 +877,21 @@ export class PreselectionComponent implements OnInit {
   }
 
   rowVisibleActions(row: PreselectionCandidate): PreselectionRowAction[] {
-    return this.visibleRowActions().filter((action) => {
-      if (action.id === 'inviteEvaluatest') {
-        return this.evaluatestEnabled;
-      }
-      return true;
-    });
+    return this.visibleRowActions()
+      .filter((action) => {
+        if (action.id === 'inviteEvaluatest') {
+          return this.evaluatestEnabled;
+        }
+        return true;
+      })
+      .map((action) =>
+        action.id === 'viewNotes'
+          ? {
+              ...action,
+              label: row.hasNotes === true ? PRESELECTION_ROW_VIEW_NOTES : PRESELECTION_ROW_ADD_NOTE,
+            }
+          : action,
+      );
   }
 
   contactQuestionnaire(row: PreselectionCandidate): void {
@@ -1333,6 +1344,14 @@ export class PreselectionComponent implements OnInit {
       this.openCandidateDocuments(row);
       return;
     }
+    if (actionId === 'viewNotifications') {
+      this.openApplicationNotificationsDialog(row);
+      return;
+    }
+    if (actionId === 'viewNotes') {
+      this.openNotes(row);
+      return;
+    }
     if (actionId === 'validateInfo') {
       this.validateApplicationInfo(row);
       return;
@@ -1351,10 +1370,6 @@ export class PreselectionComponent implements OnInit {
     }
     if (actionId === 'generateDocument') {
       this.openGenerateDocumentDialog(row);
-      return;
-    }
-    if (actionId === 'viewNotifications') {
-      this.openApplicationNotificationsDialog(row);
       return;
     }
     if (actionId === 'notifyQuestionnaire') {
