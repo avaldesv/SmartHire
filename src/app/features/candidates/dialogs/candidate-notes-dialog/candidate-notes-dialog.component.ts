@@ -73,7 +73,8 @@ export function candidateNotesDialogConfig(
   data: CandidateNotesDialogData,
   extra: MatDialogConfig = {},
 ): MatDialogConfig<CandidateNotesDialogData> {
-  return catalogDialogConfig('900px', { data, ...extra }) as MatDialogConfig<CandidateNotesDialogData>;
+  // Former 900px + 40% → extra width reserved for the Nota column.
+  return catalogDialogConfig('1260px', { data, ...extra }) as MatDialogConfig<CandidateNotesDialogData>;
 }
 
 @Component({
