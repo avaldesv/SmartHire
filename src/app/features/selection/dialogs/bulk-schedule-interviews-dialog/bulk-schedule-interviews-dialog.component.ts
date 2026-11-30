@@ -5,7 +5,9 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
+import { AppPermissions } from '../../../../core/auth/app-permissions';
 import { FeedbackDialogService } from '../../../../core/feedback/feedback-dialog.service';
+import { PermissionService } from '../../../../core/services/permission.service';
 import {
   INTERVIEW_CAL_CANCEL,
   INTERVIEW_CAL_TAB_IN_PERSON,
@@ -118,6 +120,7 @@ export class BulkScheduleInterviewsDialogComponent {
   private readonly fb = inject(FormBuilder);
   private readonly api = inject(InterviewCalendarApiService);
   private readonly feedback = inject(FeedbackDialogService);
+  private readonly permission = inject(PermissionService);
 
   readonly title = PRESELECTION_BULK_APPOINTMENT_TITLE;
   readonly hint = PRESELECTION_BULK_APPOINTMENT_HINT;
@@ -134,7 +137,12 @@ export class BulkScheduleInterviewsDialogComponent {
   });
 
   confirm(): void {
-    if (this.form.invalid || this.processing || !this.data.candidates.length) {
+    if (
+      !this.permission.hasAuthority(AppPermissions.SELECTION_EDIT) ||
+      this.form.invalid ||
+      this.processing ||
+      !this.data.candidates.length
+    ) {
       return;
     }
     const modality = this.form.controls.modality.value;

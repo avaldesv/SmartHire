@@ -61,7 +61,7 @@
 
   <div shModalActions>
     <button mat-stroked-button type="button" (click)="close()" [disabled]="submitting">Cancelar</button>
-    <button mat-flat-button color="primary" type="button" (click)="submit()" [disabled]="submitting || selectedCount === 0">
+    <button mat-flat-button color="primary" type="button" (click)="submit()" [disabled]="!canApplyFromPool || submitting || selectedCount === 0">
       @if (submitting) {
         <mat-spinner diameter="20" />
       } @else {
