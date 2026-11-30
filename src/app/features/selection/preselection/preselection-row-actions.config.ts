@@ -3,7 +3,6 @@ import { PRESELECTION_ROW_VIEW_NOTIFICATIONS } from '../../../core/i18n/applicat
 import { APP_DIALOG_ACTION_GENERATE_DOCUMENTS } from '../../../core/i18n/position-applications-dialog-labels';
 import {
   PRESELECTION_CHANGE_STAGE,
-  PRESELECTION_ROW_AUDIT_LOG,
   PRESELECTION_ROW_DESELECT,
   PRESELECTION_ROW_DOWNLOAD_CV,
   PRESELECTION_ROW_EDIT_PROFILE,
@@ -26,7 +25,6 @@ export type PreselectionRowActionId =
   | 'viewDocuments'
   | 'validateInfo'
   | 'validateStudies'
-  | 'auditLog'
   | 'sendSmart'
   | 'generateContract'
   | 'generateDocument'
@@ -90,12 +88,6 @@ export const PRESELECTION_ROW_ACTIONS: readonly PreselectionRowAction[] = [
     label: PRESELECTION_ROW_VALIDATE_STUDIES,
     icon: 'school',
     permissions: [AppPermissions.SELECTION_EDIT],
-  },
-  {
-    id: 'auditLog',
-    label: PRESELECTION_ROW_AUDIT_LOG,
-    icon: 'history',
-    permissions: [AppPermissions.SELECTION_READ],
   },
   {
     id: 'sendSmart',

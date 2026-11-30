@@ -7119,10 +7119,6 @@
         <source>Validar estudios</source>
         <target>Validar estudos</target>
       </trans-unit>
-      <trans-unit id="preselection.row.auditLog" datatype="html">
-        <source>Bitácora</source>
-        <target>Registro</target>
-      </trans-unit>
       <trans-unit id="preselection.row.sendSmart" datatype="html">
         <source>Enviar a nómina</source>
         <target>Enviar para folha de pagamento</target>

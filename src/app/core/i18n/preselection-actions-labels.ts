@@ -96,7 +96,6 @@ export const PRESELECTION_ROW_SCHEDULE_INTERVIEW = $localize`:@@preselection.row
 export const PRESELECTION_ROW_VIEW_DOCUMENTS = $localize`:@@preselection.row.viewDocuments:Ver documentos`;
 export const PRESELECTION_ROW_VALIDATE_INFO = $localize`:@@preselection.row.validateInfo:Validar información`;
 export const PRESELECTION_ROW_VALIDATE_STUDIES = $localize`:@@preselection.row.validateStudies:Validar estudios`;
-export const PRESELECTION_ROW_AUDIT_LOG = $localize`:@@preselection.row.auditLog:Bitácora`;
 export const PRESELECTION_ROW_SEND_SMART = $localize`:@@preselection.row.sendSmart:Enviar a nómina`;
 export const PRESELECTION_ROW_GENERATE_CONTRACT = $localize`:@@preselection.row.generateContract:Generar contrato`;
 export const PRESELECTION_ROW_NOTIFY_QUESTIONNAIRE = $localize`:@@preselection.row.notifyQuestionnaire:Notificar cuestionario`;
