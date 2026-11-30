@@ -169,10 +169,6 @@ import {
   ApplicationNotificationsDialogData,
 } from '../dialogs/application-notifications-dialog/application-notifications-dialog.component';
 import {
-  ApplicationAuditLogDialogComponent,
-  ApplicationAuditLogDialogData,
-} from '../dialogs/application-audit-log-dialog/application-audit-log-dialog.component';
-import {
   GenerateDocumentDialogComponent,
   GenerateDocumentDialogData,
 } from '../dialogs/generate-document-dialog/generate-document-dialog.component';
@@ -1302,10 +1298,6 @@ export class PreselectionComponent implements OnInit {
       this.validateApplicationStudies(row);
       return;
     }
-    if (actionId === 'auditLog') {
-      this.openAuditLogDialog(row);
-      return;
-    }
     if (actionId === 'sendSmart') {
       this.sendCandidateToSmart(row);
       return;
@@ -1414,21 +1406,6 @@ export class PreselectionComponent implements OnInit {
           },
         });
       });
-  }
-
-  openAuditLogDialog(row: PreselectionCandidate): void {
-    const name = `${row.firstName} ${row.lastName}`.trim() || row.email;
-    this.dialog.open<ApplicationAuditLogDialogComponent, ApplicationAuditLogDialogData>(
-      ApplicationAuditLogDialogComponent,
-      {
-        ...catalogDialogConfig('800px'),
-        data: {
-          applicationId: row.applicationId,
-          candidateName: name,
-          positionId: this.positionId,
-        },
-      },
-    );
   }
 
   private openApplicationNotificationsDialog(row: PreselectionCandidate): void {
