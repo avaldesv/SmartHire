@@ -89,26 +89,28 @@
         </div>
         <p class="via-bot__results-hint">{{ labels.resultsUpdated }}</p>
       </div>
-      <div class="via-bot__results-actions">
-        <mat-checkbox
-          [checked]="allSelected"
-          [indeterminate]="someSelected"
-          [disabled]="results.length === 0"
-          (change)="toggleAll($event.checked)"
-        >
-          {{ labels.selectAll }}
-        </mat-checkbox>
-        <button
-          mat-flat-button
-          color="primary"
-          type="button"
-          [disabled]="submitting || selectedCount === 0"
-          (click)="addSelectedToPreselection()"
-        >
-          <mat-icon>person_add</mat-icon>
-          {{ labels.addPreselection }}
-        </button>
-      </div>
+      @if (canAddToPreselection) {
+        <div class="via-bot__results-actions">
+          <mat-checkbox
+            [checked]="allSelected"
+            [indeterminate]="someSelected"
+            [disabled]="results.length === 0"
+            (change)="toggleAll($event.checked)"
+          >
+            {{ labels.selectAll }}
+          </mat-checkbox>
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            [disabled]="submitting || selectedCount === 0"
+            (click)="addSelectedToPreselection()"
+          >
+            <mat-icon>person_add</mat-icon>
+            {{ labels.addPreselection }}
+          </button>
+        </div>
+      }
     </header>
 
     @if (results.length === 0) {
@@ -117,7 +119,9 @@
       <ul class="via-bot__list">
         @for (row of results; track row.candidateId) {
           <li class="via-bot__row">
-            <mat-checkbox [(ngModel)]="row.selected" [ngModelOptions]="{ standalone: true }" />
+            @if (canAddToPreselection) {
+              <mat-checkbox [(ngModel)]="row.selected" [ngModelOptions]="{ standalone: true }" />
+            }
             <span class="via-bot__avatar">{{ initials(row) }}</span>
             <div class="via-bot__row-id">
               <strong>{{ candidateName(row) }}</strong>

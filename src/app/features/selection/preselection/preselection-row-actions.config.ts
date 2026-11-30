@@ -112,7 +112,7 @@ export const PRESELECTION_ROW_ACTIONS: readonly PreselectionRowAction[] = [
     id: 'generateDocument',
     label: APP_DIALOG_ACTION_GENERATE_DOCUMENTS,
     icon: 'article',
-    permissions: [AppPermissions.SELECTION_READ],
+    permissions: [AppPermissions.SELECTION_EDIT],
   },
   {
     id: 'viewNotifications',

@@ -10,7 +10,9 @@ import { PageEvent } from '@angular/material/paginator';
 import { ShPaginatorComponent } from '../../../shared/components/paginator/sh-paginator.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { AppPermissions } from '../../../core/auth/app-permissions';
 import { FeedbackDialogService } from '../../../core/feedback/feedback-dialog.service';
+import { PermissionService } from '../../../core/services/permission.service';
 import { debounceTime } from 'rxjs';
 import {
   CANDIDATES_LIST_COL_ACTIVE,
@@ -61,6 +63,7 @@ export class CandidatesListComponent implements OnInit {
   private readonly candidateService = inject(CandidateApiService);
   private readonly feedback = inject(FeedbackDialogService);
   private readonly fb = inject(FormBuilder);
+  private readonly permission = inject(PermissionService);
 
   readonly ui = {
     title: CANDIDATES_LIST_TITLE,
@@ -90,6 +93,14 @@ export class CandidatesListComponent implements OnInit {
 
   readonly searchForm = this.fb.nonNullable.group({ search: [''] });
   readonly columns = ['id', 'firstName', 'lastName', 'email', 'phone', 'city', 'source', 'active', 'createdAt', 'actions'];
+
+  canCreate(): boolean {
+    return this.permission.hasAuthority(AppPermissions.CANDIDATE_CREATE);
+  }
+
+  canEdit(): boolean {
+    return this.permission.hasAuthority(AppPermissions.CANDIDATE_EDIT);
+  }
 
   ngOnInit(): void {
     this.load();

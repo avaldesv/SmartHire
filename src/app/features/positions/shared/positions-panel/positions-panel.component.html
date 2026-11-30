@@ -9,10 +9,12 @@
         <mat-icon>{{ table.advancedFiltersOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
         {{ table.advancedFiltersOpen ? lessFiltersLabel : moreFiltersLabel }}
       </button>
-      <button mat-flat-button color="primary" type="button" (click)="table.openNewRequisition()">
-        <mat-icon>add</mat-icon>
-        {{ newButton }}
-      </button>
+      @if (table?.canCreate()) {
+        <button mat-flat-button color="primary" type="button" (click)="table.openNewRequisition()">
+          <mat-icon>add</mat-icon>
+          {{ newButton }}
+        </button>
+      }
     </div>
   </sh-page-header>
 

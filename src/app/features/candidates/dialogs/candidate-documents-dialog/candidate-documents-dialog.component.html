@@ -161,24 +161,26 @@
           <td mat-cell *matCellDef="let row">
             <div class="actions-cell">
               @if (isMissingRow(row)) {
-                <button
-                  mat-stroked-button
-                  type="button"
-                  color="primary"
-                  class="upload-btn"
-                  [matTooltip]="labels.uploadHint"
-                  [attr.aria-label]="labels.uploadHint"
-                  [disabled]="!canUploadDocuments || uploadingTypeId != null"
-                  (click)="openInlineFilePicker(row)"
-                >
-                  @if (uploadingTypeId === row.documentTypeId) {
-                    <mat-spinner diameter="18" />
-                    <span>{{ labels.uploading }}</span>
-                  } @else {
-                    <mat-icon>upload</mat-icon>
-                    <span>{{ labels.upload }}</span>
-                  }
-                </button>
+                @if (canUploadDocuments) {
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    color="primary"
+                    class="upload-btn"
+                    [matTooltip]="labels.uploadHint"
+                    [attr.aria-label]="labels.uploadHint"
+                    [disabled]="uploadingTypeId != null"
+                    (click)="openInlineFilePicker(row)"
+                  >
+                    @if (uploadingTypeId === row.documentTypeId) {
+                      <mat-spinner diameter="18" />
+                      <span>{{ labels.uploading }}</span>
+                    } @else {
+                      <mat-icon>upload</mat-icon>
+                      <span>{{ labels.upload }}</span>
+                    }
+                  </button>
+                }
               } @else {
                 <span class="action-tooltip-host" [matTooltip]="labels.download">
                   <button
@@ -210,7 +212,7 @@
                     </button>
                   </span>
                 }
-                @if (isValidationPending(row)) {
+                @if (canUploadDocuments && isValidationPending(row)) {
                   <button
                     mat-icon-button
                     type="button"
@@ -229,7 +231,7 @@
                       {{ labels.markAsNotValid }}
                     </button>
                   </mat-menu>
-                } @else {
+                } @else if (canUploadDocuments) {
                   <button
                     mat-icon-button
                     type="button"

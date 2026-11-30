@@ -6,7 +6,9 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
+import { AppPermissions } from '../../../../core/auth/app-permissions';
 import { FeedbackDialogService } from '../../../../core/feedback/feedback-dialog.service';
+import { PermissionService } from '../../../../core/services/permission.service';
 import {
   INTERVIEW_CAL_CANCEL,
   INTERVIEW_CAL_TAB_IN_PERSON,
@@ -109,6 +111,7 @@ export class ScheduleInterviewDialogComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly api = inject(InterviewCalendarApiService);
   private readonly feedback = inject(FeedbackDialogService);
+  private readonly permission = inject(PermissionService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly localeId = inject(LOCALE_ID);
 
@@ -159,7 +162,14 @@ export class ScheduleInterviewDialogComponent implements OnInit {
   }
 
   confirm(): void {
-    if (this.form.invalid || this.saving || !this.suggested || this.loadingSlot || this.slotError) {
+    if (
+      !this.permission.hasAuthority(AppPermissions.SELECTION_EDIT) ||
+      this.form.invalid ||
+      this.saving ||
+      !this.suggested ||
+      this.loadingSlot ||
+      this.slotError
+    ) {
       return;
     }
     const modality = this.form.controls.modality.value;

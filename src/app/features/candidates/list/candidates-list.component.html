@@ -1,8 +1,10 @@
 <div class="sh-page">
   <sh-page-header [title]="ui.title" [subtitle]="ui.subtitle">
-    <button mat-flat-button color="primary" routerLink="/candidates/new">
-      <mat-icon>person_add</mat-icon> {{ ui.newCandidate }}
-    </button>
+    @if (canCreate()) {
+      <button mat-flat-button color="primary" routerLink="/candidates/new">
+        <mat-icon>person_add</mat-icon> {{ ui.newCandidate }}
+      </button>
+    }
   </sh-page-header>
 
   <form [formGroup]="searchForm" class="sh-filters">
@@ -33,6 +35,7 @@
             <sh-table-row-actions
               [showView]="true"
               [viewRouterLink]="['/candidates', row.id]"
+              [showEdit]="canEdit()"
               [editRouterLink]="['/candidates', row.id, 'edit']"
             />
           </td>

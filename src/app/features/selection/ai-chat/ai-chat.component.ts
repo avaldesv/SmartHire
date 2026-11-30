@@ -39,6 +39,8 @@ import {
   VIA_BOT_SEND,
   VIA_BOT_WELCOME,
 } from '../../../core/i18n/via-bot-labels';
+import { AppPermissions } from '../../../core/auth/app-permissions';
+import { PermissionService } from '../../../core/services/permission.service';
 import { ViaBotApiService } from '../../../core/services/via-bot-api.service';
 import {
   CandidateProfileDialogComponent,
@@ -74,6 +76,7 @@ export class AiChatComponent implements OnInit {
   private readonly viaBotApi = inject(ViaBotApiService);
   private readonly feedback = inject(FeedbackDialogService);
   private readonly dialog = inject(MatDialog);
+  private readonly permission = inject(PermissionService);
 
   readonly positionId = +this.route.parent!.snapshot.paramMap.get('positionId')!;
 
@@ -118,6 +121,11 @@ export class AiChatComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadConversation();
+  }
+
+  /** Adding a candidate to preselection changes application status. */
+  get canAddToPreselection(): boolean {
+    return this.permission.hasAuthority(AppPermissions.SELECTION_EDIT);
   }
 
   get selectedCount(): number {
@@ -254,6 +262,9 @@ export class AiChatComponent implements OnInit {
   }
 
   addSelectedToPreselection(): void {
+    if (!this.canAddToPreselection) {
+      return;
+    }
     const candidateIds = this.results.filter((r) => r.selected).map((r) => r.candidateId);
     if (!candidateIds.length) {
       this.feedback.showWarning(FEEDBACK_GENERIC_WARNING_TITLE, VIA_BOT_SELECT_ONE);

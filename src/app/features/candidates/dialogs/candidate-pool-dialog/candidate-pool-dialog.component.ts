@@ -11,7 +11,10 @@ import { MatInputModule } from '@angular/material/input';
 import { PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
+import { AppPermissions } from '../../../../core/auth/app-permissions';
 import { FeedbackDialogService } from '../../../../core/feedback/feedback-dialog.service';
+import { AuthService } from '../../../../core/services/auth.service';
+import { PermissionService } from '../../../../core/services/permission.service';
 import { debounceTime, forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { CandidateApiService } from '../../../../core/services/candidate-api.service';
@@ -72,6 +75,8 @@ export class CandidatePoolDialogComponent implements OnInit {
   private readonly applicationApi = inject(CandidateApplicationApiService);
   private readonly feedback = inject(FeedbackDialogService);
   private readonly fb = inject(FormBuilder);
+  private readonly permission = inject(PermissionService);
+  private readonly auth = inject(AuthService);
 
   loading = true;
   submitting = false;
@@ -137,8 +142,18 @@ export class CandidatePoolDialogComponent implements OnInit {
     }
   }
 
+  /** Postular desde el pool cambia el estado de la postulación. */
+  get canApplyFromPool(): boolean {
+    const user = this.auth.currentUser();
+    const roles = user?.roles ?? [];
+    if (user?.globalAdmin === true || roles.includes('GLOBAL_ADMIN') || roles.includes('ADMIN')) {
+      return true;
+    }
+    return this.permission.hasAuthority(AppPermissions.SELECTION_EDIT);
+  }
+
   submit(): void {
-    if (this.selectedIds.size === 0) {
+    if (!this.canApplyFromPool || this.selectedIds.size === 0) {
       this.feedback.showSuccess('Selecciona al menos un candidato');
       return;
     }
