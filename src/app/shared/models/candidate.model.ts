@@ -15,6 +15,31 @@ export interface CandidateListItem {
   createdAt: string;
   /** True when the candidate cannot be preselected (manual block or company rules). */
   blocked?: boolean;
+  /** True when the candidate has at least one recruiter note (tenant scope). */
+  hasNotes?: boolean;
+}
+
+export interface CandidateNoteItem {
+  id: number;
+  createdAt: string;
+  userDisplayName: string | null;
+  positionId: number | null;
+  requisitionNo: string | null;
+  noteText: string;
+}
+
+export interface CandidateNotePage {
+  data: CandidateNoteItem[];
+  pagination: { page: number; pageSize: number; total: number };
+}
+
+export interface CreateCandidateNoteRequest {
+  noteText: string;
+  positionId?: number | null;
+}
+
+export interface UpdateCandidateNoteRequest {
+  noteText: string;
 }
 
 export interface CandidateBlockOverrideResponse {

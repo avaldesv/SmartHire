@@ -1,0 +1,96 @@
+<sh-modal-form [title]="view === 'list' ? ui.title : formTitle" [subtitle]="candidateName">
+  @if (view === 'list') {
+    @if (loading) {
+      <div class="loading-wrap"><mat-spinner diameter="36" /></div>
+    } @else if (rows.length === 0) {
+      <p class="empty-state">{{ ui.empty }}</p>
+    } @else {
+      <div class="sh-table-wrap">
+        <table mat-table class="notes-table" [dataSource]="rows">
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>{{ ui.colDate }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="userDisplayName">
+            <th mat-header-cell *matHeaderCellDef>{{ ui.colUser }}</th>
+            <td mat-cell *matCellDef="let row">{{ row.userDisplayName || '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="scope">
+            <th mat-header-cell *matHeaderCellDef>{{ ui.colScope }}</th>
+            <td mat-cell *matCellDef="let row">{{ scopeLabel(row.requisitionNo) }}</td>
+          </ng-container>
+          <ng-container matColumnDef="noteText">
+            <th mat-header-cell *matHeaderCellDef>{{ ui.colText }}</th>
+            <td mat-cell *matCellDef="let row" class="note-text-cell">
+              @if (isNoteExpanded(row.id) || !isNoteTruncated(row.noteText)) {
+                <span class="note-full">{{ row.noteText }}</span>
+                @if (isNoteTruncated(row.noteText)) {
+                  <button type="button" class="show-toggle-btn" (click)="collapseNote(row.id)">
+                    {{ ui.showLess }}
+                  </button>
+                }
+              } @else {
+                <span class="note-preview">{{ notePreview(row.noteText) }}…</span>
+                <button type="button" class="show-toggle-btn" (click)="expandNote(row.id)">{{ ui.showMore }}</button>
+              }
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <sh-table-row-actions
+                [showView]="false"
+                [showEdit]="true"
+                [editDisabled]="saving || deletingId === row.id"
+                (editClick)="openEdit(row)"
+                [showDelete]="true"
+                [deleteLabel]="ui.deleteLabel"
+                [deleteDisabled]="deletingId === row.id || saving"
+                (deleteClick)="deleteNote(row)"
+              />
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="listColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: listColumns"></tr>
+        </table>
+      </div>
+    }
+
+    @if (!loading && total > 0) {
+      <sh-paginator
+        [length]="total"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[10, 25, 50]"
+        (page)="onPage($event)"
+      />
+    }
+  } @else {
+    <form class="note-form" [formGroup]="noteForm" (ngSubmit)="saveNote()">
+      @if (showAssociateCheckbox) {
+        <mat-checkbox formControlName="associateToPosition">{{ ui.associate }}</mat-checkbox>
+      }
+      <mat-form-field appearance="outline" class="note-field">
+        <mat-label>{{ ui.fieldText }}</mat-label>
+        <textarea matInput rows="6" formControlName="noteText" maxlength="4000"></textarea>
+        @if (noteForm.controls.noteText.touched && noteForm.controls.noteText.hasError('required')) {
+          <mat-error>{{ ui.fieldText }}</mat-error>
+        }
+      </mat-form-field>
+    </form>
+  }
+
+  <div shModalActions>
+    @if (view === 'list') {
+      @if (canEdit) {
+        <button mat-stroked-button type="button" (click)="openAdd()" [disabled]="loading">{{ ui.add }}</button>
+      }
+      <button mat-flat-button color="primary" type="button" (click)="close()">{{ ui.close }}</button>
+    } @else {
+      <button mat-stroked-button type="button" (click)="cancelForm()" [disabled]="saving">{{ ui.cancel }}</button>
+      <button mat-flat-button color="primary" type="button" (click)="saveNote()" [disabled]="saving || noteForm.invalid">
+        {{ ui.save }}
+      </button>
+    }
+  </div>
+</sh-modal-form>
