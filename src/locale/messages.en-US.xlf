@@ -4105,8 +4105,8 @@
         <target>Instructions template</target>
       </trans-unit>
       <trans-unit id="company.examModality.instructionsHint" datatype="html">
-        <source>Puede usar {{puesto}} para insertar el nombre del puesto en las instrucciones.</source>
-        <target>You can use {{puesto}} to insert the position name in the instructions.</target>
+        <source>{{puesto}} se sustituye por el nombre del puesto en la entrevista con IA. {{idioma}} se sustituye en el Asistente VIA por el Idioma de respuesta.</source>
+        <target>{{puesto}} is replaced with the position name in the AI interview. {{idioma}} is replaced in the VIA assistant with the response language.</target>
       </trans-unit>
       <trans-unit id="company.examModality.secretHint" datatype="html">
         <source>Dejar vacío para conservar el valor actual</source>

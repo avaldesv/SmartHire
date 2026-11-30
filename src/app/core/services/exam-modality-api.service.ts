@@ -45,6 +45,13 @@ export class ExamModalityApiService {
   private readonly http = inject(HttpClient);
   private readonly api = inject(ApiClientService);
 
+  getCompanyFormTemplate(): Observable<CompanyExamModalityListResponse> {
+    return this.http.get<CompanyExamModalityListResponse>(
+      this.api.apiUrl('/api/v1/exam-modalities/company-form'),
+      { headers: this.api.buildHeaders() },
+    );
+  }
+
   getByCompany(companyId: number): Observable<CompanyExamModalityListResponse> {
     return this.http.get<CompanyExamModalityListResponse>(
       this.api.apiUrl(`/api/v1/companies/${companyId}/exam-modalities`),

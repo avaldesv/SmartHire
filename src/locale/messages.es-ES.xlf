@@ -4105,8 +4105,8 @@
         <target>Plantilla de instrucciones</target>
       </trans-unit>
       <trans-unit id="company.examModality.instructionsHint" datatype="html">
-        <source>Puede usar {{puesto}} para insertar el nombre del puesto en las instrucciones.</source>
-        <target>Puede usar {{puesto}} para insertar el nombre del puesto en las instrucciones.</target>
+        <source>{{puesto}} se sustituye por el nombre del puesto en la entrevista con IA. {{idioma}} se sustituye en el Asistente VIA por el Idioma de respuesta.</source>
+        <target>{{puesto}} se sustituye por el nombre del puesto en la entrevista con IA. {{idioma}} se sustituye en el Asistente VIA por el Idioma de respuesta.</target>
       </trans-unit>
       <trans-unit id="company.examModality.secretHint" datatype="html">
         <source>Dejar vacío para conservar el valor actual</source>
