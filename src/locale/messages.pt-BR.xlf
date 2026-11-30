@@ -4094,8 +4094,8 @@
         <target>Modelo de instruções</target>
       </trans-unit>
       <trans-unit id="company.examModality.instructionsHint" datatype="html">
-        <source>Puede usar {{puesto}} para insertar el nombre del puesto en las instrucciones.</source>
-        <target>Pode usar {{puesto}} para inserir o nome do cargo nas instruções.</target>
+        <source>{{puesto}} se sustituye por el nombre del puesto en la entrevista con IA. {{idioma}} se sustituye en el Asistente VIA por el Idioma de respuesta.</source>
+        <target>{{puesto}} é substituído pelo nome do cargo na entrevista com IA. {{idioma}} é substituído no Assistente VIA pelo idioma de resposta.</target>
       </trans-unit>
       <trans-unit id="company.examModality.secretHint" datatype="html">
         <source>Dejar vacío para conservar el valor actual</source>

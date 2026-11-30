@@ -7679,7 +7679,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="company.examModality.instructionsHint" datatype="html">
-        <source>Puede usar {{puesto}} para insertar el nombre del puesto en las instrucciones.</source>
+        <source>{{puesto}} se sustituye por el nombre del puesto en la entrevista con IA. {{idioma}} se sustituye en el Asistente VIA por el Idioma de respuesta.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/company-integrations-labels.ts</context>
           <context context-type="linenumber">35</context>

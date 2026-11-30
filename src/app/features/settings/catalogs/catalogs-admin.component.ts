@@ -4988,9 +4988,13 @@ export class CatalogsAdminComponent implements OnInit {
       },
     });
     this.documentServices.clear();
-    this.companyIntegrationsService.template().subscribe({
-      next: (integrations) => {
+    forkJoin({
+      integrations: this.companyIntegrationsService.template(),
+      examModalities: this.examModalityApi.getCompanyFormTemplate(),
+    }).subscribe({
+      next: ({ integrations, examModalities }) => {
         this.applyIntegrationsToForm(integrations);
+        this.applyExamModalitiesToForm(examModalities.items ?? []);
         this.loadingCompanyDetail = false;
       },
       error: (err) => {
