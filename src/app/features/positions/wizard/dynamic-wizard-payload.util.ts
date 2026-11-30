@@ -32,9 +32,12 @@ import {
 } from '../../../shared/utils/requisition-work-days.util';
 import {
   integerValidator,
+  isRequisitionNonNegativeIntegerField,
   isRequisitionPositiveIntegerField,
+  toNonNegativeIntegerOrZero,
   toPositiveIntegerOrNull,
 } from './requisition-integer.util';
+import { nonNegativeIntegerValidator } from '../../../shared/utils/non-negative-integer.validator';
 import {
   isRequisitionMoneyField,
   maxTwoDecimalsValidator,
@@ -51,6 +54,13 @@ const PAYLOAD_FIELD_ALIASES: Record<string, keyof CreatePositionRequest> = {
   addressLine: 'address',
   clientContactPosition: 'clientPosition',
 };
+
+let companyCandidateBlockPolicyHook: ((form: FormGroup) => void) | null = null;
+
+/** Registers a post-validator hook (e.g. company master switches for candidate block). */
+export function setCompanyCandidateBlockPolicyHook(hook: ((form: FormGroup) => void) | null): void {
+  companyCandidateBlockPolicyHook = hook;
+}
 
 export function defaultValueForUiType(uiType: string, fieldKey?: string): unknown {
   switch (uiType) {
@@ -136,6 +146,9 @@ export function buildFieldValidators(
           validators.unshift(Validators.required);
         }
         return validators;
+      }
+      if (isRequisitionNonNegativeIntegerField(field.fieldKey)) {
+        return [nonNegativeIntegerValidator()];
       }
       // Allow null/empty when optional; reject negatives when a value is set.
       const validators: ValidatorFn[] = [Validators.min(0)];
@@ -297,6 +310,7 @@ export function refreshDynamicValidators(
       control.updateValueAndValidity({ emitEvent: false });
     }
   }
+  companyCandidateBlockPolicyHook?.(form);
 }
 
 export function buildDynamicCreatePayload(
@@ -485,6 +499,8 @@ function assignPayloadField(
     case 'number': {
       if (isRequisitionPositiveIntegerField(fieldKey)) {
         payload[targetKey] = toPositiveIntegerOrNull(raw);
+      } else if (isRequisitionNonNegativeIntegerField(fieldKey)) {
+        payload[targetKey] = toNonNegativeIntegerOrZero(raw);
       } else if (isRequisitionMoneyField(fieldKey)) {
         payload[targetKey] = roundMoneyToTwoDecimals(raw);
       } else {

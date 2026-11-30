@@ -1,0 +1,5 @@
+export const REQUISITION_FIELD_HIRED_BLOCK_ENABLED = $localize`:@@requisition.field.hiredCandidateBlockEnabled:Activar bloqueo de candidato contratado`;
+export const REQUISITION_FIELD_HIRED_BLOCK_DAYS = $localize`:@@requisition.field.hiredCandidateBlockDays:Tiempo de bloqueo (días)`;
+export const REQUISITION_HIRED_BLOCK_DAYS_HINT = $localize`:@@requisition.hiredCandidateBlockDays.hint:Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.`;
+export const REQUISITION_HIRED_BLOCK_DAYS_ERROR = $localize`:@@requisition.hiredCandidateBlockDays.error:Indica un número entero mayor o igual que cero`;
+export const REQUISITION_FIELD_NON_HIRED_BLOCK_ENABLED = $localize`:@@requisition.field.nonHiredCandidateBlockEnabled:Activar bloqueo de candidato no contratado`;

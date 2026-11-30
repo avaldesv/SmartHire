@@ -10104,6 +10104,26 @@
         <source>Fecha de contratación</source>
         <target>Fecha de contratación</target>
       </trans-unit>
+      <trans-unit id="requisition.field.hiredCandidateBlockEnabled" datatype="html">
+        <source>Activar bloqueo de candidato contratado</source>
+        <target>Activar bloqueo de candidato contratado</target>
+      </trans-unit>
+      <trans-unit id="requisition.field.hiredCandidateBlockDays" datatype="html">
+        <source>Tiempo de bloqueo (días)</source>
+        <target>Tiempo de bloqueo (días)</target>
+      </trans-unit>
+      <trans-unit id="requisition.field.nonHiredCandidateBlockEnabled" datatype="html">
+        <source>Activar bloqueo de candidato no contratado</source>
+        <target>Activar bloqueo de candidato no contratado</target>
+      </trans-unit>
+      <trans-unit id="requisition.hiredCandidateBlockDays.hint" datatype="html">
+        <source>Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.</source>
+        <target>Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.</target>
+      </trans-unit>
+      <trans-unit id="requisition.hiredCandidateBlockDays.error" datatype="html">
+        <source>Indica un número entero mayor o igual que cero</source>
+        <target>Indica un número entero mayor o igual que cero</target>
+      </trans-unit>
       <trans-unit id="requisition.field.hiringRequirements" datatype="html">
         <source>Requisitos de contratación</source>
         <target>Requisitos de contratación</target>
