@@ -6,7 +6,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
+import { AppPermissions } from '../../../../core/auth/app-permissions';
 import { FeedbackDialogService } from '../../../../core/feedback/feedback-dialog.service';
+import { PermissionService } from '../../../../core/services/permission.service';
 import {
   PRESELECTION_CHANGE_STAGE_CANCEL,
   PRESELECTION_CHANGE_STAGE_CANDIDATES_LABEL,
@@ -59,6 +61,7 @@ export class ChangeApplicationStageDialogComponent {
   private readonly fb = inject(FormBuilder);
   private readonly applicationApi = inject(CandidateApplicationApiService);
   private readonly feedback = inject(FeedbackDialogService);
+  private readonly permission = inject(PermissionService);
 
   readonly title = PRESELECTION_CHANGE_STAGE_TITLE;
   readonly subtitle = PRESELECTION_CHANGE_STAGE_SUBTITLE;
@@ -80,7 +83,7 @@ export class ChangeApplicationStageDialogComponent {
   }
 
   submit(): void {
-    if (this.form.invalid || this.processing) {
+    if (!this.permission.hasAuthority(AppPermissions.SELECTION_EDIT) || this.form.invalid || this.processing) {
       return;
     }
     const status = this.form.getRawValue().status;

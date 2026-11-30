@@ -15,6 +15,7 @@ import { FeedbackDialogService } from '../../../core/feedback/feedback-dialog.se
 import { catalogDialogConfig } from '../../../core/dialog/catalog-dialog.constants';
 import { AppPermissions } from '../../../core/auth/app-permissions';
 import { FEEDBACK_GENERIC_WARNING_TITLE } from '../../../core/i18n/feedback-labels';
+import { APP_DIALOG_ACTION_VIEW_PROFILE } from '../../../core/i18n/position-applications-dialog-labels';
 import {
   PRESELECTION_ACTION_CANDIDATES_SUFFIX,
   PRESELECTION_ACTION_PENDING_API,
@@ -106,6 +107,10 @@ import {
   CandidateEditDialogData,
   CandidateEditDialogResult,
 } from '../../candidates/dialogs/candidate-edit-dialog/candidate-edit-dialog.component';
+import {
+  CandidateProfileDialogComponent,
+  CandidateProfileDialogData,
+} from '../../candidates/dialogs/candidate-profile-dialog/candidate-profile-dialog.component';
 import {
   CandidateDocumentsDialogComponent,
   CandidateDocumentsDialogData,
@@ -253,7 +258,7 @@ export class PreselectionComponent implements OnInit {
   pageIndex = 0;
   pageSize = 10;
 
-  readonly columns = [
+  private readonly allColumns = [
     'select',
     'name',
     'compatibility',
@@ -267,6 +272,23 @@ export class PreselectionComponent implements OnInit {
     'requestCompleteInfo',
     'actions',
   ];
+
+  /** Columns that change status, notify, schedule or request data. Hidden for read-only users. */
+  private readonly mutationColumns = new Set([
+    'select',
+    'contact',
+    'interviewed',
+    'appointment',
+    'requestDocuments',
+    'requestCompleteInfo',
+  ]);
+
+  get columns(): string[] {
+    if (this.canEditSelection) {
+      return this.allColumns;
+    }
+    return this.allColumns.filter((column) => !this.mutationColumns.has(column));
+  }
 
   ngOnInit(): void {
     this.loadPositionRequirements();
@@ -344,6 +366,9 @@ export class PreselectionComponent implements OnInit {
   }
 
   openPoolDialog(): void {
+    if (!this.canEditSelection) {
+      return;
+    }
     const ref = this.dialog.open<CandidatePoolDialogComponent, CandidatePoolDialogData>(
       CandidatePoolDialogComponent,
       {
@@ -395,6 +420,9 @@ export class PreselectionComponent implements OnInit {
   }
 
   bulkSelect(): void {
+    if (!this.canEditSelection) {
+      return;
+    }
     const applicationIds = this.selectedApplicationIds();
     if (applicationIds.length === 0) {
       return;
@@ -406,6 +434,9 @@ export class PreselectionComponent implements OnInit {
   }
 
   bulkDeselect(): void {
+    if (!this.canEditSelection) {
+      return;
+    }
     const applicationIds = this.selectedApplicationIds();
     if (applicationIds.length === 0) {
       return;
@@ -417,6 +448,9 @@ export class PreselectionComponent implements OnInit {
   }
 
   releaseAll(): void {
+    if (!this.canEditSelection) {
+      return;
+    }
     this.feedback
       .confirm({
         title: FEEDBACK_GENERIC_WARNING_TITLE,
@@ -453,6 +487,9 @@ export class PreselectionComponent implements OnInit {
   }
 
   action(name: string): void {
+    if (!this.canEditSelection) {
+      return;
+    }
     this.feedback.showSuccess(`${name}: ${this.selectedCount} ${PRESELECTION_ACTION_CANDIDATES_SUFFIX}`);
   }
 
@@ -609,8 +646,18 @@ export class PreselectionComponent implements OnInit {
     return this.permission.hasAuthority(AppPermissions.SELECTION_EDIT);
   }
 
+  get canEditCandidate(): boolean {
+    return this.permission.hasAuthority(AppPermissions.CANDIDATE_EDIT);
+  }
+
   visibleRowActions(): PreselectionRowAction[] {
-    return this.rowActionCatalog.filter((action) => this.permission.hasAnyPermission(action.permissions));
+    return this.rowActionCatalog
+      .filter((action) => this.permission.hasAnyPermission(action.permissions))
+      .map((action) =>
+        action.id === 'viewProfile' && !this.canEditCandidate
+          ? { ...action, label: APP_DIALOG_ACTION_VIEW_PROFILE }
+          : action,
+      );
   }
 
   contactQuestionnaire(row: PreselectionCandidate): void {
@@ -815,7 +862,7 @@ export class PreselectionComponent implements OnInit {
 
   onRowAction(actionId: PreselectionRowActionId, row: PreselectionCandidate): void {
     const action = this.rowActionCatalog.find((a) => a.id === actionId);
-    if (!action) {
+    if (!action || !this.permission.hasAnyPermission(action.permissions)) {
       return;
     }
     if (actionId === 'deselectRow') {
@@ -894,6 +941,17 @@ export class PreselectionComponent implements OnInit {
 
   openCandidateProfile(row: PreselectionCandidate): void {
     const name = `${row.firstName} ${row.lastName}`.trim() || row.email;
+    if (!this.canEditCandidate) {
+      this.dialog.open<CandidateProfileDialogComponent, CandidateProfileDialogData>(
+        CandidateProfileDialogComponent,
+        {
+          ...catalogDialogConfig('920px'),
+          autoFocus: false,
+          data: { candidateId: row.id, candidateName: name },
+        },
+      );
+      return;
+    }
     this.dialog
       .open<CandidateEditDialogComponent, CandidateEditDialogData, CandidateEditDialogResult | null>(
         CandidateEditDialogComponent,

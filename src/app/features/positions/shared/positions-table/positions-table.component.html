@@ -345,9 +345,11 @@
               [editRouterLink]="['/positions', row.id, 'edit']"
               [showEdit]="canEdit() && !isRowTerminal(row.status)"
             />
-            <button mat-icon-button [routerLink]="['/selection', row.id, 'ai']" [attr.aria-label]="goSelectionAria">
-              <mat-icon>psychology</mat-icon>
-            </button>
+            @if (canOpenSelection()) {
+              <button mat-icon-button [routerLink]="['/selection', row.id, 'ai']" [attr.aria-label]="goSelectionAria">
+                <mat-icon>psychology</mat-icon>
+              </button>
+            }
             <button mat-icon-button [matMenuTriggerFor]="rowMenu" [attr.aria-label]="moreActionsAria">
               <mat-icon>more_vert</mat-icon>
             </button>
@@ -355,33 +357,43 @@
               <button mat-menu-item (click)="openHistory(row)">
                 <mat-icon>history</mat-icon> {{ actionHistory }}
               </button>
-              <button mat-menu-item [routerLink]="['/selection', row.id, 'preselection']">
-                <mat-icon>psychology</mat-icon> {{ actionGoPreselection }}
-              </button>
+              @if (canOpenSelection()) {
+                <button mat-menu-item [routerLink]="['/selection', row.id, 'preselection']">
+                  <mat-icon>psychology</mat-icon> {{ actionGoPreselection }}
+                </button>
+              }
               @if (canEdit() && !isRowTerminal(row.status)) {
                 <button mat-menu-item (click)="reassignPosition(row)">
                   <mat-icon>swap_horiz</mat-icon> {{ assignActionLabel(row.status) }}
                 </button>
               }
-              <button mat-menu-item (click)="openPoolDialog(row)">
-                <mat-icon>person_add</mat-icon> {{ actionApplyCandidates }}
-              </button>
+              @if (canEditSelection()) {
+                <button mat-menu-item (click)="openPoolDialog(row)">
+                  <mat-icon>person_add</mat-icon> {{ actionApplyCandidates }}
+                </button>
+              }
               <button mat-menu-item (click)="openApplicationsDialog(row)">
                 <mat-icon>groups</mat-icon> {{ actionViewApplicants }}
               </button>
-              <button mat-menu-item (click)="openCvBulkUpload(row)">
-                <mat-icon>upload_file</mat-icon> {{ actionCvBulk }}
-              </button>
-              <button mat-menu-item (click)="openExcelBulkUpload(row)">
-                <mat-icon>table_view</mat-icon> {{ actionExcelBulk }}
-              </button>
-              <button mat-menu-item (click)="openHistoricReassign(row)">
-                <mat-icon>history_edu</mat-icon> {{ actionHistoricReassign }}
-              </button>
-              <button mat-menu-item (click)="duplicatePosition(row)">
-                <mat-icon>content_copy</mat-icon> {{ actionDuplicate }}
-              </button>
-              @if (!isRowTerminal(row.status)) {
+              @if (canImportCandidates()) {
+                <button mat-menu-item (click)="openCvBulkUpload(row)">
+                  <mat-icon>upload_file</mat-icon> {{ actionCvBulk }}
+                </button>
+                <button mat-menu-item (click)="openExcelBulkUpload(row)">
+                  <mat-icon>table_view</mat-icon> {{ actionExcelBulk }}
+                </button>
+              }
+              @if (canEditSelection()) {
+                <button mat-menu-item (click)="openHistoricReassign(row)">
+                  <mat-icon>history_edu</mat-icon> {{ actionHistoricReassign }}
+                </button>
+              }
+              @if (canCreate()) {
+                <button mat-menu-item (click)="duplicatePosition(row)">
+                  <mat-icon>content_copy</mat-icon> {{ actionDuplicate }}
+                </button>
+              }
+              @if (canEdit() && !isRowTerminal(row.status)) {
                 <button mat-menu-item (click)="publishOnPortal(row)">
                   <mat-icon>public</mat-icon> {{ actionPublishOnPortal }}
                 </button>
@@ -404,7 +416,7 @@
                   <mat-icon>done_all</mat-icon> {{ actionExecuteCancellation }}
                 </button>
               }
-              @if (row.status === 'PUBLISHED') {
+              @if (canEdit() && row.status === 'PUBLISHED') {
                 <button mat-menu-item (click)="generatePublication(row)">
                   <mat-icon>campaign</mat-icon> {{ actionGeneratePublication }}
                 </button>
