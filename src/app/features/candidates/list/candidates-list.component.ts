@@ -48,8 +48,6 @@ import {
   CANDIDATE_NOTES_TOOLTIP_HAS,
   CANDIDATE_NOTES_TOOLTIP_NONE,
 } from '../../../core/i18n/candidate-notes-labels';
-import { AppPermissions } from '../../../core/auth/app-permissions';
-import { PermissionService } from '../../../core/services/permission.service';
 import {
   CandidateChangeLogDialogComponent,
   candidateChangeLogDialogConfig,
