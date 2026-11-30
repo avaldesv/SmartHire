@@ -15,6 +15,7 @@ import {
   PRESELECTION_ROW_VALIDATE_INFO,
   PRESELECTION_ROW_VALIDATE_STUDIES,
   PRESELECTION_ROW_VIEW_DOCUMENTS,
+  PRESELECTION_ROW_VIEW_NOTES,
 } from '../../../core/i18n/preselection-actions-labels';
 
 export type PreselectionRowActionId =
@@ -23,6 +24,8 @@ export type PreselectionRowActionId =
   | 'modifyCompatibility'
   | 'scheduleInterview'
   | 'viewDocuments'
+  | 'viewNotifications'
+  | 'viewNotes'
   | 'validateInfo'
   | 'validateStudies'
   | 'sendSmart'
@@ -30,7 +33,6 @@ export type PreselectionRowActionId =
   | 'generateDocument'
   | 'notifyQuestionnaire'
   | 'inviteEvaluatest'
-  | 'viewNotifications'
   | 'changeStage'
   | 'deselectRow';
 
@@ -77,6 +79,18 @@ export const PRESELECTION_ROW_ACTIONS: readonly PreselectionRowAction[] = [
     permissions: [AppPermissions.CANDIDATE_READ],
   },
   {
+    id: 'viewNotifications',
+    label: PRESELECTION_ROW_VIEW_NOTIFICATIONS,
+    icon: 'notifications',
+    permissions: [AppPermissions.SELECTION_READ],
+  },
+  {
+    id: 'viewNotes',
+    label: PRESELECTION_ROW_VIEW_NOTES,
+    icon: 'description',
+    permissions: [AppPermissions.CANDIDATE_READ],
+  },
+  {
     id: 'validateInfo',
     label: PRESELECTION_ROW_VALIDATE_INFO,
     icon: 'fact_check',
@@ -107,12 +121,6 @@ export const PRESELECTION_ROW_ACTIONS: readonly PreselectionRowAction[] = [
     label: APP_DIALOG_ACTION_GENERATE_DOCUMENTS,
     icon: 'article',
     permissions: [AppPermissions.SELECTION_EDIT],
-  },
-  {
-    id: 'viewNotifications',
-    label: PRESELECTION_ROW_VIEW_NOTIFICATIONS,
-    icon: 'notifications',
-    permissions: [AppPermissions.SELECTION_READ],
   },
   {
     id: 'notifyQuestionnaire',
