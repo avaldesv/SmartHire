@@ -90,6 +90,21 @@ import {
   ScheduleInterviewDialogComponent,
   ScheduleInterviewDialogData,
 } from '../schedule-interview-dialog/schedule-interview-dialog.component';
+import {
+  CandidateNotesDialogComponent,
+  CandidateNotesDialogData,
+  CandidateNotesDialogResult,
+  candidateNotesDialogConfig,
+} from '../candidate-notes-dialog/candidate-notes-dialog.component';
+import {
+  CANDIDATE_NOTES_TOOLTIP_HAS,
+  CANDIDATE_NOTES_TOOLTIP_NONE,
+  CANDIDATE_NOTES_TOOLTIP_POSITION,
+} from '../../../../core/i18n/candidate-notes-labels';
+import {
+  candidateNotesIconClass,
+  candidateNotesIconTone,
+} from '../../../../shared/utils/candidate-notes-indicator';
 
 export interface PositionApplicationsDialogData {
   positionId: number;
@@ -186,6 +201,9 @@ export class PositionApplicationsDialogComponent implements OnInit {
     appointmentTooltip: APP_DIALOG_APPOINTMENT_TOOLTIP,
     appointmentScheduledTooltip: APP_DIALOG_APPOINTMENT_SCHEDULED_TOOLTIP,
     emDash: APP_DIALOG_EM_DASH,
+    notesTooltipNone: CANDIDATE_NOTES_TOOLTIP_NONE,
+    notesTooltipHas: CANDIDATE_NOTES_TOOLTIP_HAS,
+    notesTooltipPosition: CANDIDATE_NOTES_TOOLTIP_POSITION,
   };
 
   loading = true;
@@ -324,6 +342,48 @@ export class PositionApplicationsDialogComponent implements OnInit {
     const last = row.candidateLastName ?? '';
     const name = `${first} ${last}`.trim();
     return name || applicationsDialogCandidateFallback(row.candidateId);
+  }
+
+  notesIconClass(row: CandidateApplicationListItem): string {
+    return candidateNotesIconClass(candidateNotesIconTone(row.hasNotes, row.hasNotesForPosition));
+  }
+
+  notesTooltip(row: CandidateApplicationListItem): string {
+    const tone = candidateNotesIconTone(row.hasNotes, row.hasNotesForPosition);
+    if (tone === 'forPosition') {
+      return this.labels.notesTooltipPosition;
+    }
+    if (tone === 'globalOnly') {
+      return this.labels.notesTooltipHas;
+    }
+    return this.labels.notesTooltipNone;
+  }
+
+  openNotes(row: CandidateApplicationListItem & { selected?: boolean }): void {
+    const ref = this.dialog.open<
+      CandidateNotesDialogComponent,
+      CandidateNotesDialogData,
+      CandidateNotesDialogResult
+    >(
+      CandidateNotesDialogComponent,
+      candidateNotesDialogConfig({
+        candidateId: row.candidateId,
+        firstName: row.candidateFirstName ?? '',
+        lastName: row.candidateLastName ?? '',
+        positionId: this.data.positionId,
+        globalOnly: false,
+        hasNotes: row.hasNotes,
+        hasNotesForPosition: row.hasNotesForPosition,
+      }),
+    );
+    ref.afterClosed().subscribe((result) => {
+      if (result?.hasNotes !== undefined) {
+        row.hasNotes = result.hasNotes;
+      }
+      if (result?.hasNotesForPosition !== undefined) {
+        row.hasNotesForPosition = result.hasNotesForPosition;
+      }
+    });
   }
 
   contactQuestionnaire(row: CandidateApplicationListItem): void {

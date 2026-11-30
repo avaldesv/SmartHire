@@ -1,3 +1,5 @@
+@use '../../../../shared/styles/candidate-notes-icon';
+
 .loading-wrap {
   display: flex;
   justify-content: center;
@@ -32,10 +34,7 @@
 
 .col-candidate-name {
   min-width: 12rem;
-  max-width: 28ch;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  max-width: 20rem;
 }
 
 .col-action-header {

@@ -101,6 +101,8 @@ export interface PreselectionCandidate extends Candidate {
   evaluatestInvited?: boolean | null;
   evaluatestCompleted?: boolean | null;
   evaluatestReminderExhausted?: boolean | null;
+  hasNotes?: boolean;
+  hasNotesForPosition?: boolean;
 }
 
 export interface SystemUser {

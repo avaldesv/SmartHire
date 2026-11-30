@@ -58,10 +58,13 @@ export interface CandidateNotesDialogData {
   globalOnly?: boolean;
   /** Context position for L5 associate checkbox (hidden when globalOnly). */
   positionId?: number;
+  hasNotes?: boolean;
+  hasNotesForPosition?: boolean;
 }
 
 export interface CandidateNotesDialogResult {
   hasNotes: boolean;
+  hasNotesForPosition?: boolean;
 }
 
 export type CandidateNotesDialogView = 'list' | 'form';
@@ -129,6 +132,7 @@ export class CandidateNotesDialogComponent implements OnInit {
   editingNoteId: number | null = null;
   private openedDirectToAdd = false;
   private noteCount = 0;
+  private hasNotesForPositionFlag = false;
 
   readonly noteForm = this.fb.nonNullable.group({
     noteText: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(4000)]],
@@ -160,6 +164,7 @@ export class CandidateNotesDialogComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.hasNotesForPositionFlag = this.data.hasNotesForPosition === true;
     this.loadInitial();
   }
 
@@ -202,6 +207,25 @@ export class CandidateNotesDialogComponent implements OnInit {
     this.total = total;
     this.noteCount = total;
     this.expandedNoteIds.clear();
+    this.refreshPositionNoteIndicator(total);
+  }
+
+  private refreshPositionNoteIndicator(total: number): void {
+    if (!this.showAssociateCheckbox || this.data.positionId == null) {
+      return;
+    }
+    if (total === 0) {
+      this.hasNotesForPositionFlag = false;
+      return;
+    }
+    const pageSize = Math.min(Math.max(total, 1), 200);
+    this.candidateApi.listNotes(this.data.candidateId, 0, pageSize).subscribe({
+      next: (res) => {
+        this.hasNotesForPositionFlag = res.items.some(
+          (note) => note.positionId != null && note.positionId === this.data.positionId,
+        );
+      },
+    });
   }
 
   onPage(e: PageEvent): void {
@@ -340,6 +364,10 @@ export class CandidateNotesDialogComponent implements OnInit {
   }
 
   close(): void {
-    this.dialogRef.close({ hasNotes: this.hasNotes });
+    const result: CandidateNotesDialogResult = { hasNotes: this.hasNotes };
+    if (this.showAssociateCheckbox) {
+      result.hasNotesForPosition = this.hasNotesForPositionFlag;
+    }
+    this.dialogRef.close(result);
   }
 }

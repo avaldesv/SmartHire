@@ -208,6 +208,21 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 import { Observable, filter, switchMap, catchError, concatMap, forkJoin, from, map, of, toArray } from 'rxjs';
 import { PreselectionCandidate } from '../../../shared/models';
 import {
+  CandidateNotesDialogComponent,
+  CandidateNotesDialogData,
+  CandidateNotesDialogResult,
+  candidateNotesDialogConfig,
+} from '../../candidates/dialogs/candidate-notes-dialog/candidate-notes-dialog.component';
+import {
+  CANDIDATE_NOTES_TOOLTIP_HAS,
+  CANDIDATE_NOTES_TOOLTIP_NONE,
+  CANDIDATE_NOTES_TOOLTIP_POSITION,
+} from '../../../core/i18n/candidate-notes-labels';
+import {
+  candidateNotesIconClass,
+  candidateNotesIconTone,
+} from '../../../shared/utils/candidate-notes-indicator';
+import {
   PRESELECTION_ROW_ACTIONS,
   PreselectionRowAction,
   PreselectionRowActionId,
@@ -290,6 +305,9 @@ export class PreselectionComponent implements OnInit {
     bulkRelease: PRESELECTION_BULK_RELEASE,
     bulkReleaseAll: PRESELECTION_BULK_RELEASE_ALL,
     changeStage: PRESELECTION_CHANGE_STAGE,
+    notesTooltipNone: CANDIDATE_NOTES_TOOLTIP_NONE,
+    notesTooltipHas: CANDIDATE_NOTES_TOOLTIP_HAS,
+    notesTooltipPosition: CANDIDATE_NOTES_TOOLTIP_POSITION,
   };
   loading = true;
   bulkLoading = false;
@@ -409,6 +427,8 @@ export class PreselectionComponent implements OnInit {
           evaluatestInvited: app.evaluatestInvited ?? false,
           evaluatestCompleted: app.evaluatestCompleted ?? false,
           evaluatestReminderExhausted: app.evaluatestReminderExhausted ?? false,
+          hasNotes: app.hasNotes,
+          hasNotesForPosition: app.hasNotesForPosition,
         }));
         this.total = res.total;
         this.loading = false;
@@ -425,6 +445,48 @@ export class PreselectionComponent implements OnInit {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
     this.loadApplications();
+  }
+
+  notesIconClass(row: PreselectionCandidate): string {
+    return candidateNotesIconClass(candidateNotesIconTone(row.hasNotes, row.hasNotesForPosition));
+  }
+
+  notesTooltip(row: PreselectionCandidate): string {
+    const tone = candidateNotesIconTone(row.hasNotes, row.hasNotesForPosition);
+    if (tone === 'forPosition') {
+      return this.labels.notesTooltipPosition;
+    }
+    if (tone === 'globalOnly') {
+      return this.labels.notesTooltipHas;
+    }
+    return this.labels.notesTooltipNone;
+  }
+
+  openNotes(row: PreselectionCandidate): void {
+    const ref = this.dialog.open<
+      CandidateNotesDialogComponent,
+      CandidateNotesDialogData,
+      CandidateNotesDialogResult
+    >(
+      CandidateNotesDialogComponent,
+      candidateNotesDialogConfig({
+        candidateId: row.id,
+        firstName: row.firstName,
+        lastName: row.lastName,
+        positionId: this.positionId,
+        globalOnly: false,
+        hasNotes: row.hasNotes,
+        hasNotesForPosition: row.hasNotesForPosition,
+      }),
+    );
+    ref.afterClosed().subscribe((result) => {
+      if (result?.hasNotes !== undefined) {
+        row.hasNotes = result.hasNotes;
+      }
+      if (result?.hasNotesForPosition !== undefined) {
+        row.hasNotesForPosition = result.hasNotesForPosition;
+      }
+    });
   }
 
   openPoolDialog(): void {
