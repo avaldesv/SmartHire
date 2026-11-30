@@ -9,7 +9,11 @@ import { ShDatepickerFieldComponent } from '../../../../shared/components/datepi
 import { ShTimepickerFieldComponent } from '../../../../shared/components/timepicker-field/sh-timepicker-field.component';
 import { resolveWizardFieldLabel } from '../requisition-wizard-labels';
 import { REQUISITION_SCOPE_LOADING } from '../../../../core/i18n/requisition-wizard-labels';
-import { isRequisitionPositiveIntegerField } from '../requisition-integer.util';
+import {
+  isRequisitionNonNegativeIntegerField,
+  isRequisitionPositiveIntegerField,
+} from '../requisition-integer.util';
+import { REQUISITION_HIRED_BLOCK_DAYS_HINT } from '../../../../core/i18n/requisition-candidate-block-labels';
 import { resolveRequisitionWizardFieldError } from '../requisition-wizard-field-errors.util';
 import { isRequisitionMoneyField } from '../requisition-money.util';
 import { MoneyStepperFieldComponent } from '../money-stepper-field/money-stepper-field.component';
@@ -75,7 +79,20 @@ export class DynamicWizardFieldComponent {
     if (!this.isNumber || this.isMoney) {
       return null;
     }
-    return isRequisitionPositiveIntegerField(this.field.fieldKey) ? 1 : 0;
+    if (isRequisitionPositiveIntegerField(this.field.fieldKey)) {
+      return 1;
+    }
+    if (isRequisitionNonNegativeIntegerField(this.field.fieldKey)) {
+      return 0;
+    }
+    return 0;
+  }
+
+  get inputHint(): string | null {
+    if (this.field.fieldKey === 'hiredCandidateBlockDays') {
+      return REQUISITION_HIRED_BLOCK_DAYS_HINT;
+    }
+    return null;
   }
 
   get numberStep(): number | null {

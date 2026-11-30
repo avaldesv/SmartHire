@@ -69,6 +69,8 @@
     }
     @if (validationError; as errorMessage) {
       <mat-error>{{ errorMessage }}</mat-error>
+    } @else if (inputHint) {
+      <mat-hint>{{ inputHint }}</mat-hint>
     }
   </mat-form-field>
 }

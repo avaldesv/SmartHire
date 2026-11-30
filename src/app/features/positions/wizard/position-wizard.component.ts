@@ -33,6 +33,8 @@ import { CatalogGeographyService } from '../../../core/services/catalog-geograph
 import { CatalogPositionService } from '../../../core/services/catalog-position.service';
 import { DynamicRequisitionWizardService } from '../../../core/services/dynamic-requisition-wizard.service';
 import { PositionService } from '../../../core/services/position.service';
+import { CatalogCompanyService } from '../../../core/services/catalog-company.service';
+import { TenantContextService } from '../../../core/services/tenant-context.service';
 import { SecurityRecruiterGroupService } from '../../../core/services/security-recruiter-group.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { CreatePositionRequest, PositionDetail } from '../../../shared/models/position.model';
@@ -43,7 +45,13 @@ import {
   hydrateDynamicFormValues,
   patchDynamicForm,
   refreshDynamicValidators,
+  setCompanyCandidateBlockPolicyHook,
 } from './dynamic-wizard-payload.util';
+import {
+  applyCompanyCandidateBlockMasterPolicy,
+  CompanyCandidateBlockPolicy,
+  mergeCompanyCandidateBlockCreateDefaults,
+} from './requisition-candidate-block.util';
 import { findResolvedField, isFieldReadOnly } from './dynamic-wizard-rules.util';
 import {
   REQUISITION_WIZARD_CANCEL,
@@ -163,6 +171,8 @@ export class PositionWizardComponent implements OnInit {
   private readonly positionService = inject(PositionService);
   private readonly recruiterGroupService = inject(SecurityRecruiterGroupService);
   private readonly dynamicWizardService = inject(DynamicRequisitionWizardService);
+  private readonly companyService = inject(CatalogCompanyService);
+  private readonly tenantContext = inject(TenantContextService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
   /** Temporarily disables linear guard so Guardar can jump to the first invalid step. */
@@ -194,6 +204,7 @@ export class PositionWizardComponent implements OnInit {
   private readonly dynamicUiStop$ = new Subject<void>();
   /** Cached default group for create payload when the form field is absent. */
   private defaultRecruiterGroupId: number | null = null;
+  private companyCandidateBlockPolicy: CompanyCandidateBlockPolicy | null = null;
 
   get isEditMode(): boolean {
     return this.editPositionId != null;
@@ -387,6 +398,7 @@ export class PositionWizardComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.setupCompanyCandidateBlockPolicy();
     this.setupScopeResolvePipeline();
     this.setupCountryCascade();
     this.setupResolveWatch();
@@ -877,6 +889,12 @@ export class PositionWizardComponent implements OnInit {
     this.missingPublishedFormConfig = false;
     this.useDynamicWizard = true;
     this.resolvedConfig = config;
+    if (!this.isEditMode && this.companyCandidateBlockPolicy) {
+      preservedValues = mergeCompanyCandidateBlockCreateDefaults(
+        preservedValues,
+        this.companyCandidateBlockPolicy,
+      );
+    }
     this.dynamicForm = this.dynamicWizardService.buildForm(config);
     this.dynamicSelectedIndex = 0;
     patchDynamicForm(this.dynamicForm, preservedValues, config);
@@ -895,6 +913,39 @@ export class PositionWizardComponent implements OnInit {
       this.applyDefaultRecruiterGroup(preservedValues, countryId);
     }
     this.suppressScopeResolve = false;
+  }
+
+  private setupCompanyCandidateBlockPolicy(): void {
+    setCompanyCandidateBlockPolicyHook((form) => {
+      if (this.companyCandidateBlockPolicy) {
+        applyCompanyCandidateBlockMasterPolicy(form, this.companyCandidateBlockPolicy);
+      }
+    });
+    this.destroyRef.onDestroy(() => setCompanyCandidateBlockPolicyHook(null));
+
+    this.companyService
+      .getById(this.tenantContext.getCompanyId())
+      .pipe(
+        catchError(() => of(null)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((company) => {
+        if (!company) {
+          return;
+        }
+        this.companyCandidateBlockPolicy = company;
+        if (!this.isEditMode && this.dynamicForm && this.resolvedConfig) {
+          const merged = mergeCompanyCandidateBlockCreateDefaults(
+            flattenDynamicFormValues(this.dynamicForm),
+            company,
+          );
+          patchDynamicForm(this.dynamicForm, merged, this.resolvedConfig);
+        }
+        if (this.dynamicForm && this.resolvedConfig) {
+          applyCompanyCandidateBlockMasterPolicy(this.dynamicForm, company);
+          refreshDynamicValidators(this.dynamicForm, this.resolvedConfig);
+        }
+      });
   }
 
   /** Preselect lowest-id recruiter group membership for create flow. */

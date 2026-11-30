@@ -103,6 +103,9 @@ export interface CreatePositionRequest {
   rotatingShifts?: boolean | null;
   commitmentDate?: string | null;
   hiringDate?: string | null;
+  hiredCandidateBlockEnabled?: boolean | null;
+  hiredCandidateBlockDays?: number | null;
+  nonHiredCandidateBlockEnabled?: boolean | null;
   hiringRequirements?: number[] | null;
   tools?: number[] | null;
   recruiterGroupId?: number | null;
