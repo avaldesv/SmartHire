@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatInputModule } from '@angular/material/input';
 import { PageEvent } from '@angular/material/paginator';
 import { ShPaginatorComponent } from '../../../shared/components/paginator/sh-paginator.component';
@@ -41,12 +42,20 @@ import {
   CANDIDATE_BLOCK_UPDATE_ERROR,
   CANDIDATE_CHANGE_LOG_ACTION,
 } from '../../../core/i18n/candidate-block-labels';
+import {
+  CANDIDATE_NOTES_TOOLTIP_HAS,
+  CANDIDATE_NOTES_TOOLTIP_NONE,
+} from '../../../core/i18n/candidate-notes-labels';
 import { AppPermissions } from '../../../core/auth/app-permissions';
 import { PermissionService } from '../../../core/services/permission.service';
 import {
   CandidateChangeLogDialogComponent,
   candidateChangeLogDialogConfig,
 } from '../dialogs/candidate-change-log-dialog/candidate-change-log-dialog.component';
+import {
+  CandidateNotesDialogComponent,
+  candidateNotesDialogConfig,
+} from '../dialogs/candidate-notes-dialog/candidate-notes-dialog.component';
 import { CandidateApiService } from '../../../core/services/candidate-api.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { CandidateListItem } from '../../../shared/models/candidate.model';
@@ -65,6 +74,7 @@ import { TableRowActionsComponent } from '../../../shared/components/table-row-a
     MatInputModule,
     MatButtonModule,
     MatIconModule,
+    MatTooltipModule,
     MatProgressSpinnerModule,
     MatSlideToggle,
     PageHeaderComponent,
@@ -99,6 +109,8 @@ export class CandidatesListComponent implements OnInit {
     blocked: CANDIDATE_BLOCK_BLOCKED,
     released: CANDIDATE_BLOCK_RELEASED,
     history: CANDIDATE_CHANGE_LOG_ACTION,
+    notesTooltipHas: CANDIDATE_NOTES_TOOLTIP_HAS,
+    notesTooltipNone: CANDIDATE_NOTES_TOOLTIP_NONE,
     yes: CANDIDATES_LIST_YES,
     no: CANDIDATES_LIST_NO,
   };
@@ -185,5 +197,26 @@ export class CandidatesListComponent implements OnInit {
         lastName: row.lastName,
       }),
     );
+  }
+
+  notesTooltip(row: CandidateListItem): string {
+    return row.hasNotes === true ? this.ui.notesTooltipHas : this.ui.notesTooltipNone;
+  }
+
+  openNotes(row: CandidateListItem): void {
+    const ref = this.dialog.open(
+      CandidateNotesDialogComponent,
+      candidateNotesDialogConfig({
+        candidateId: row.id,
+        firstName: row.firstName,
+        lastName: row.lastName,
+        globalOnly: true,
+      }),
+    );
+    ref.afterClosed().subscribe((result) => {
+      if (result?.hasNotes !== undefined) {
+        row.hasNotes = result.hasNotes;
+      }
+    });
   }
 }

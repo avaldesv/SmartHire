@@ -9,8 +9,12 @@ import {
   CandidateCvDownloadUrlResponse,
   CandidateListItem,
   CandidateListResponse,
+  CandidateNoteItem,
+  CandidateNotePage,
+  CreateCandidateNoteRequest,
   CreateCandidateRequest,
   CreateCandidateResponse,
+  UpdateCandidateNoteRequest,
   UpdateCandidateRequest,
   UpdateCandidateResponse,
 } from '../../shared/models/candidate.model';
@@ -85,6 +89,43 @@ export class CandidateApiService {
       { blocked },
       { headers: this.api.buildHeaders() },
     );
+  }
+
+  listNotes(
+    candidateId: number,
+    page = 0,
+    size = 10,
+  ): Observable<{ items: CandidateNoteItem[]; total: number }> {
+    const body = { filters: [] as string[], ordersBy: ['createAt:desc'] as string[] };
+    return this.http
+      .post<CandidateNotePage>(this.api.apiUrl(`/api/v1/candidates/${candidateId}/notes/list`), body, {
+        headers: this.api.buildHeaders(page, size),
+      })
+      .pipe(map((res) => ({ items: res.data ?? [], total: res.pagination?.total ?? 0 })));
+  }
+
+  createNote(candidateId: number, request: CreateCandidateNoteRequest): Observable<CandidateNoteItem> {
+    return this.http.post<CandidateNoteItem>(this.api.apiUrl(`/api/v1/candidates/${candidateId}/notes`), request, {
+      headers: this.api.buildHeaders(),
+    });
+  }
+
+  updateNote(
+    candidateId: number,
+    noteId: number,
+    request: UpdateCandidateNoteRequest,
+  ): Observable<CandidateNoteItem> {
+    return this.http.put<CandidateNoteItem>(
+      this.api.apiUrl(`/api/v1/candidates/${candidateId}/notes/${noteId}`),
+      request,
+      { headers: this.api.buildHeaders() },
+    );
+  }
+
+  deleteNote(candidateId: number, noteId: number): Observable<void> {
+    return this.http.delete<void>(this.api.apiUrl(`/api/v1/candidates/${candidateId}/notes/${noteId}`), {
+      headers: this.api.buildHeaders(),
+    });
   }
 
   listChangeLog(
