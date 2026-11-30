@@ -21,6 +21,12 @@
   width: 100%;
 }
 
+.notes-table--refreshing {
+  opacity: 0.72;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
 /* Extra 360px from the +40% dialog width (900 → 1260) goes to Nota. */
 .notes-table .mat-column-noteText {
   min-width: 720px;

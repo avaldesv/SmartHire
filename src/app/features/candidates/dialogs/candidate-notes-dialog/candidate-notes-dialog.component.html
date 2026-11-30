@@ -1,11 +1,11 @@
 <sh-modal-form [title]="view === 'list' ? ui.title : formTitle" [subtitle]="candidateName">
-  @if (view === 'list') {
-    @if (loading) {
-      <div class="loading-wrap"><mat-spinner diameter="36" /></div>
-    } @else if (rows.length === 0) {
+  @if (initialLoading) {
+    <div class="loading-wrap"><mat-spinner diameter="36" /></div>
+  } @else if (view === 'list') {
+    @if (rows.length === 0) {
       <p class="empty-state">{{ ui.empty }}</p>
     } @else {
-      <div class="sh-table-wrap">
+      <div class="sh-table-wrap" [class.notes-table--refreshing]="refreshing">
         <table mat-table class="notes-table" [dataSource]="rows">
           <ng-container matColumnDef="createdAt">
             <th mat-header-cell *matHeaderCellDef>{{ ui.colDate }}</th>
@@ -41,11 +41,11 @@
               <sh-table-row-actions
                 [showView]="false"
                 [showEdit]="true"
-                [editDisabled]="saving || deletingId === row.id"
+                [editDisabled]="saving || deletingId === row.id || refreshing"
                 (editClick)="openEdit(row)"
                 [showDelete]="true"
                 [deleteLabel]="ui.deleteLabel"
-                [deleteDisabled]="deletingId === row.id || saving"
+                [deleteDisabled]="deletingId === row.id || saving || refreshing"
                 (deleteClick)="deleteNote(row)"
               />
             </td>
@@ -56,7 +56,7 @@
       </div>
     }
 
-    @if (!loading && total > 0) {
+    @if (total > 0) {
       <sh-paginator
         [length]="total"
         [pageSize]="pageSize"
@@ -81,9 +81,11 @@
   }
 
   <div shModalActions>
-    @if (view === 'list') {
+    @if (initialLoading) {
+      <button mat-flat-button color="primary" type="button" (click)="close()">{{ ui.close }}</button>
+    } @else if (view === 'list') {
       @if (canEdit) {
-        <button mat-stroked-button type="button" (click)="openAdd()" [disabled]="loading">{{ ui.add }}</button>
+        <button mat-stroked-button type="button" (click)="openAdd()" [disabled]="refreshing">{{ ui.add }}</button>
       }
       <button mat-flat-button color="primary" type="button" (click)="close()">{{ ui.close }}</button>
     } @else {
