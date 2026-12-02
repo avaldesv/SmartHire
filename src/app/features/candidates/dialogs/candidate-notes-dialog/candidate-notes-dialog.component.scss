@@ -17,31 +17,80 @@
   color: #64748b;
 }
 
-.notes-table {
-  width: 100%;
+.notes-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: min(60vh, 560px);
+  overflow: auto;
+  padding: 2px 2px 8px;
 }
 
-.notes-table--refreshing {
+.notes-cards--refreshing {
   opacity: 0.72;
   pointer-events: none;
   transition: opacity 0.15s ease;
 }
 
-/* Extra 360px from the +40% dialog width (900 → 1260) goes to Nota. */
-.notes-table .mat-column-noteText {
-  min-width: 720px;
-  width: 720px;
+.note-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #fff;
 }
 
-.note-text-cell {
-  min-width: 720px;
-  max-width: 720px;
-  white-space: normal;
+.note-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.note-card__scope {
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.note-card__body {
   line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.note-card__attachment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: #334155;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.attachment-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0d9488;
+  cursor: pointer;
+  text-decoration: underline;
+  font: inherit;
+}
+
+.note-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .show-toggle-btn {
-  margin-left: 6px;
+  margin-top: 4px;
   padding: 0;
   border: 0;
   background: none;
@@ -59,4 +108,33 @@
 
 .note-field {
   width: 100%;
+}
+
+.attachment-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attachment-block__label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.attachment-block__hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.attachment-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.attachment-picker {
+  display: inline-flex;
+  width: fit-content;
 }

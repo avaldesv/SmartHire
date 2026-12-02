@@ -26,6 +26,10 @@ export interface CandidateNoteItem {
   positionId: number | null;
   requisitionNo: string | null;
   noteText: string;
+  attachmentFileName?: string | null;
+  attachmentContentType?: string | null;
+  attachmentSizeBytes?: number | null;
+  attachmentDownloadUrl?: string | null;
 }
 
 export interface CandidateNotePage {
@@ -33,13 +37,16 @@ export interface CandidateNotePage {
   pagination: { page: number; pageSize: number; total: number };
 }
 
-export interface CreateCandidateNoteRequest {
+export interface CreateCandidateNotePayload {
   noteText: string;
   positionId?: number | null;
+  file?: File | null;
 }
 
-export interface UpdateCandidateNoteRequest {
+export interface UpdateCandidateNotePayload {
   noteText: string;
+  file?: File | null;
+  removeAttachment?: boolean;
 }
 
 export interface CandidateBlockOverrideResponse {

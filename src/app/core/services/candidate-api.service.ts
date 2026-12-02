@@ -11,10 +11,10 @@ import {
   CandidateListResponse,
   CandidateNoteItem,
   CandidateNotePage,
-  CreateCandidateNoteRequest,
+  CreateCandidateNotePayload,
   CreateCandidateRequest,
   CreateCandidateResponse,
-  UpdateCandidateNoteRequest,
+  UpdateCandidateNotePayload,
   UpdateCandidateRequest,
   UpdateCandidateResponse,
 } from '../../shared/models/candidate.model';
@@ -95,8 +95,13 @@ export class CandidateApiService {
     candidateId: number,
     page = 0,
     size = 10,
+    contextPositionId?: number | null,
   ): Observable<{ items: CandidateNoteItem[]; total: number }> {
-    const body = { filters: [] as string[], ordersBy: ['createAt:desc'] as string[] };
+    const body = {
+      filters: [] as string[],
+      ordersBy: ['createAt:desc'] as string[],
+      contextPositionId: contextPositionId ?? null,
+    };
     return this.http
       .post<CandidateNotePage>(this.api.apiUrl(`/api/v1/candidates/${candidateId}/notes/list`), body, {
         headers: this.api.buildHeaders(page, size),
@@ -104,21 +109,35 @@ export class CandidateApiService {
       .pipe(map((res) => ({ items: res.data ?? [], total: res.pagination?.total ?? 0 })));
   }
 
-  createNote(candidateId: number, request: CreateCandidateNoteRequest): Observable<CandidateNoteItem> {
-    return this.http.post<CandidateNoteItem>(this.api.apiUrl(`/api/v1/candidates/${candidateId}/notes`), request, {
-      headers: this.api.buildHeaders(),
+  createNote(candidateId: number, request: CreateCandidateNotePayload): Observable<CandidateNoteItem> {
+    const formData = new FormData();
+    formData.append('noteText', request.noteText);
+    if (request.positionId != null) {
+      formData.append('positionId', String(request.positionId));
+    }
+    if (request.file) {
+      formData.append('file', request.file, request.file.name);
+    }
+    return this.http.post<CandidateNoteItem>(this.api.apiUrl(`/api/v1/candidates/${candidateId}/notes`), formData, {
+      headers: this.api.buildMultipartHeaders(),
     });
   }
 
   updateNote(
     candidateId: number,
     noteId: number,
-    request: UpdateCandidateNoteRequest,
+    request: UpdateCandidateNotePayload,
   ): Observable<CandidateNoteItem> {
+    const formData = new FormData();
+    formData.append('noteText', request.noteText);
+    formData.append('removeAttachment', request.removeAttachment === true ? 'true' : 'false');
+    if (request.file) {
+      formData.append('file', request.file, request.file.name);
+    }
     return this.http.put<CandidateNoteItem>(
       this.api.apiUrl(`/api/v1/candidates/${candidateId}/notes/${noteId}`),
-      request,
-      { headers: this.api.buildHeaders() },
+      formData,
+      { headers: this.api.buildMultipartHeaders() },
     );
   }
 

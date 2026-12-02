@@ -5,10 +5,10 @@ import { MAT_DIALOG_DATA, MatDialogConfig, MatDialogRef } from '@angular/materia
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatTableModule } from '@angular/material/table';
 import { filter, switchMap } from 'rxjs';
 import { AppPermissions } from '../../../../core/auth/app-permissions';
 import { catalogDialogConfig } from '../../../../core/dialog/catalog-dialog.constants';
@@ -16,12 +16,15 @@ import { FeedbackDialogService } from '../../../../core/feedback/feedback-dialog
 import {
   CANDIDATE_NOTES_ADD,
   CANDIDATE_NOTES_ASSOCIATE_REQUISITION,
+  CANDIDATE_NOTES_ATTACHMENT,
+  CANDIDATE_NOTES_ATTACHMENT_CHOOSE,
+  CANDIDATE_NOTES_ATTACHMENT_HINT,
+  CANDIDATE_NOTES_ATTACHMENT_OPEN,
+  CANDIDATE_NOTES_ATTACHMENT_REMOVE,
+  CANDIDATE_NOTES_ATTACHMENT_SIZE_ERROR,
+  CANDIDATE_NOTES_ATTACHMENT_TYPE_ERROR,
   CANDIDATE_NOTES_CANCEL,
   CANDIDATE_NOTES_CLOSE,
-  CANDIDATE_NOTES_COL_DATE,
-  CANDIDATE_NOTES_COL_SCOPE,
-  CANDIDATE_NOTES_COL_TEXT,
-  CANDIDATE_NOTES_COL_USER,
   CANDIDATE_NOTES_CREATE_ERROR,
   CANDIDATE_NOTES_CREATE_SUCCESS,
   CANDIDATE_NOTES_DELETE_CONFIRM,
@@ -47,7 +50,6 @@ import {
   ShModalActionsDirective,
   ShModalFormComponent,
 } from '../../../../shared/components/modal-form/sh-modal-form.component';
-import { TableRowActionsComponent } from '../../../../shared/components/table-row-actions/table-row-actions.component';
 import { CandidateNoteItem } from '../../../../shared/models/candidate.model';
 
 export interface CandidateNotesDialogData {
@@ -56,7 +58,7 @@ export interface CandidateNotesDialogData {
   lastName: string;
   /** When true, new notes are always global (candidates list). */
   globalOnly?: boolean;
-  /** Context position for L5 associate checkbox (hidden when globalOnly). */
+  /** Context position for associate checkbox and list order. */
   positionId?: number;
   hasNotes?: boolean;
   hasNotesForPosition?: boolean;
@@ -69,12 +71,14 @@ export interface CandidateNotesDialogResult {
 
 export type CandidateNotesDialogView = 'list' | 'form';
 
+const ALLOWED_EXTENSIONS = new Set(['pdf', 'doc', 'docx', 'jpg', 'jpeg']);
+const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+
 export function candidateNotesDialogConfig(
   data: CandidateNotesDialogData,
   extra: MatDialogConfig = {},
 ): MatDialogConfig<CandidateNotesDialogData> {
-  // Former 900px + 40% → extra width reserved for the Nota column.
-  return catalogDialogConfig('1260px', { data, ...extra }) as MatDialogConfig<CandidateNotesDialogData>;
+  return catalogDialogConfig('920px', { data, ...extra }) as MatDialogConfig<CandidateNotesDialogData>;
 }
 
 @Component({
@@ -83,16 +87,15 @@ export function candidateNotesDialogConfig(
   imports: [
     DatePipe,
     ReactiveFormsModule,
-    MatTableModule,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
     MatCheckboxModule,
+    MatIconModule,
     MatProgressSpinnerModule,
     ShPaginatorComponent,
     ShModalFormComponent,
     ShModalActionsDirective,
-    TableRowActionsComponent,
   ],
   templateUrl: './candidate-notes-dialog.component.html',
   styleUrl: './candidate-notes-dialog.component.scss',
@@ -107,10 +110,6 @@ export class CandidateNotesDialogComponent implements OnInit {
 
   readonly ui = {
     title: CANDIDATE_NOTES_TITLE,
-    colDate: CANDIDATE_NOTES_COL_DATE,
-    colUser: CANDIDATE_NOTES_COL_USER,
-    colScope: CANDIDATE_NOTES_COL_SCOPE,
-    colText: CANDIDATE_NOTES_COL_TEXT,
     empty: CANDIDATE_NOTES_EMPTY,
     add: CANDIDATE_NOTES_ADD,
     fieldText: CANDIDATE_NOTES_FIELD_TEXT,
@@ -122,6 +121,11 @@ export class CandidateNotesDialogComponent implements OnInit {
     showLess: CANDIDATE_NOTES_SHOW_LESS,
     editLabel: COMMON_EDIT,
     deleteLabel: COMMON_DELETE,
+    attachment: CANDIDATE_NOTES_ATTACHMENT,
+    attachmentChoose: CANDIDATE_NOTES_ATTACHMENT_CHOOSE,
+    attachmentOpen: CANDIDATE_NOTES_ATTACHMENT_OPEN,
+    attachmentRemove: CANDIDATE_NOTES_ATTACHMENT_REMOVE,
+    attachmentHint: CANDIDATE_NOTES_ATTACHMENT_HINT,
   };
   readonly scopeLabel = candidateNoteScopeLabel;
   readonly notePreviewLength = 100;
@@ -140,9 +144,6 @@ export class CandidateNotesDialogComponent implements OnInit {
     associateToPosition: [true],
   });
 
-  readonly columns = ['createdAt', 'userDisplayName', 'scope', 'noteText', 'actions'];
-  readonly listColumns = this.canEdit ? this.columns : this.columns.filter((c) => c !== 'actions');
-
   /** True until the first notes fetch finishes — avoids empty/list flash. */
   initialLoading = true;
   refreshing = false;
@@ -153,6 +154,10 @@ export class CandidateNotesDialogComponent implements OnInit {
   pageIndex = 0;
   pageSize = 10;
   private readonly expandedNoteIds = new Set<number>();
+
+  selectedFile: File | null = null;
+  removeExistingAttachment = false;
+  existingAttachmentName: string | null = null;
 
   get candidateName(): string {
     return `${this.data.firstName ?? ''} ${this.data.lastName ?? ''}`.trim();
@@ -166,6 +171,10 @@ export class CandidateNotesDialogComponent implements OnInit {
     return this.noteCount > 0;
   }
 
+  get contextPositionId(): number | null {
+    return this.showAssociateCheckbox && this.data.positionId != null ? this.data.positionId : null;
+  }
+
   ngOnInit(): void {
     this.hasNotesForPositionFlag = this.data.hasNotesForPosition === true;
     this.loadInitial();
@@ -173,44 +182,49 @@ export class CandidateNotesDialogComponent implements OnInit {
 
   private loadInitial(): void {
     this.initialLoading = true;
-    this.candidateApi.listNotes(this.data.candidateId, this.pageIndex, this.pageSize).subscribe({
-      next: (res) => {
-        this.applyListResult(res.items, res.total);
-        if (res.total === 0 && this.canEdit) {
-          this.openedDirectToAdd = true;
-          this.view = 'form';
-          this.editingNoteId = null;
-          this.noteForm.reset({ noteText: '', associateToPosition: true });
-        } else {
+    this.candidateApi
+      .listNotes(this.data.candidateId, this.pageIndex, this.pageSize, this.contextPositionId)
+      .subscribe({
+        next: (res) => {
+          this.applyListResult(res.items, res.total);
+          if (res.total === 0 && this.canEdit) {
+            this.openedDirectToAdd = true;
+            this.view = 'form';
+            this.editingNoteId = null;
+            this.resetAttachmentState();
+            this.noteForm.reset({ noteText: '', associateToPosition: true });
+          } else {
+            this.view = 'list';
+          }
+          this.initialLoading = false;
+        },
+        error: (err) => {
           this.view = 'list';
-        }
-        // Reveal content only after notes are loaded and view is decided.
-        this.initialLoading = false;
-      },
-      error: (err) => {
-        this.view = 'list';
-        this.initialLoading = false;
-        this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_LOAD_ERROR });
-      },
-    });
+          this.initialLoading = false;
+          this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_LOAD_ERROR });
+        },
+      });
   }
 
   load(options?: { revealList?: boolean }): void {
     this.refreshing = true;
-    this.candidateApi.listNotes(this.data.candidateId, this.pageIndex, this.pageSize).subscribe({
-      next: (res) => {
-        this.applyListResult(res.items, res.total);
-        if (options?.revealList) {
-          this.view = 'list';
-          this.editingNoteId = null;
-        }
-        this.refreshing = false;
-      },
-      error: (err) => {
-        this.refreshing = false;
-        this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_LOAD_ERROR });
-      },
-    });
+    this.candidateApi
+      .listNotes(this.data.candidateId, this.pageIndex, this.pageSize, this.contextPositionId)
+      .subscribe({
+        next: (res) => {
+          this.applyListResult(res.items, res.total);
+          if (options?.revealList) {
+            this.view = 'list';
+            this.editingNoteId = null;
+            this.resetAttachmentState();
+          }
+          this.refreshing = false;
+        },
+        error: (err) => {
+          this.refreshing = false;
+          this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_LOAD_ERROR });
+        },
+      });
   }
 
   private applyListResult(items: CandidateNoteItem[], total: number): void {
@@ -218,25 +232,14 @@ export class CandidateNotesDialogComponent implements OnInit {
     this.total = total;
     this.noteCount = total;
     this.expandedNoteIds.clear();
-    this.refreshPositionNoteIndicator(total);
-  }
-
-  private refreshPositionNoteIndicator(total: number): void {
-    if (!this.showAssociateCheckbox || this.data.positionId == null) {
-      return;
+    if (this.contextPositionId != null) {
+      if (total === 0) {
+        this.hasNotesForPositionFlag = false;
+      } else if (this.pageIndex === 0) {
+        // API puts context-position notes first; page 0 is authoritative.
+        this.hasNotesForPositionFlag = items.some((n) => n.positionId === this.contextPositionId);
+      }
     }
-    if (total === 0) {
-      this.hasNotesForPositionFlag = false;
-      return;
-    }
-    const pageSize = Math.min(Math.max(total, 1), 200);
-    this.candidateApi.listNotes(this.data.candidateId, 0, pageSize).subscribe({
-      next: (res) => {
-        this.hasNotesForPositionFlag = res.items.some(
-          (note) => note.positionId != null && note.positionId === this.data.positionId,
-        );
-      },
-    });
   }
 
   onPage(e: PageEvent): void {
@@ -248,12 +251,16 @@ export class CandidateNotesDialogComponent implements OnInit {
   openAdd(): void {
     this.view = 'form';
     this.editingNoteId = null;
+    this.resetAttachmentState();
     this.noteForm.reset({ noteText: '', associateToPosition: true });
   }
 
   openEdit(row: CandidateNoteItem): void {
     this.view = 'form';
     this.editingNoteId = row.id;
+    this.selectedFile = null;
+    this.removeExistingAttachment = false;
+    this.existingAttachmentName = row.attachmentFileName ?? null;
     this.noteForm.patchValue({ noteText: row.noteText, associateToPosition: true });
   }
 
@@ -264,6 +271,41 @@ export class CandidateNotesDialogComponent implements OnInit {
     }
     this.view = 'list';
     this.editingNoteId = null;
+    this.resetAttachmentState();
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    input.value = '';
+    if (!file) {
+      return;
+    }
+    const validationError = this.validateAttachment(file);
+    if (validationError) {
+      this.feedback.showError(this.ui.attachment, validationError);
+      return;
+    }
+    this.selectedFile = file;
+    this.removeExistingAttachment = false;
+  }
+
+  clearSelectedFile(): void {
+    this.selectedFile = null;
+  }
+
+  markRemoveAttachment(): void {
+    this.removeExistingAttachment = true;
+    this.selectedFile = null;
+    this.existingAttachmentName = null;
+  }
+
+  openAttachment(row: CandidateNoteItem): void {
+    const url = row.attachmentDownloadUrl?.trim();
+    if (!url) {
+      return;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   saveNote(): void {
@@ -274,6 +316,13 @@ export class CandidateNotesDialogComponent implements OnInit {
     const noteText = this.noteForm.controls.noteText.value.trim();
     if (!noteText) {
       return;
+    }
+    if (this.selectedFile) {
+      const validationError = this.validateAttachment(this.selectedFile);
+      if (validationError) {
+        this.feedback.showError(this.ui.attachment, validationError);
+        return;
+      }
     }
 
     this.saving = true;
@@ -287,7 +336,11 @@ export class CandidateNotesDialogComponent implements OnInit {
           ? this.data.positionId
           : undefined;
       this.candidateApi
-        .createNote(this.data.candidateId, { noteText, positionId: positionId ?? null })
+        .createNote(this.data.candidateId, {
+          noteText,
+          positionId: positionId ?? null,
+          file: this.selectedFile,
+        })
         .subscribe({
           next: () => {
             onDone();
@@ -304,17 +357,23 @@ export class CandidateNotesDialogComponent implements OnInit {
       return;
     }
 
-    this.candidateApi.updateNote(this.data.candidateId, this.editingNoteId, { noteText }).subscribe({
-      next: () => {
-        onDone();
-        this.feedback.showSuccess(CANDIDATE_NOTES_UPDATE_SUCCESS);
-        this.load({ revealList: true });
-      },
-      error: (err) => {
-        onDone();
-        this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_UPDATE_ERROR });
-      },
-    });
+    this.candidateApi
+      .updateNote(this.data.candidateId, this.editingNoteId, {
+        noteText,
+        file: this.selectedFile,
+        removeAttachment: this.removeExistingAttachment && !this.selectedFile,
+      })
+      .subscribe({
+        next: () => {
+          onDone();
+          this.feedback.showSuccess(CANDIDATE_NOTES_UPDATE_SUCCESS);
+          this.load({ revealList: true });
+        },
+        error: (err) => {
+          onDone();
+          this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_UPDATE_ERROR });
+        },
+      });
   }
 
   deleteNote(row: CandidateNoteItem): void {
@@ -377,5 +436,24 @@ export class CandidateNotesDialogComponent implements OnInit {
       result.hasNotesForPosition = this.hasNotesForPositionFlag;
     }
     this.dialogRef.close(result);
+  }
+
+  private resetAttachmentState(): void {
+    this.selectedFile = null;
+    this.removeExistingAttachment = false;
+    this.existingAttachmentName = null;
+  }
+
+  private validateAttachment(file: File): string | null {
+    const ext = file.name.includes('.')
+      ? file.name.slice(file.name.lastIndexOf('.') + 1).toLowerCase()
+      : '';
+    if (!ALLOWED_EXTENSIONS.has(ext)) {
+      return CANDIDATE_NOTES_ATTACHMENT_TYPE_ERROR;
+    }
+    if (file.size > MAX_ATTACHMENT_BYTES) {
+      return CANDIDATE_NOTES_ATTACHMENT_SIZE_ERROR;
+    }
+    return null;
   }
 }
