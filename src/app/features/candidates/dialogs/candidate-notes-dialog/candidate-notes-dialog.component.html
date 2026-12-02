@@ -8,45 +8,39 @@
       <div class="notes-cards" [class.notes-cards--refreshing]="refreshing">
         @for (row of rows; track row.id) {
           <article class="note-card">
-            <header class="note-card__meta">
-              <div class="note-card__meta-info">
-                <span class="note-card__date">{{ row.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
-                <span class="note-card__user">{{ row.userDisplayName || '—' }}</span>
-                <span class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</span>
+            <header class="note-card__header">
+              <div class="note-card__identity">
+                <div class="note-card__user">{{ row.userDisplayName || '—' }}</div>
+                <div class="note-card__date">{{ noteDisplayDate(row) | date: 'dd/MM/yyyy HH:mm' }}</div>
+                <div class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</div>
               </div>
               @if (canEdit) {
                 <div class="note-card__actions">
                   <button
-                    mat-stroked-button
+                    mat-icon-button
                     type="button"
-                    class="note-card__action-btn"
+                    [matTooltip]="ui.editLabel"
+                    [attr.aria-label]="ui.editLabel"
                     (click)="openEdit(row)"
                     [disabled]="saving || deletingId === row.id || refreshing"
                   >
-                    {{ ui.editLabel }}
+                    <mat-icon>edit</mat-icon>
                   </button>
                   <button
-                    mat-stroked-button
+                    mat-icon-button
                     color="warn"
                     type="button"
-                    class="note-card__action-btn"
+                    [matTooltip]="ui.deleteLabel"
+                    [attr.aria-label]="ui.deleteLabel"
                     (click)="deleteNote(row)"
                     [disabled]="deletingId === row.id || saving || refreshing"
                   >
-                    {{ ui.deleteLabel }}
+                    <mat-icon>delete</mat-icon>
                   </button>
                 </div>
               }
             </header>
-            <div class="note-card__body">
-              <textarea
-                class="note-card__textarea"
-                readonly
-                rows="3"
-                [value]="row.noteText"
-                [attr.aria-label]="ui.fieldText"
-              ></textarea>
-            </div>
+            <p class="note-card__text">{{ row.noteText }}</p>
             @if (row.attachmentFileName) {
               <div class="note-card__attachment">
                 <mat-icon aria-hidden="true">attach_file</mat-icon>
@@ -69,7 +63,7 @@
         [length]="total"
         [pageSize]="pageSize"
         [pageIndex]="pageIndex"
-        [pageSizeOptions]="[10, 25, 50]"
+        [pageSizeOptions]="pageSizeOptions"
         (page)="onPage($event)"
       />
     }

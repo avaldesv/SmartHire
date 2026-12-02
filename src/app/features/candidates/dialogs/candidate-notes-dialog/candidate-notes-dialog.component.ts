@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { filter, switchMap } from 'rxjs';
 import { AppPermissions } from '../../../../core/auth/app-permissions';
 import { catalogDialogConfig } from '../../../../core/dialog/catalog-dialog.constants';
@@ -76,7 +77,7 @@ export function candidateNotesDialogConfig(
   data: CandidateNotesDialogData,
   extra: MatDialogConfig = {},
 ): MatDialogConfig<CandidateNotesDialogData> {
-  return catalogDialogConfig('920px', { data, ...extra }) as MatDialogConfig<CandidateNotesDialogData>;
+  return catalogDialogConfig('1080px', { data, ...extra }) as MatDialogConfig<CandidateNotesDialogData>;
 }
 
 @Component({
@@ -90,6 +91,7 @@ export function candidateNotesDialogConfig(
     MatInputModule,
     MatCheckboxModule,
     MatIconModule,
+    MatTooltipModule,
     MatProgressSpinnerModule,
     ShPaginatorComponent,
     ShModalFormComponent,
@@ -147,7 +149,8 @@ export class CandidateNotesDialogComponent implements OnInit {
   rows: CandidateNoteItem[] = [];
   total = 0;
   pageIndex = 0;
-  pageSize = 10;
+  pageSize = 6;
+  readonly pageSizeOptions = [6, 12];
 
   selectedFile: File | null = null;
   removeExistingAttachment = false;
@@ -401,6 +404,15 @@ export class CandidateNotesDialogComponent implements OnInit {
           this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_DELETE_ERROR });
         },
       });
+  }
+
+  /** Prefer last update when the API exposes it; otherwise creation date. */
+  noteDisplayDate(row: CandidateNoteItem): string {
+    const updated = (row.updatedAt ?? '').trim();
+    if (updated) {
+      return updated;
+    }
+    return row.createdAt;
   }
 
   close(): void {
