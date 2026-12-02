@@ -99,7 +99,7 @@ export class CandidateApiService {
   ): Observable<{ items: CandidateNoteItem[]; total: number }> {
     const body = {
       filters: [] as string[],
-      ordersBy: ['createAt:desc'] as string[],
+      ordersBy: [] as string[],
       contextPositionId: contextPositionId ?? null,
     };
     return this.http

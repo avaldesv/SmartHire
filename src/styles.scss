@@ -963,3 +963,12 @@ a:hover { text-decoration: underline; }
   border-radius: 8px;
 }
 
+
+/* Candidate notes — full text tooltip on [Mostrar] */
+.note-card-full-tooltip {
+  max-width: min(420px, 80vw) !important;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}

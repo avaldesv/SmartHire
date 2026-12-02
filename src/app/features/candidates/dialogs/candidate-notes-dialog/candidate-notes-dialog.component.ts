@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { filter, switchMap } from 'rxjs';
 import { AppPermissions } from '../../../../core/auth/app-permissions';
 import { catalogDialogConfig } from '../../../../core/dialog/catalog-dialog.constants';
@@ -18,6 +19,7 @@ import {
   CANDIDATE_NOTES_ASSOCIATE_REQUISITION,
   CANDIDATE_NOTES_ATTACHMENT,
   CANDIDATE_NOTES_ATTACHMENT_CHOOSE,
+  CANDIDATE_NOTES_ATTACHMENT_DOWNLOAD,
   CANDIDATE_NOTES_ATTACHMENT_HINT,
   CANDIDATE_NOTES_ATTACHMENT_OPEN,
   CANDIDATE_NOTES_ATTACHMENT_REMOVE,
@@ -35,8 +37,7 @@ import {
   CANDIDATE_NOTES_FIELD_TEXT,
   CANDIDATE_NOTES_LOAD_ERROR,
   CANDIDATE_NOTES_SAVE,
-  CANDIDATE_NOTES_SHOW_LESS,
-  CANDIDATE_NOTES_SHOW_MORE,
+  CANDIDATE_NOTES_SHOW,
   CANDIDATE_NOTES_TITLE,
   CANDIDATE_NOTES_UPDATE_ERROR,
   CANDIDATE_NOTES_UPDATE_SUCCESS,
@@ -78,7 +79,7 @@ export function candidateNotesDialogConfig(
   data: CandidateNotesDialogData,
   extra: MatDialogConfig = {},
 ): MatDialogConfig<CandidateNotesDialogData> {
-  return catalogDialogConfig('920px', { data, ...extra }) as MatDialogConfig<CandidateNotesDialogData>;
+  return catalogDialogConfig('1080px', { data, ...extra }) as MatDialogConfig<CandidateNotesDialogData>;
 }
 
 @Component({
@@ -92,6 +93,7 @@ export function candidateNotesDialogConfig(
     MatInputModule,
     MatCheckboxModule,
     MatIconModule,
+    MatTooltipModule,
     MatProgressSpinnerModule,
     ShPaginatorComponent,
     ShModalFormComponent,
@@ -117,18 +119,19 @@ export class CandidateNotesDialogComponent implements OnInit {
     cancel: CANDIDATE_NOTES_CANCEL,
     close: CANDIDATE_NOTES_CLOSE,
     associate: CANDIDATE_NOTES_ASSOCIATE_REQUISITION,
-    showMore: CANDIDATE_NOTES_SHOW_MORE,
-    showLess: CANDIDATE_NOTES_SHOW_LESS,
     editLabel: COMMON_EDIT,
     deleteLabel: COMMON_DELETE,
     attachment: CANDIDATE_NOTES_ATTACHMENT,
     attachmentChoose: CANDIDATE_NOTES_ATTACHMENT_CHOOSE,
     attachmentOpen: CANDIDATE_NOTES_ATTACHMENT_OPEN,
+    attachmentDownload: CANDIDATE_NOTES_ATTACHMENT_DOWNLOAD,
     attachmentRemove: CANDIDATE_NOTES_ATTACHMENT_REMOVE,
     attachmentHint: CANDIDATE_NOTES_ATTACHMENT_HINT,
+    showLabel: CANDIDATE_NOTES_SHOW,
   };
   readonly scopeLabel = candidateNoteScopeLabel;
-  readonly notePreviewLength = 100;
+  private static readonly NOTE_LONG_THRESHOLD = 100;
+  private static readonly NOTE_PREVIEW_LIMIT = 90;
 
   readonly canEdit = this.permissions.hasAuthority(AppPermissions.CANDIDATE_EDIT);
   readonly showAssociateCheckbox = !this.data.globalOnly && this.data.positionId != null;
@@ -152,8 +155,8 @@ export class CandidateNotesDialogComponent implements OnInit {
   rows: CandidateNoteItem[] = [];
   total = 0;
   pageIndex = 0;
-  pageSize = 10;
-  private readonly expandedNoteIds = new Set<number>();
+  pageSize = 6;
+  readonly pageSizeOptions = [6];
 
   selectedFile: File | null = null;
   removeExistingAttachment = false;
@@ -231,7 +234,6 @@ export class CandidateNotesDialogComponent implements OnInit {
     this.rows = items;
     this.total = total;
     this.noteCount = total;
-    this.expandedNoteIds.clear();
     if (this.contextPositionId != null) {
       if (total === 0) {
         this.hasNotesForPositionFlag = false;
@@ -305,7 +307,35 @@ export class CandidateNotesDialogComponent implements OnInit {
     if (!url) {
       return;
     }
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const fileName = (row.attachmentFileName ?? '').trim() || 'adjunto';
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = fileName;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+  }
+
+  hasDownloadableAttachment(row: CandidateNoteItem): boolean {
+    return !!(row.attachmentFileName && row.attachmentDownloadUrl?.trim());
+  }
+
+  isNoteLong(text: string | null | undefined): boolean {
+    return (text ?? '').length > CandidateNotesDialogComponent.NOTE_LONG_THRESHOLD;
+  }
+
+  /** Truncate before 90 chars at the last whole word when text is longer than 100. */
+  notePreview(text: string | null | undefined): string {
+    const value = text ?? '';
+    if (value.length <= CandidateNotesDialogComponent.NOTE_LONG_THRESHOLD) {
+      return value;
+    }
+    const slice = value.slice(0, CandidateNotesDialogComponent.NOTE_PREVIEW_LIMIT);
+    const lastSpace = slice.lastIndexOf(' ');
+    const cut = lastSpace > 0 ? slice.slice(0, lastSpace) : slice;
+    return `${cut.trimEnd()}…`;
   }
 
   saveNote(): void {
@@ -410,24 +440,16 @@ export class CandidateNotesDialogComponent implements OnInit {
       });
   }
 
-  isNoteTruncated(text: string): boolean {
-    return (text ?? '').length > this.notePreviewLength;
-  }
-
-  isNoteExpanded(id: number): boolean {
-    return this.expandedNoteIds.has(id);
-  }
-
-  notePreview(text: string): string {
-    return (text ?? '').slice(0, this.notePreviewLength);
-  }
-
-  expandNote(id: number): void {
-    this.expandedNoteIds.add(id);
-  }
-
-  collapseNote(id: number): void {
-    this.expandedNoteIds.delete(id);
+  /** Most recent of createAt / updatedAt (same rule as API list order). */
+  noteDisplayDate(row: CandidateNoteItem): string {
+    const created = row.createdAt ?? '';
+    const updated = (row.updatedAt ?? '').trim();
+    const createdMs = Date.parse(created);
+    const updatedMs = Date.parse(updated);
+    if (!Number.isNaN(updatedMs) && (Number.isNaN(createdMs) || updatedMs >= createdMs)) {
+      return updated;
+    }
+    return created;
   }
 
   close(): void {

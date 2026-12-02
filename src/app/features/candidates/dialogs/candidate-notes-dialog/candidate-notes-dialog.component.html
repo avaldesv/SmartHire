@@ -8,57 +8,72 @@
       <div class="notes-cards" [class.notes-cards--refreshing]="refreshing">
         @for (row of rows; track row.id) {
           <article class="note-card">
-            <header class="note-card__meta">
-              <span class="note-card__date">{{ row.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
-              <span class="note-card__user">{{ row.userDisplayName || '—' }}</span>
-              <span class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</span>
-            </header>
-            <div class="note-card__body">
-              @if (isNoteExpanded(row.id) || !isNoteTruncated(row.noteText)) {
-                <p class="note-full">{{ row.noteText }}</p>
-                @if (isNoteTruncated(row.noteText)) {
-                  <button type="button" class="show-toggle-btn" (click)="collapseNote(row.id)">
-                    {{ ui.showLess }}
-                  </button>
-                }
-              } @else {
-                <p class="note-preview">{{ notePreview(row.noteText) }}…</p>
-                <button type="button" class="show-toggle-btn" (click)="expandNote(row.id)">{{ ui.showMore }}</button>
-              }
-            </div>
-            @if (row.attachmentFileName) {
-              <div class="note-card__attachment">
-                <mat-icon aria-hidden="true">attach_file</mat-icon>
-                @if (row.attachmentDownloadUrl) {
-                  <button type="button" class="attachment-link" (click)="openAttachment(row)">
-                    {{ row.attachmentFileName }}
-                  </button>
-                } @else {
-                  <span>{{ row.attachmentFileName }}</span>
-                }
+            <header class="note-card__header">
+              <div class="note-card__identity">
+                <div class="note-card__user">{{ row.userDisplayName || '—' }}</div>
+                <div class="note-card__meta-line">
+                  <span class="note-card__date">{{ noteDisplayDate(row) | date: 'dd/MM/yyyy HH:mm' }}</span>
+                  <span class="note-card__meta-sep" aria-hidden="true">-</span>
+                  <span class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</span>
+                </div>
               </div>
-            }
-            @if (canEdit) {
-              <footer class="note-card__actions">
+              @if (canEdit || hasDownloadableAttachment(row)) {
+                <div class="note-card__actions">
+                  @if (hasDownloadableAttachment(row)) {
+                    <button
+                      mat-icon-button
+                      type="button"
+                      [matTooltip]="ui.attachmentDownload"
+                      [attr.aria-label]="ui.attachmentDownload"
+                      (click)="openAttachment(row)"
+                      [disabled]="refreshing"
+                    >
+                      <mat-icon>attach_file</mat-icon>
+                    </button>
+                  }
+                  @if (canEdit) {
+                    <button
+                      mat-icon-button
+                      type="button"
+                      [matTooltip]="ui.editLabel"
+                      [attr.aria-label]="ui.editLabel"
+                      (click)="openEdit(row)"
+                      [disabled]="saving || deletingId === row.id || refreshing"
+                    >
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button
+                      mat-icon-button
+                      color="warn"
+                      type="button"
+                      [matTooltip]="ui.deleteLabel"
+                      [attr.aria-label]="ui.deleteLabel"
+                      (click)="deleteNote(row)"
+                      [disabled]="deletingId === row.id || saving || refreshing"
+                    >
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  }
+                </div>
+              }
+            </header>
+            <p class="note-card__text">
+              @if (isNoteLong(row.noteText)) {
+                <span>{{ notePreview(row.noteText) }}</span>
                 <button
-                  mat-stroked-button
                   type="button"
-                  (click)="openEdit(row)"
-                  [disabled]="saving || deletingId === row.id || refreshing"
+                  class="note-card__show-link"
+                  [matTooltip]="row.noteText"
+                  matTooltipClass="note-card-full-tooltip"
+                  matTooltipShowDelay="150"
+                  [attr.aria-label]="ui.showLabel"
                 >
-                  {{ ui.editLabel }}
+                  [{{ ui.showLabel }}]
                 </button>
-                <button
-                  mat-stroked-button
-                  color="warn"
-                  type="button"
-                  (click)="deleteNote(row)"
-                  [disabled]="deletingId === row.id || saving || refreshing"
-                >
-                  {{ ui.deleteLabel }}
-                </button>
-              </footer>
-            }
+              } @else {
+                {{ row.noteText }}
+              }
+            </p>
           </article>
         }
       </div>
@@ -69,7 +84,7 @@
         [length]="total"
         [pageSize]="pageSize"
         [pageIndex]="pageIndex"
-        [pageSizeOptions]="[10, 25, 50]"
+        [pageSizeOptions]="pageSizeOptions"
         (page)="onPage($event)"
       />
     }

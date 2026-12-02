@@ -22,6 +22,8 @@ export interface CandidateListItem {
 export interface CandidateNoteItem {
   id: number;
   createdAt: string;
+  /** Present when API returns last update; UI prefers this over createdAt. */
+  updatedAt?: string | null;
   userDisplayName: string | null;
   positionId: number | null;
   requisitionNo: string | null;
