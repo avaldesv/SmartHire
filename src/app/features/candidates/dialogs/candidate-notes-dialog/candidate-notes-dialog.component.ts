@@ -19,6 +19,7 @@ import {
   CANDIDATE_NOTES_ASSOCIATE_REQUISITION,
   CANDIDATE_NOTES_ATTACHMENT,
   CANDIDATE_NOTES_ATTACHMENT_CHOOSE,
+  CANDIDATE_NOTES_ATTACHMENT_DOWNLOAD,
   CANDIDATE_NOTES_ATTACHMENT_HINT,
   CANDIDATE_NOTES_ATTACHMENT_OPEN,
   CANDIDATE_NOTES_ATTACHMENT_REMOVE,
@@ -36,6 +37,7 @@ import {
   CANDIDATE_NOTES_FIELD_TEXT,
   CANDIDATE_NOTES_LOAD_ERROR,
   CANDIDATE_NOTES_SAVE,
+  CANDIDATE_NOTES_SHOW,
   CANDIDATE_NOTES_TITLE,
   CANDIDATE_NOTES_UPDATE_ERROR,
   CANDIDATE_NOTES_UPDATE_SUCCESS,
@@ -122,10 +124,14 @@ export class CandidateNotesDialogComponent implements OnInit {
     attachment: CANDIDATE_NOTES_ATTACHMENT,
     attachmentChoose: CANDIDATE_NOTES_ATTACHMENT_CHOOSE,
     attachmentOpen: CANDIDATE_NOTES_ATTACHMENT_OPEN,
+    attachmentDownload: CANDIDATE_NOTES_ATTACHMENT_DOWNLOAD,
     attachmentRemove: CANDIDATE_NOTES_ATTACHMENT_REMOVE,
     attachmentHint: CANDIDATE_NOTES_ATTACHMENT_HINT,
+    showLabel: CANDIDATE_NOTES_SHOW,
   };
   readonly scopeLabel = candidateNoteScopeLabel;
+  private static readonly NOTE_LONG_THRESHOLD = 100;
+  private static readonly NOTE_PREVIEW_LIMIT = 90;
 
   readonly canEdit = this.permissions.hasAuthority(AppPermissions.CANDIDATE_EDIT);
   readonly showAssociateCheckbox = !this.data.globalOnly && this.data.positionId != null;
@@ -150,7 +156,7 @@ export class CandidateNotesDialogComponent implements OnInit {
   total = 0;
   pageIndex = 0;
   pageSize = 6;
-  readonly pageSizeOptions = [6, 12];
+  readonly pageSizeOptions = [6];
 
   selectedFile: File | null = null;
   removeExistingAttachment = false;
@@ -301,7 +307,35 @@ export class CandidateNotesDialogComponent implements OnInit {
     if (!url) {
       return;
     }
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const fileName = (row.attachmentFileName ?? '').trim() || 'adjunto';
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = fileName;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+  }
+
+  hasDownloadableAttachment(row: CandidateNoteItem): boolean {
+    return !!(row.attachmentFileName && row.attachmentDownloadUrl?.trim());
+  }
+
+  isNoteLong(text: string | null | undefined): boolean {
+    return (text ?? '').length > CandidateNotesDialogComponent.NOTE_LONG_THRESHOLD;
+  }
+
+  /** Truncate before 90 chars at the last whole word when text is longer than 100. */
+  notePreview(text: string | null | undefined): string {
+    const value = text ?? '';
+    if (value.length <= CandidateNotesDialogComponent.NOTE_LONG_THRESHOLD) {
+      return value;
+    }
+    const slice = value.slice(0, CandidateNotesDialogComponent.NOTE_PREVIEW_LIMIT);
+    const lastSpace = slice.lastIndexOf(' ');
+    const cut = lastSpace > 0 ? slice.slice(0, lastSpace) : slice;
+    return `${cut.trimEnd()}…`;
   }
 
   saveNote(): void {
@@ -406,13 +440,16 @@ export class CandidateNotesDialogComponent implements OnInit {
       });
   }
 
-  /** Prefer last update when the API exposes it; otherwise creation date. */
+  /** Most recent of createAt / updatedAt (same rule as API list order). */
   noteDisplayDate(row: CandidateNoteItem): string {
+    const created = row.createdAt ?? '';
     const updated = (row.updatedAt ?? '').trim();
-    if (updated) {
+    const createdMs = Date.parse(created);
+    const updatedMs = Date.parse(updated);
+    if (!Number.isNaN(updatedMs) && (Number.isNaN(createdMs) || updatedMs >= createdMs)) {
       return updated;
     }
-    return row.createdAt;
+    return created;
   }
 
   close(): void {

@@ -59,27 +59,40 @@
 }
 
 .note-card__user {
-  font-weight: 700;
+  font-weight: 400;
   color: #0f172a;
   line-height: 1.35;
   word-break: break-word;
 }
 
-.note-card__date {
+.note-card__meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
   font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.note-card__date {
   color: #64748b;
 }
 
-.note-card__scope {
-  font-size: 0.85rem;
+.note-card__meta-sep {
+  color: #0d9488;
   font-weight: 600;
-  color: #0f766e;
+}
+
+.note-card__scope {
+  font-weight: 400;
+  color: #0d9488;
 }
 
 .note-card__actions {
   display: flex;
   flex-shrink: 0;
   align-items: center;
+  gap: 2px;
   margin: -6px -8px 0 0;
 }
 
@@ -92,27 +105,17 @@
   word-break: break-word;
 }
 
-.note-card__attachment {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #334155;
-
-  mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-  }
-}
-
-.attachment-link {
+.note-card__show-link {
+  margin-left: 4px;
   padding: 0;
   border: 0;
   background: none;
   color: #0d9488;
-  cursor: pointer;
-  text-decoration: underline;
+  cursor: help;
   font: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  white-space: nowrap;
 }
 
 .note-form {

@@ -11,48 +11,69 @@
             <header class="note-card__header">
               <div class="note-card__identity">
                 <div class="note-card__user">{{ row.userDisplayName || '—' }}</div>
-                <div class="note-card__date">{{ noteDisplayDate(row) | date: 'dd/MM/yyyy HH:mm' }}</div>
-                <div class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</div>
+                <div class="note-card__meta-line">
+                  <span class="note-card__date">{{ noteDisplayDate(row) | date: 'dd/MM/yyyy HH:mm' }}</span>
+                  <span class="note-card__meta-sep" aria-hidden="true">-</span>
+                  <span class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</span>
+                </div>
               </div>
-              @if (canEdit) {
+              @if (canEdit || hasDownloadableAttachment(row)) {
                 <div class="note-card__actions">
-                  <button
-                    mat-icon-button
-                    type="button"
-                    [matTooltip]="ui.editLabel"
-                    [attr.aria-label]="ui.editLabel"
-                    (click)="openEdit(row)"
-                    [disabled]="saving || deletingId === row.id || refreshing"
-                  >
-                    <mat-icon>edit</mat-icon>
-                  </button>
-                  <button
-                    mat-icon-button
-                    color="warn"
-                    type="button"
-                    [matTooltip]="ui.deleteLabel"
-                    [attr.aria-label]="ui.deleteLabel"
-                    (click)="deleteNote(row)"
-                    [disabled]="deletingId === row.id || saving || refreshing"
-                  >
-                    <mat-icon>delete</mat-icon>
-                  </button>
+                  @if (hasDownloadableAttachment(row)) {
+                    <button
+                      mat-icon-button
+                      type="button"
+                      [matTooltip]="ui.attachmentDownload"
+                      [attr.aria-label]="ui.attachmentDownload"
+                      (click)="openAttachment(row)"
+                      [disabled]="refreshing"
+                    >
+                      <mat-icon>attach_file</mat-icon>
+                    </button>
+                  }
+                  @if (canEdit) {
+                    <button
+                      mat-icon-button
+                      type="button"
+                      [matTooltip]="ui.editLabel"
+                      [attr.aria-label]="ui.editLabel"
+                      (click)="openEdit(row)"
+                      [disabled]="saving || deletingId === row.id || refreshing"
+                    >
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button
+                      mat-icon-button
+                      color="warn"
+                      type="button"
+                      [matTooltip]="ui.deleteLabel"
+                      [attr.aria-label]="ui.deleteLabel"
+                      (click)="deleteNote(row)"
+                      [disabled]="deletingId === row.id || saving || refreshing"
+                    >
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  }
                 </div>
               }
             </header>
-            <p class="note-card__text">{{ row.noteText }}</p>
-            @if (row.attachmentFileName) {
-              <div class="note-card__attachment">
-                <mat-icon aria-hidden="true">attach_file</mat-icon>
-                @if (row.attachmentDownloadUrl) {
-                  <button type="button" class="attachment-link" (click)="openAttachment(row)">
-                    {{ row.attachmentFileName }}
-                  </button>
-                } @else {
-                  <span>{{ row.attachmentFileName }}</span>
-                }
-              </div>
-            }
+            <p class="note-card__text">
+              @if (isNoteLong(row.noteText)) {
+                <span>{{ notePreview(row.noteText) }}</span>
+                <button
+                  type="button"
+                  class="note-card__show-link"
+                  [matTooltip]="row.noteText"
+                  matTooltipClass="note-card-full-tooltip"
+                  matTooltipShowDelay="150"
+                  [attr.aria-label]="ui.showLabel"
+                >
+                  [{{ ui.showLabel }}]
+                </button>
+              } @else {
+                {{ row.noteText }}
+              }
+            </p>
           </article>
         }
       </div>
