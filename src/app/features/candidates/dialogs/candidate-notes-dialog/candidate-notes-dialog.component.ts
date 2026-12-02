@@ -35,8 +35,6 @@ import {
   CANDIDATE_NOTES_FIELD_TEXT,
   CANDIDATE_NOTES_LOAD_ERROR,
   CANDIDATE_NOTES_SAVE,
-  CANDIDATE_NOTES_SHOW_LESS,
-  CANDIDATE_NOTES_SHOW_MORE,
   CANDIDATE_NOTES_TITLE,
   CANDIDATE_NOTES_UPDATE_ERROR,
   CANDIDATE_NOTES_UPDATE_SUCCESS,
@@ -117,8 +115,6 @@ export class CandidateNotesDialogComponent implements OnInit {
     cancel: CANDIDATE_NOTES_CANCEL,
     close: CANDIDATE_NOTES_CLOSE,
     associate: CANDIDATE_NOTES_ASSOCIATE_REQUISITION,
-    showMore: CANDIDATE_NOTES_SHOW_MORE,
-    showLess: CANDIDATE_NOTES_SHOW_LESS,
     editLabel: COMMON_EDIT,
     deleteLabel: COMMON_DELETE,
     attachment: CANDIDATE_NOTES_ATTACHMENT,
@@ -128,7 +124,6 @@ export class CandidateNotesDialogComponent implements OnInit {
     attachmentHint: CANDIDATE_NOTES_ATTACHMENT_HINT,
   };
   readonly scopeLabel = candidateNoteScopeLabel;
-  readonly notePreviewLength = 100;
 
   readonly canEdit = this.permissions.hasAuthority(AppPermissions.CANDIDATE_EDIT);
   readonly showAssociateCheckbox = !this.data.globalOnly && this.data.positionId != null;
@@ -153,7 +148,6 @@ export class CandidateNotesDialogComponent implements OnInit {
   total = 0;
   pageIndex = 0;
   pageSize = 10;
-  private readonly expandedNoteIds = new Set<number>();
 
   selectedFile: File | null = null;
   removeExistingAttachment = false;
@@ -231,7 +225,6 @@ export class CandidateNotesDialogComponent implements OnInit {
     this.rows = items;
     this.total = total;
     this.noteCount = total;
-    this.expandedNoteIds.clear();
     if (this.contextPositionId != null) {
       if (total === 0) {
         this.hasNotesForPositionFlag = false;
@@ -408,26 +401,6 @@ export class CandidateNotesDialogComponent implements OnInit {
           this.feedback.showApiError(err, { fallbackMessage: CANDIDATE_NOTES_DELETE_ERROR });
         },
       });
-  }
-
-  isNoteTruncated(text: string): boolean {
-    return (text ?? '').length > this.notePreviewLength;
-  }
-
-  isNoteExpanded(id: number): boolean {
-    return this.expandedNoteIds.has(id);
-  }
-
-  notePreview(text: string): string {
-    return (text ?? '').slice(0, this.notePreviewLength);
-  }
-
-  expandNote(id: number): void {
-    this.expandedNoteIds.add(id);
-  }
-
-  collapseNote(id: number): void {
-    this.expandedNoteIds.delete(id);
   }
 
   close(): void {

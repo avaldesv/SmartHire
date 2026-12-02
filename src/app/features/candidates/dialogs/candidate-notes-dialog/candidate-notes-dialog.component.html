@@ -9,22 +9,43 @@
         @for (row of rows; track row.id) {
           <article class="note-card">
             <header class="note-card__meta">
-              <span class="note-card__date">{{ row.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
-              <span class="note-card__user">{{ row.userDisplayName || '—' }}</span>
-              <span class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</span>
+              <div class="note-card__meta-info">
+                <span class="note-card__date">{{ row.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+                <span class="note-card__user">{{ row.userDisplayName || '—' }}</span>
+                <span class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</span>
+              </div>
+              @if (canEdit) {
+                <div class="note-card__actions">
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    class="note-card__action-btn"
+                    (click)="openEdit(row)"
+                    [disabled]="saving || deletingId === row.id || refreshing"
+                  >
+                    {{ ui.editLabel }}
+                  </button>
+                  <button
+                    mat-stroked-button
+                    color="warn"
+                    type="button"
+                    class="note-card__action-btn"
+                    (click)="deleteNote(row)"
+                    [disabled]="deletingId === row.id || saving || refreshing"
+                  >
+                    {{ ui.deleteLabel }}
+                  </button>
+                </div>
+              }
             </header>
             <div class="note-card__body">
-              @if (isNoteExpanded(row.id) || !isNoteTruncated(row.noteText)) {
-                <p class="note-full">{{ row.noteText }}</p>
-                @if (isNoteTruncated(row.noteText)) {
-                  <button type="button" class="show-toggle-btn" (click)="collapseNote(row.id)">
-                    {{ ui.showLess }}
-                  </button>
-                }
-              } @else {
-                <p class="note-preview">{{ notePreview(row.noteText) }}…</p>
-                <button type="button" class="show-toggle-btn" (click)="expandNote(row.id)">{{ ui.showMore }}</button>
-              }
+              <textarea
+                class="note-card__textarea"
+                readonly
+                rows="3"
+                [value]="row.noteText"
+                [attr.aria-label]="ui.fieldText"
+              ></textarea>
             </div>
             @if (row.attachmentFileName) {
               <div class="note-card__attachment">
@@ -37,27 +58,6 @@
                   <span>{{ row.attachmentFileName }}</span>
                 }
               </div>
-            }
-            @if (canEdit) {
-              <footer class="note-card__actions">
-                <button
-                  mat-stroked-button
-                  type="button"
-                  (click)="openEdit(row)"
-                  [disabled]="saving || deletingId === row.id || refreshing"
-                >
-                  {{ ui.editLabel }}
-                </button>
-                <button
-                  mat-stroked-button
-                  color="warn"
-                  type="button"
-                  (click)="deleteNote(row)"
-                  [disabled]="deletingId === row.id || saving || refreshing"
-                >
-                  {{ ui.deleteLabel }}
-                </button>
-              </footer>
             }
           </article>
         }
