@@ -5,54 +5,62 @@
     @if (rows.length === 0) {
       <p class="empty-state">{{ ui.empty }}</p>
     } @else {
-      <div class="sh-table-wrap" [class.notes-table--refreshing]="refreshing">
-        <table mat-table class="notes-table" [dataSource]="rows">
-          <ng-container matColumnDef="createdAt">
-            <th mat-header-cell *matHeaderCellDef>{{ ui.colDate }}</th>
-            <td mat-cell *matCellDef="let row">{{ row.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
-          </ng-container>
-          <ng-container matColumnDef="userDisplayName">
-            <th mat-header-cell *matHeaderCellDef>{{ ui.colUser }}</th>
-            <td mat-cell *matCellDef="let row">{{ row.userDisplayName || '—' }}</td>
-          </ng-container>
-          <ng-container matColumnDef="scope">
-            <th mat-header-cell *matHeaderCellDef>{{ ui.colScope }}</th>
-            <td mat-cell *matCellDef="let row">{{ scopeLabel(row.requisitionNo) }}</td>
-          </ng-container>
-          <ng-container matColumnDef="noteText">
-            <th mat-header-cell *matHeaderCellDef>{{ ui.colText }}</th>
-            <td mat-cell *matCellDef="let row" class="note-text-cell">
+      <div class="notes-cards" [class.notes-cards--refreshing]="refreshing">
+        @for (row of rows; track row.id) {
+          <article class="note-card">
+            <header class="note-card__meta">
+              <span class="note-card__date">{{ row.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+              <span class="note-card__user">{{ row.userDisplayName || '—' }}</span>
+              <span class="note-card__scope">{{ scopeLabel(row.requisitionNo) }}</span>
+            </header>
+            <div class="note-card__body">
               @if (isNoteExpanded(row.id) || !isNoteTruncated(row.noteText)) {
-                <span class="note-full">{{ row.noteText }}</span>
+                <p class="note-full">{{ row.noteText }}</p>
                 @if (isNoteTruncated(row.noteText)) {
                   <button type="button" class="show-toggle-btn" (click)="collapseNote(row.id)">
                     {{ ui.showLess }}
                   </button>
                 }
               } @else {
-                <span class="note-preview">{{ notePreview(row.noteText) }}…</span>
+                <p class="note-preview">{{ notePreview(row.noteText) }}…</p>
                 <button type="button" class="show-toggle-btn" (click)="expandNote(row.id)">{{ ui.showMore }}</button>
               }
-            </td>
-          </ng-container>
-          <ng-container matColumnDef="actions">
-            <th mat-header-cell *matHeaderCellDef></th>
-            <td mat-cell *matCellDef="let row">
-              <sh-table-row-actions
-                [showView]="false"
-                [showEdit]="true"
-                [editDisabled]="saving || deletingId === row.id || refreshing"
-                (editClick)="openEdit(row)"
-                [showDelete]="true"
-                [deleteLabel]="ui.deleteLabel"
-                [deleteDisabled]="deletingId === row.id || saving || refreshing"
-                (deleteClick)="deleteNote(row)"
-              />
-            </td>
-          </ng-container>
-          <tr mat-header-row *matHeaderRowDef="listColumns"></tr>
-          <tr mat-row *matRowDef="let row; columns: listColumns"></tr>
-        </table>
+            </div>
+            @if (row.attachmentFileName) {
+              <div class="note-card__attachment">
+                <mat-icon aria-hidden="true">attach_file</mat-icon>
+                @if (row.attachmentDownloadUrl) {
+                  <button type="button" class="attachment-link" (click)="openAttachment(row)">
+                    {{ row.attachmentFileName }}
+                  </button>
+                } @else {
+                  <span>{{ row.attachmentFileName }}</span>
+                }
+              </div>
+            }
+            @if (canEdit) {
+              <footer class="note-card__actions">
+                <button
+                  mat-stroked-button
+                  type="button"
+                  (click)="openEdit(row)"
+                  [disabled]="saving || deletingId === row.id || refreshing"
+                >
+                  {{ ui.editLabel }}
+                </button>
+                <button
+                  mat-stroked-button
+                  color="warn"
+                  type="button"
+                  (click)="deleteNote(row)"
+                  [disabled]="deletingId === row.id || saving || refreshing"
+                >
+                  {{ ui.deleteLabel }}
+                </button>
+              </footer>
+            }
+          </article>
+        }
       </div>
     }
 
@@ -77,6 +85,44 @@
           <mat-error>{{ ui.fieldText }}</mat-error>
         }
       </mat-form-field>
+
+      <div class="attachment-block">
+        <div class="attachment-block__label">{{ ui.attachment }}</div>
+        <p class="attachment-block__hint">{{ ui.attachmentHint }}</p>
+
+        @if (existingAttachmentName && !removeExistingAttachment && !selectedFile) {
+          <div class="attachment-current">
+            <mat-icon aria-hidden="true">attach_file</mat-icon>
+            <span>{{ existingAttachmentName }}</span>
+            @if (canEdit) {
+              <button mat-button type="button" color="warn" (click)="markRemoveAttachment()">
+                {{ ui.attachmentRemove }}
+              </button>
+            }
+          </div>
+        }
+
+        @if (selectedFile) {
+          <div class="attachment-current">
+            <mat-icon aria-hidden="true">attach_file</mat-icon>
+            <span>{{ selectedFile.name }}</span>
+            <button mat-button type="button" (click)="clearSelectedFile()">{{ ui.attachmentRemove }}</button>
+          </div>
+        }
+
+        <div class="attachment-picker">
+          <input
+            #attachmentInput
+            type="file"
+            accept=".pdf,.doc,.docx,.jpg,.jpeg,application/pdf,image/jpeg"
+            (change)="onFileSelected($event)"
+            hidden
+          />
+          <button mat-stroked-button type="button" (click)="attachmentInput.click()">
+            {{ ui.attachmentChoose }}
+          </button>
+        </div>
+      </div>
     </form>
   }
 
