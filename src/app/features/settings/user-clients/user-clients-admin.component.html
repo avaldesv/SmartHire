@@ -1,0 +1,51 @@
+<div class="sh-list-page-header">
+  <div>
+    <h3>Vínculo usuario-cliente</h3>
+    <p class="subtitle">Sin vínculos, el usuario ve todos los clientes. Con vínculos, solo ve esos.</p>
+  </div>
+</div>
+
+<form [formGroup]="searchForm" class="sh-filters sh-card">
+  <div class="filter-fields">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Buscar usuario</mat-label>
+      <input matInput formControlName="search" />
+    </mat-form-field>
+  </div>
+</form>
+
+@if (loading) {
+  <div class="loading-wrap"><mat-spinner diameter="36" /></div>
+} @else {
+  <div class="sh-card sh-table-wrap">
+    <table mat-table [dataSource]="rows">
+      <ng-container matColumnDef="username">
+        <th mat-header-cell *matHeaderCellDef>Usuario</th>
+        <td mat-cell *matCellDef="let row">{{ row.username }}</td>
+      </ng-container>
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let row">{{ row.name }} {{ row.lastName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="clients">
+        <th mat-header-cell *matHeaderCellDef>Clientes vinculados</th>
+        <td mat-cell *matCellDef="let row" [class.unrestricted]="!row.restricted">{{ clientNames(row) }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let row">
+          @if (canEdit) {
+            <button mat-icon-button type="button" aria-label="Editar vínculos" (click)="openEdit(row)">
+              <mat-icon>edit</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+    @if (rows.length === 0) {
+      <p class="empty">No hay usuarios que coincidan.</p>
+    }
+  </div>
+}

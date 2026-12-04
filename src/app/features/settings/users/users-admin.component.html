@@ -179,6 +179,9 @@
       <mat-label i18n="@@users.form.address">Dirección</mat-label>
       <textarea matInput rows="2" formControlName="address"></textarea>
     </mat-form-field>
+    @if (editingUserId && canManageClientLinks) {
+      <sh-user-client-editor [userId]="editingUserId" />
+    }
     <sh-filterable-select
       class="full-width"
       i18n-label="@@users.form.roles"

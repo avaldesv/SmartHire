@@ -51,6 +51,7 @@ export class PermissionService {
   canAccessSettings(): boolean {
     return this.hasAny([
       AppPermissions.SETTINGS_USERS_READ,
+      AppPermissions.SETTINGS_USER_CLIENT_READ,
       AppPermissions.SETTINGS_GROUPS_READ,
       AppPermissions.SETTINGS_CATALOGS_READ,
       AppPermissions.SETTINGS_NOTIFICATIONS_READ,

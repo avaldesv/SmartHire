@@ -135,6 +135,11 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_USERS_READ,
   },
   {
+    label: $localize`:@@nav.settings.userClients:Vínculo usuario-cliente`,
+    path: 'user-clients',
+    authority: AppPermissions.SETTINGS_USER_CLIENT_READ,
+  },
+  {
     label: $localize`:@@nav.settings.groups:Grupos`,
     path: 'groups',
     authority: AppPermissions.SETTINGS_GROUPS_READ,

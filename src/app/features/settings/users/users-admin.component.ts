@@ -32,6 +32,9 @@ import {
 } from '../../../core/services/reference-data.service';
 import { SecurityRoleService } from '../../../core/services/security-role.service';
 import { SecurityUserService } from '../../../core/services/security-user.service';
+import { PermissionService } from '../../../core/services/permission.service';
+import { AppPermissions } from '../../../core/auth/app-permissions';
+import { UserClientEditorComponent } from '../user-clients/user-client-editor.component';
 import { SecurityRole } from '../../../shared/models/security-role.model';
 import {
   SecurityUser,
@@ -109,6 +112,7 @@ const USER_PHOTO_ACCEPT = 'image/png,image/jpeg,.jpg,.jpeg';
     TableRowActionsComponent,
     ShPhoneFieldsComponent,
     ShModalActionsDirective,
+    UserClientEditorComponent,
   ],
   templateUrl: './users-admin.component.html',
   styleUrl: './users-admin.component.scss',
@@ -118,6 +122,11 @@ export class UsersAdminComponent implements OnInit {
   @ViewChild('photoInput') photoInput?: ElementRef<HTMLInputElement>;
 
   private readonly userService = inject(SecurityUserService);
+  private readonly permissions = inject(PermissionService);
+
+  get canManageClientLinks(): boolean {
+    return this.permissions.hasAuthority(AppPermissions.SETTINGS_USER_CLIENT_READ);
+  }
   private readonly roleService = inject(SecurityRoleService);
   private readonly referenceDataService = inject(ReferenceDataService);
   private readonly branchService = inject(CatalogBranchService);

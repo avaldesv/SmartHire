@@ -331,6 +331,7 @@ export const routes: Routes = [
         data: {
           authorities: [
             AppPermissions.SETTINGS_USERS_READ,
+            AppPermissions.SETTINGS_USER_CLIENT_READ,
             AppPermissions.SETTINGS_GROUPS_READ,
             AppPermissions.SETTINGS_CATALOGS_READ,
             AppPermissions.SETTINGS_NOTIFICATIONS_READ,
@@ -347,6 +348,15 @@ export const routes: Routes = [
             canActivate: [permissionGuard],
             data: { authorities: [AppPermissions.SETTINGS_USERS_READ] },
             loadComponent: () => import('./features/settings/users/users-admin.component').then((m) => m.UsersAdminComponent),
+          },
+          {
+            path: 'user-clients',
+            canActivate: [permissionGuard],
+            data: { authorities: [AppPermissions.SETTINGS_USER_CLIENT_READ] },
+            loadComponent: () =>
+              import('./features/settings/user-clients/user-clients-admin.component').then(
+                (m) => m.UserClientsAdminComponent,
+              ),
           },
           {
             path: 'groups',
