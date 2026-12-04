@@ -15,6 +15,7 @@ import { AppPermissions } from '../../../core/auth/app-permissions';
 import { PermissionService } from '../../../core/services/permission.service';
 import { UserClientLinkService, UserClientOverview } from '../../../core/services/user-client-link.service';
 import { UserClientEditorComponent } from './user-client-editor.component';
+import { formatUserClientLabel } from './user-client-label';
 
 @Component({
   selector: 'sh-user-clients-admin',
@@ -56,9 +57,7 @@ export class UserClientsAdminComponent implements OnInit {
     if (!row.restricted || row.clients.length === 0) {
       return 'Sin restricción';
     }
-    return row.clients
-      .map((client) => client.tradeName?.trim() || client.legalName?.trim() || String(client.id))
-      .join(', ');
+    return row.clients.map((client) => formatUserClientLabel(client)).join(', ');
   }
 
   openEdit(row: UserClientOverview): void {

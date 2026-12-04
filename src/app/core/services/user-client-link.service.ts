@@ -7,6 +7,7 @@ export interface UserClientItem {
   id: number;
   tradeName?: string | null;
   legalName?: string | null;
+  code?: string | null;
 }
 
 export interface UserClientAssignment {

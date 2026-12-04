@@ -108,6 +108,8 @@ export class ShFilterableSelectComponent implements ControlValueAccessor, DoChec
 
   /** Emits after the user changes the selection (`value` mirrors `MatSelectChange`). */
   @Output() readonly selectionChange = new EventEmitter<ShFilterableSelectChange>();
+  /** Emits the panel filter text so the parent can search outside the loaded options. */
+  @Output() readonly filterChange = new EventEmitter<string>();
   /** Enables `[(value)]` two-way binding. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   @Output() readonly valueChange = new EventEmitter<any>();
@@ -269,14 +271,18 @@ export class ShFilterableSelectComponent implements ControlValueAccessor, DoChec
   onOpenedChange(opened: boolean): void {
     if (opened) {
       setTimeout(() => this.searchInput()?.nativeElement.focus());
+      this.filterChange.emit(this.filterText());
       return;
     }
     this.filterText.set('');
+    this.filterChange.emit('');
     this.onTouched();
   }
 
   onFilterInput(event: Event): void {
-    this.filterText.set((event.target as HTMLInputElement).value);
+    const text = (event.target as HTMLInputElement).value;
+    this.filterText.set(text);
+    this.filterChange.emit(text);
   }
 
   onFilterKeydown(event: KeyboardEvent): void {
