@@ -551,10 +551,14 @@ h3 { margin: 0 0 16px; font-size: 1.1rem; }
 .company-doc-table-wrap {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
 }
 
 .company-doc-table {
   width: 100%;
+  min-width: 920px;
   border-collapse: collapse;
   font-size: 0.8125rem;
   table-layout: fixed;
@@ -562,43 +566,53 @@ h3 { margin: 0 0 16px; font-size: 1.1rem; }
 
 .company-doc-table th {
   text-align: left;
-  padding: 4px 8px;
+  padding: 10px 12px;
   border-bottom: 1px solid #e2e8f0;
   color: #475569;
   font-weight: 600;
   white-space: nowrap;
+  background: #f8fafc;
 }
 
 .company-doc-table td {
-  padding: 4px 8px;
+  padding: 10px 12px;
   border-bottom: 1px solid #f1f5f9;
-  vertical-align: middle;
+  vertical-align: top;
+  overflow: hidden;
 }
 
 .company-doc-table__check {
-  width: 84px;
+  width: 96px;
 }
 
 .company-doc-table__code {
-  font-family: ui-monospace, monospace;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  width: 24%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  width: 30%;
+  color: #0f172a;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.35;
 }
 
 .company-doc-table__desc {
   color: #475569;
-  width: 40%;
-  line-height: 1.35;
+  width: 26%;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .company-doc-table__token {
-  width: 28%;
+  width: 34%;
+  min-width: 260px;
 }
 
 .company-doc-token-field,
 .company-doc-url-override {
   width: 100%;
+  max-width: 100%;
 }
 
 .company-doc-url-override {
