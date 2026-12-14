@@ -50,6 +50,30 @@
         <source>El candidato ya está preseleccionado en <x id="p0" equiv-text="'{0}'" /> (<x id="p1" equiv-text="'{1}'" />).</source>
         <target>El candidato ya está preseleccionado en <x id="p0" equiv-text="'{0}'" /> (<x id="p1" equiv-text="'{1}'" />).</target>
       </trans-unit>
+      <trans-unit id="errors.CANDIDATE_BLOCKED_MANUAL.title" datatype="html">
+        <source>Candidato bloqueado</source>
+        <target>Candidato bloqueado</target>
+      </trans-unit>
+      <trans-unit id="errors.CANDIDATE_BLOCKED_MANUAL.message" datatype="html">
+        <source>El candidato está bloqueado. Libéralo en el listado de Candidatos para poder preseleccionarlo.</source>
+        <target>El candidato está bloqueado. Libéralo en el listado de Candidatos para poder preseleccionarlo.</target>
+      </trans-unit>
+      <trans-unit id="errors.CANDIDATE_ALREADY_IN_PROCESS.title" datatype="html">
+        <source>Candidato en proceso</source>
+        <target>Candidato en proceso</target>
+      </trans-unit>
+      <trans-unit id="errors.CANDIDATE_ALREADY_IN_PROCESS.message" datatype="html">
+        <source>El candidato ya está en <x id="p0" equiv-text="'{0}'" /> en <x id="p1" equiv-text="'{1}'" /> (<x id="p2" equiv-text="'{2}'" />).</source>
+        <target>El candidato ya está en <x id="p0" equiv-text="'{0}'" /> en <x id="p1" equiv-text="'{1}'" /> (<x id="p2" equiv-text="'{2}'" />).</target>
+      </trans-unit>
+      <trans-unit id="errors.CANDIDATE_HIRED_BLOCK_ACTIVE.title" datatype="html">
+        <source>Candidato contratado bloqueado</source>
+        <target>Candidato contratado bloqueado</target>
+      </trans-unit>
+      <trans-unit id="errors.CANDIDATE_HIRED_BLOCK_ACTIVE.message" datatype="html">
+        <source>El candidato ya está en <x id="p0" equiv-text="'{0}'" /> en (<x id="p1" equiv-text="'{1}'" />) <x id="p2" equiv-text="'{2}'" />, el <x id="p3" equiv-text="'{3}'" /> y permanece bloqueado hasta el <x id="p4" equiv-text="'{4}'" />.</source>
+        <target>El candidato ya está en <x id="p0" equiv-text="'{0}'" /> en (<x id="p1" equiv-text="'{1}'" />) <x id="p2" equiv-text="'{2}'" />, el <x id="p3" equiv-text="'{3}'" /> y permanece bloqueado hasta el <x id="p4" equiv-text="'{4}'" />.</target>
+      </trans-unit>
       <trans-unit id="errors.DOCUMENT_VALIDATION_STATUS_REQUIRED.title" datatype="html">
         <source>Validación requerida</source>
         <target>Validation status required</target>
@@ -1580,35 +1604,35 @@
       </trans-unit>
       <trans-unit id="errors.SURVEY_NOT_FOUND.title" datatype="html">
         <source>Encuesta no encontrada</source>
-        <target>Survey not found</target>
+        <target>Encuesta no encontrada</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_NOT_FOUND.message" datatype="html">
         <source>La encuesta solicitada no existe.</source>
-        <target>The requested survey does not exist.</target>
+        <target>La encuesta solicitada no existe.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_INVALID_ANSWER_TYPE.title" datatype="html">
         <source>Tipo de respuesta inválido</source>
-        <target>Invalid answer type</target>
+        <target>Tipo de respuesta inválido</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_INVALID_ANSWER_TYPE.message" datatype="html">
         <source>Use TEXT, NUMBER, DATE, IMAGE o FILE.</source>
-        <target>Use TEXT, NUMBER, DATE, IMAGE, or FILE.</target>
+        <target>Use TEXT, NUMBER, DATE, IMAGE o FILE.</target>
       </trans-unit>
       <trans-unit id="errors.POSITION_SURVEY_NOT_ASSIGNED.title" datatype="html">
         <source>Encuesta no asignada</source>
-        <target>Survey not assigned</target>
+        <target>Encuesta no asignada</target>
       </trans-unit>
       <trans-unit id="errors.POSITION_SURVEY_NOT_ASSIGNED.message" datatype="html">
         <source>La posición no tiene una encuesta asignada.</source>
-        <target>The position has no survey assigned.</target>
+        <target>La posición no tiene una encuesta asignada.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_INACTIVE.title" datatype="html">
         <source>Encuesta inactiva</source>
-        <target>Inactive survey</target>
+        <target>Encuesta inactiva</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_INACTIVE.message" datatype="html">
         <source>La encuesta no está activa.</source>
-        <target>The survey is not active.</target>
+        <target>La encuesta no está activa.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_NO_QUESTIONS.title" datatype="html">
         <source>Sin preguntas</source>
@@ -1616,79 +1640,79 @@
       </trans-unit>
       <trans-unit id="errors.SURVEY_NO_QUESTIONS.message" datatype="html">
         <source>La encuesta no tiene preguntas.</source>
-        <target>The survey has no questions.</target>
+        <target>La encuesta no tiene preguntas.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_OPEN_SESSION.title" datatype="html">
         <source>Sesión abierta</source>
-        <target>Open session</target>
+        <target>Sesión abierta</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_OPEN_SESSION.message" datatype="html">
         <source>Ya existe una encuesta abierta para este candidato en la posición.</source>
-        <target>An open survey already exists for this candidate on the position.</target>
+        <target>Ya existe una encuesta abierta para este candidato en la posición.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_PHONE_BUSY.title" datatype="html">
         <source>Teléfono ocupado</source>
-        <target>Phone busy</target>
+        <target>Teléfono ocupado</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_PHONE_BUSY.message" datatype="html">
         <source>El candidato tiene una encuesta incompleta y no puede participar en otra.</source>
-        <target>The candidate has an incomplete survey and cannot join another.</target>
+        <target>El candidato tiene una encuesta incompleta y no puede participar en otra.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_SESSION_NOT_FOUND.title" datatype="html">
         <source>Sesión no encontrada</source>
-        <target>Session not found</target>
+        <target>Sesión no encontrada</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_SESSION_NOT_FOUND.message" datatype="html">
         <source>Sesión de encuesta no encontrada.</source>
-        <target>Survey session not found.</target>
+        <target>Sesión de encuesta no encontrada.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_TARGET_INCOMPLETE.title" datatype="html">
         <source>Mapeo incompleto</source>
-        <target>Incomplete mapping</target>
+        <target>Mapeo incompleto</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_TARGET_INCOMPLETE.message" datatype="html">
         <source>Debe indicar tabla y campo destino juntos, o ninguno.</source>
-        <target>Provide both target table and field, or neither.</target>
+        <target>Debe indicar tabla y campo destino juntos, o ninguno.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_TARGET_INVALID.title" datatype="html">
         <source>Mapeo inválido</source>
-        <target>Invalid mapping</target>
+        <target>Mapeo inválido</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_TARGET_INVALID.message" datatype="html">
         <source>El campo destino seleccionado no está permitido.</source>
-        <target>The selected target field is not allowed.</target>
+        <target>El campo destino seleccionado no está permitido.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_TARGET_ANSWER_TYPE.title" datatype="html">
         <source>Tipo no mapeable</source>
-        <target>Unmappable type</target>
+        <target>Tipo no mapeable</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_TARGET_ANSWER_TYPE.message" datatype="html">
         <source>Solo TEXT, NUMBER o DATE admiten mapeo a campo de BD.</source>
-        <target>Only TEXT, NUMBER, or DATE can map to a DB field.</target>
+        <target>Solo TEXT, NUMBER o DATE admiten mapeo a campo de BD.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_AI_PROMPT_NOT_CONFIGURED.title" datatype="html">
         <source>Prompt IA no configurado</source>
-        <target>AI prompt not configured</target>
+        <target>Prompt IA no configurado</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_AI_PROMPT_NOT_CONFIGURED.message" datatype="html">
         <source>No hay prompt de validación de respuestas configurado para esta compañía.</source>
-        <target>No answer-validation AI prompt is configured for this company.</target>
+        <target>No hay prompt de validación de respuestas configurado para esta compañía.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_AI_VALIDATION_FAILED.title" datatype="html">
         <source>Validación IA fallida</source>
-        <target>AI validation failed</target>
+        <target>Validación IA fallida</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_AI_VALIDATION_FAILED.message" datatype="html">
         <source>No se pudo validar la respuesta con IA.</source>
-        <target>Could not validate the answer with AI.</target>
+        <target>No se pudo validar la respuesta con IA.</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_SEND_FAILED.title" datatype="html">
         <source>Envío fallido</source>
-        <target>Send failed</target>
+        <target>Envío fallido</target>
       </trans-unit>
       <trans-unit id="errors.SURVEY_SEND_FAILED.message" datatype="html">
         <source>No se pudo enviar la encuesta por WhatsApp.</source>
-        <target>Could not send the WhatsApp survey.</target>
+        <target>No se pudo enviar la encuesta por WhatsApp.</target>
       </trans-unit>
       <trans-unit id="errors.ERROR_USER_NOT_FOUND.title" datatype="html">
         <source>Usuario no encontrado</source>
@@ -1878,6 +1902,14 @@
         <source>No se pudo completar el inicio de sesión con SSO. Intente de nuevo o use usuario y contraseña.</source>
         <target>SSO sign-in could not be completed. Try again or use username and password.</target>
       </trans-unit>
+      <trans-unit id="users.form.passwordShow" datatype="html">
+        <source>Mostrar contraseña</source>
+        <target>Mostrar contraseña</target>
+      </trans-unit>
+      <trans-unit id="users.form.passwordHide" datatype="html">
+        <source>Ocultar contraseña</source>
+        <target>Ocultar contraseña</target>
+      </trans-unit>
       <trans-unit id="candidateAccounts.pageTitle" datatype="html">
         <source>Cuentas de candidatos</source>
         <target>Candidate accounts</target>
@@ -2017,6 +2049,58 @@
       <trans-unit id="candidateAccounts.confirm.soft" datatype="html">
         <source>¿Eliminar (soft) la cuenta <x id="email" equiv-text="email" />?</source>
         <target>¿Eliminar (soft) la cuenta <x id="email" equiv-text="email" />?</target>
+      </trans-unit>
+      <trans-unit id="candidates.block.col.status" datatype="html">
+        <source>Estatus de bloqueo</source>
+        <target>Estatus de bloqueo</target>
+      </trans-unit>
+      <trans-unit id="candidates.block.blocked" datatype="html">
+        <source>Bloqueado</source>
+        <target>Bloqueado</target>
+      </trans-unit>
+      <trans-unit id="candidates.block.released" datatype="html">
+        <source>Liberado</source>
+        <target>Released</target>
+      </trans-unit>
+      <trans-unit id="candidates.block.updateError" datatype="html">
+        <source>No se pudo actualizar el estatus de bloqueo</source>
+        <target>No se pudo actualizar el estatus de bloqueo</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.action" datatype="html">
+        <source>Historial de modificaciones</source>
+        <target>Historial de modificaciones</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.col.date" datatype="html">
+        <source>Fecha y hora</source>
+        <target>Date and time</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.col.user" datatype="html">
+        <source>Usuario</source>
+        <target>Username</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.col.field" datatype="html">
+        <source>Campo</source>
+        <target>Field</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.col.oldValue" datatype="html">
+        <source>Valor anterior</source>
+        <target>Valor anterior</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.col.newValue" datatype="html">
+        <source>Valor nuevo</source>
+        <target>Valor nuevo</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.empty" datatype="html">
+        <source>Este candidato no tiene modificaciones registradas.</source>
+        <target>Este candidato no tiene modificaciones registradas.</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.loadError" datatype="html">
+        <source>No se pudo cargar el historial de modificaciones</source>
+        <target>No se pudo cargar el historial de modificaciones</target>
+      </trans-unit>
+      <trans-unit id="candidates.changeLog.field.phonePrefix" datatype="html">
+        <source>Prefijo telefónico</source>
+        <target>Prefijo telefónico</target>
       </trans-unit>
       <trans-unit id="candidateDocuments.title" datatype="html">
         <source>Documentos del candidato</source>
@@ -2325,6 +2409,146 @@
       <trans-unit id="candidateProfile.field.nss" datatype="html">
         <source>NSS</source>
         <target>NSS</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.title" datatype="html">
+        <source>Notas del candidato</source>
+        <target>Notas del candidato</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.tooltip.has" datatype="html">
+        <source>Ver notas del candidato</source>
+        <target>Ver notas del candidato</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.tooltip.none" datatype="html">
+        <source>Agregar nota al candidato</source>
+        <target>Agregar nota al candidato</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.tooltip.position" datatype="html">
+        <source>Ver notas de esta requisición</source>
+        <target>Ver notas de esta requisición</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.col.date" datatype="html">
+        <source>Fecha y hora</source>
+        <target>Date and time</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.col.user" datatype="html">
+        <source>Usuario</source>
+        <target>Username</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.col.scope" datatype="html">
+        <source>Alcance</source>
+        <target>Alcance</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.col.text" datatype="html">
+        <source>Nota</source>
+        <target>Nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.scope.global" datatype="html">
+        <source>GLOBAL</source>
+        <target>GLOBAL</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.showMore" datatype="html">
+        <source>Mostrar más</source>
+        <target>Mostrar más</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.show" datatype="html">
+        <source>Mostrar</source>
+        <target>Mostrar</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.showLess" datatype="html">
+        <source>Mostrar menos</source>
+        <target>Mostrar menos</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.add" datatype="html">
+        <source>Agregar nota</source>
+        <target>Agregar nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.edit" datatype="html">
+        <source>Editar nota</source>
+        <target>Editar nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.field.text" datatype="html">
+        <source>Texto de la nota</source>
+        <target>Texto de la nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.empty" datatype="html">
+        <source>Este candidato no tiene notas registradas.</source>
+        <target>Este candidato no tiene notas registradas.</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.loadError" datatype="html">
+        <source>No se pudo cargar las notas del candidato</source>
+        <target>No se pudo cargar las notas del candidato</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.createError" datatype="html">
+        <source>No se pudo guardar la nota</source>
+        <target>Could not save la nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.updateError" datatype="html">
+        <source>No se pudo actualizar la nota</source>
+        <target>No se pudo actualizar la nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.deleteError" datatype="html">
+        <source>No se pudo eliminar la nota</source>
+        <target>No se pudo eliminar la nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.createSuccess" datatype="html">
+        <source>Nota guardada</source>
+        <target>Nota guardada</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.updateSuccess" datatype="html">
+        <source>Nota actualizada</source>
+        <target>Nota actualizada</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.deleteSuccess" datatype="html">
+        <source>Nota eliminada</source>
+        <target>Nota eliminada</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.deleteConfirmTitle" datatype="html">
+        <source>Eliminar nota</source>
+        <target>Eliminar nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.deleteConfirm" datatype="html">
+        <source>¿Eliminar esta nota? Esta acción no se puede deshacer.</source>
+        <target>¿Eliminar esta nota? Esta acción no se puede deshacer.</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.associateRequisition" datatype="html">
+        <source>Asociar a esta requisición</source>
+        <target>Asociar a esta requisición</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment" datatype="html">
+        <source>Adjunto</source>
+        <target>Adjunto</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.choose" datatype="html">
+        <source>Seleccionar archivo</source>
+        <target>Select archivo</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.open" datatype="html">
+        <source>Abrir adjunto</source>
+        <target>Abrir adjunto</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.download" datatype="html">
+        <source>Descargar adjunto</source>
+        <target>Descargar adjunto</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.remove" datatype="html">
+        <source>Quitar adjunto</source>
+        <target>Quitar adjunto</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.hint" datatype="html">
+        <source>PDF, DOC, DOCX, JPG o JPEG. Máximo 10 MB.</source>
+        <target>PDF, DOC, DOCX, JPG o JPEG. Máximo 10 MB.</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.typeError" datatype="html">
+        <source>Tipo de archivo no permitido. Use pdf, doc, docx, jpg o jpeg.</source>
+        <target>Tipo de archivo no permitido. Use pdf, doc, docx, jpg o jpeg.</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.sizeError" datatype="html">
+        <source>El archivo no puede superar 10 MB.</source>
+        <target>El archivo no puede superar 10 MB.</target>
+      </trans-unit>
+      <trans-unit id="catalogs.common.save" datatype="html">
+        <source>Guardar</source>
+        <target>Save</target>
       </trans-unit>
       <trans-unit id="candidateProfile.subtitle" datatype="html">
         <source>Perfil completo del candidato</source>
@@ -2728,13 +2952,9 @@
         <source>Portal</source>
         <target>Portal</target>
       </trans-unit>
-      <trans-unit id="catalogs.category.datosMp" datatype="html">
-        <source>Datos MP</source>
-        <target>MP Data</target>
-      </trans-unit>
       <trans-unit id="catalogs.category.smarthireOps" datatype="html">
         <source>Via-Operacion</source>
-        <target>Via-Operations</target>
+        <target>Via-Operacion</target>
       </trans-unit>
       <trans-unit id="catalogs.entry.gender" datatype="html">
         <source>Género</source>
@@ -2947,10 +3167,6 @@
       <trans-unit id="catalogs.common.saving" datatype="html">
         <source>Guardando...</source>
         <target>Saving...</target>
-      </trans-unit>
-      <trans-unit id="catalogs.common.save" datatype="html">
-        <source>Guardar</source>
-        <target>Save</target>
       </trans-unit>
       <trans-unit id="catalogs.field.value" datatype="html">
         <source>Valor</source>
@@ -3277,6 +3493,182 @@
       <trans-unit id="catalogImport.missingRequiredColumns" datatype="html">
         <source>Faltan columnas requeridas:</source>
         <target>Faltan columnas requeridas:</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.hint" datatype="html">
+        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</source>
+        <target>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.summaryValidation" datatype="html">
+        <source>Resumen global de validaciones</source>
+        <target>Resumen global de validaciones</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.summaryByRows" datatype="html">
+        <source>Resumen de validaciones</source>
+        <target>Resumen de validaciones</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.summaryImport" datatype="html">
+        <source>Resumen de importaciones</source>
+        <target>Resumen de importaciones</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.downloadItems" datatype="html">
+        <source>Descargar ítems</source>
+        <target>Descargar ítems</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.validRows" datatype="html">
+        <source>Filas válidas</source>
+        <target>Filas válidas</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.invalidRows" datatype="html">
+        <source>Filas inválidas</source>
+        <target>Filas inválidas</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.importedRows" datatype="html">
+        <source>Filas importadas</source>
+        <target>Filas importadas</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.notImportedRows" datatype="html">
+        <source>Filas no importadas</source>
+        <target>Filas no importadas</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.noticeNoFile" datatype="html">
+        <source>Hay que elegir un archivo.</source>
+        <target>Hay que elegir un archivo.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.noticeHeaderOnly" datatype="html">
+        <source>No hay filas que validar. El archivo solo tiene la cabecera.</source>
+        <target>No hay filas que validar. El archivo solo tiene la cabecera.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.noticeEmpty" datatype="html">
+        <source>El fichero no trae cabecera.</source>
+        <target>El fichero no trae cabecera.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.partial" datatype="html">
+        <source>La importación quedó parcial: no se importaron todas las filas.</source>
+        <target>La importación quedó parcial: no se importaron todas las filas.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.noneImported" datatype="html">
+        <source>No se importó ninguna fila.</source>
+        <target>No se importó ninguna fila.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.legacyIdConflict" datatype="html">
+        <source>El legacyId ya está asignado a otro género o está repetido en el CSV.</source>
+        <target>El legacyId ya está asignado a otro género o está repetido en el CSV.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.businessKeyDuplicate" datatype="html">
+        <source>Hay más de una fila con la misma clave de negocio. Deje solo la primera.</source>
+        <target>Hay más de una fila con la misma clave de negocio. Deje solo la primera.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.globalCountryNotAllowed" datatype="html">
+        <source>En alcance GLOBAL el país debe ir vacío.</source>
+        <target>En alcance GLOBAL el país debe ir vacío.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.codeTooLong" datatype="html">
+        <source>El código supera 32 caracteres.</source>
+        <target>El código supera 32 caracteres.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.nameTooLong" datatype="html">
+        <source>El nombre supera 255 caracteres.</source>
+        <target>El nombre supera 255 caracteres.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.valueTooLong" datatype="html">
+        <source>El valor supera 64 caracteres.</source>
+        <target>El valor supera 64 caracteres.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.isActiveInvalid" datatype="html">
+        <source>Solo se importan filas activas (isActive = true).</source>
+        <target>Solo se importan filas activas (isActive = true).</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.scopeInvalid" datatype="html">
+        <source>El alcance debe ser TENANT o GLOBAL. Vacío se toma como TENANT.</source>
+        <target>El alcance debe ser TENANT o GLOBAL. Vacío se toma como TENANT.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.countryNotFound" datatype="html">
+        <source>El país no existe o está eliminado.</source>
+        <target>El país no existe o está eliminado.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.rowTooShort" datatype="html">
+        <source>La fila trae menos celdas que la cabecera.</source>
+        <target>La fila trae menos celdas que la cabecera.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.rowTooLong" datatype="html">
+        <source>La fila trae más celdas que la cabecera.</source>
+        <target>La fila trae más celdas que la cabecera.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.blankRow" datatype="html">
+        <source>Hay una línea vacía en el CSV.</source>
+        <target>Hay una línea vacía en el CSV.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.missingColumn" datatype="html">
+        <source>El CSV no trae todas las columnas obligatorias.</source>
+        <target>El CSV no trae todas las columnas obligatorias.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.duplicateColumn" datatype="html">
+        <source>Hay una columna repetida.</source>
+        <target>Hay una columna repetida.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.emptyFile" datatype="html">
+        <source>El fichero no trae cabecera.</source>
+        <target>El fichero no trae cabecera.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.badSeparator" datatype="html">
+        <source>El separador debe ser punto y coma.</source>
+        <target>El separador debe ser punto y coma.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.unclosedQuote" datatype="html">
+        <source>Hay comillas sin cerrar.</source>
+        <target>Hay comillas sin cerrar.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.invalidEncoding" datatype="html">
+        <source>El fichero debe estar en UTF-8.</source>
+        <target>El fichero debe estar en UTF-8.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.codeRequired" datatype="html">
+        <source>El código es obligatorio.</source>
+        <target>El código es obligatorio.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.nameRequired" datatype="html">
+        <source>El nombre es obligatorio.</source>
+        <target>El nombre es obligatorio.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.legacyIdInvalid" datatype="html">
+        <source>El legacyId debe ser un número entero.</source>
+        <target>El legacyId debe ser un número entero.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.countryIdInvalid" datatype="html">
+        <source>El countryId debe ser un número entero.</source>
+        <target>El countryId debe ser un número entero.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.legacyCountryIdInvalid" datatype="html">
+        <source>El legacyCountryId debe ser un número entero.</source>
+        <target>El legacyCountryId debe ser un número entero.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.updateLegacyIdEmpty" datatype="html">
+        <source>En una actualización el legacyId es obligatorio. En un alta nueva puede ir vacío.</source>
+        <target>En una actualización el legacyId es obligatorio. En un alta nueva puede ir vacío.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.globalAdminRequired" datatype="html">
+        <source>El alcance GLOBAL solo lo importa un administrador global.</source>
+        <target>El alcance GLOBAL solo lo importa un administrador global.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.companyHeaderRequired" datatype="html">
+        <source>Falta la empresa de la sesión.</source>
+        <target>Falta la empresa de la sesión.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.tenantNotWritable" datatype="html">
+        <source>No se puede modificar este género con la empresa de la sesión.</source>
+        <target>No se puede modificar este género con la empresa de la sesión.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.legacyIdAssignFailed" datatype="html">
+        <source>No se pudo asignar el legacyId del alta.</source>
+        <target>No se pudo asignar el legacyId del alta.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.shared.legacyIdConflict" datatype="html">
+        <source>El legacyId ya está asignado a otro registro de <x id="catalogLabel" equiv-text="catalogLabel" /> o está repetido en el CSV.</source>
+        <target>El legacyId ya está asignado a otro registro de <x id="catalogLabel" equiv-text="catalogLabel" /> o está repetido en el CSV.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.shared.tenantNotWritable" datatype="html">
+        <source>No se puede modificar este registro de <x id="catalogLabel" equiv-text="catalogLabel" /> con la empresa de la sesión.</source>
+        <target>No se puede modificar este registro de <x id="catalogLabel" equiv-text="catalogLabel" /> con la empresa de la sesión.</target>
       </trans-unit>
       <trans-unit id="catalogImport.resultNoErrors" datatype="html">
         <source> Sin errores.</source>
@@ -3968,29 +4360,61 @@
         <source>Parcialmente cubierta</source>
         <target>Parcialmente cubierta</target>
       </trans-unit>
+      <trans-unit id="catalogs.company.section.candidateBlock" datatype="html">
+        <source>Bloqueo de candidatos</source>
+        <target>Bloqueo de candidatos</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.field.hiredCandidateBlockEnabled" datatype="html">
+        <source>Activar bloqueo de candidato contratado</source>
+        <target>Activar bloqueo de candidato contratado</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.field.hiredCandidateBlockDays" datatype="html">
+        <source>Tiempo de bloqueo (días)</source>
+        <target>Tiempo de bloqueo (días)</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.hiredCandidateBlockDays.hint" datatype="html">
+        <source>Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.</source>
+        <target>Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.hiredCandidateBlockDays.error" datatype="html">
+        <source>Indica un número entero mayor o igual que cero</source>
+        <target>Indica un número entero mayor o igual que cero</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.field.nonHiredCandidateBlockEnabled" datatype="html">
+        <source>Activar bloqueo de candidato no contratado</source>
+        <target>Activar bloqueo de candidato no contratado</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.nonHiredCandidateBlock.help" datatype="html">
+        <source>Si está activa, la persona no puede preseleccionarse en otra requisición mientras tenga una candidatura en curso distinta de Contratado y de Postulado; si está apagada, puede estar en varias a la vez.</source>
+        <target>Si está activa, la persona no puede preseleccionarse en otra requisición mientras tenga una candidatura en curso distinta de Contratado y de Postulado; si está apagada, puede estar en varias a la vez.</target>
+      </trans-unit>
       <trans-unit id="catalogs.company.dialog.subtitle" datatype="html">
-        <source>Datos generales, canales de notificación, Evaluatest, modalidades de examen e integraciones de documentos</source>
-        <target>General data, notification channels, Evaluatest, exam modalities, and document integrations</target>
+        <source>Configuración de la empresa</source>
+        <target>Company configuration</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.general" datatype="html">
-        <source>1. Datos generales</source>
-        <target>1. Datos generales</target>
+        <source>Datos generales</source>
+        <target>General information</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.channels" datatype="html">
-        <source>2. Canales de notificación</source>
-        <target>2. Canales de notificación</target>
+        <source>Canales de notificación</source>
+        <target>Notification channels</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.evaluatest" datatype="html">
-        <source>3. Evaluatest</source>
-        <target>3. Evaluatest</target>
+        <source>Evaluatest</source>
+        <target>Evaluatest</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.examModalities" datatype="html">
-        <source>4. Modalidades de examen</source>
-        <target>4. Exam modalities</target>
+        <source>Modalidades de examen</source>
+        <target>Exam modalities</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.docServices" datatype="html">
-        <source>5. Servicios de procesamiento de documentos</source>
-        <target>5. Document processing services</target>
+        <source>Servicios de documentos</source>
+        <target>Document services</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.nav.aria" datatype="html">
+        <source>Secciones de configuración de empresa</source>
+        <target>Company configuration sections</target>
       </trans-unit>
       <trans-unit id="catalogs.company.channel.email" datatype="html">
         <source>Correo (SMTP)</source>
@@ -4104,9 +4528,29 @@
         <source>Plantilla de instrucciones</source>
         <target>Instructions template</target>
       </trans-unit>
+      <trans-unit id="company.examModality.interviewerNameFemale" datatype="html">
+        <source>Nombre entrevistador (mujer)</source>
+        <target>Interviewer name (female)</target>
+      </trans-unit>
+      <trans-unit id="company.examModality.interviewerNameMale" datatype="html">
+        <source>Nombre entrevistador (hombre)</source>
+        <target>Interviewer name (male)</target>
+      </trans-unit>
+      <trans-unit id="company.examModality.variablesLabel" datatype="html">
+        <source>Variables disponibles</source>
+        <target>Available variables</target>
+      </trans-unit>
+      <trans-unit id="company.examModality.variablesHint" datatype="html">
+        <source>Haz clic en una variable para insertarla en la plantilla</source>
+        <target>Click a variable to insert it into the template</target>
+      </trans-unit>
+      <trans-unit id="company.examModality.insertVariable" datatype="html">
+        <source>Insertar variable</source>
+        <target>Insert variable</target>
+      </trans-unit>
       <trans-unit id="company.examModality.instructionsHint" datatype="html">
-        <source>{{puesto}} se sustituye por el nombre del puesto en la entrevista con IA. {{idioma}} se sustituye en el Asistente VIA por el Idioma de respuesta.</source>
-        <target>{{puesto}} is replaced with the position name in the AI interview. {{idioma}} is replaced in the VIA assistant with the response language.</target>
+        <source>{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre según la voz. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.</source>
+        <target>{{puesto}} = position. {{idioma}} = interview language from the requisition. {{nombreEntrevistador}} = name by voice gender. {{nombreEmpresa}} = client trade name or tenant name.</target>
       </trans-unit>
       <trans-unit id="company.examModality.secretHint" datatype="html">
         <source>Dejar vacío para conservar el valor actual</source>
@@ -4998,6 +5442,54 @@
         <source>Actualizar batería</source>
         <target>Update battery</target>
       </trans-unit>
+      <trans-unit id="evaluatest.results.dialogTitle" datatype="html">
+        <source>Resultados Evaluatest</source>
+        <target>Resultados Evaluatest</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.closeAria" datatype="html">
+        <source>Cerrar</source>
+        <target>Close</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.close" datatype="html">
+        <source>Cerrar</source>
+        <target>Close</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.downloadPdf" datatype="html">
+        <source>Descargar Word</source>
+        <target>Descargar Word</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.loading" datatype="html">
+        <source>Cargando resultados…</source>
+        <target>Cargando resultados…</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.error" datatype="html">
+        <source>No se pudieron cargar los resultados de Evaluatest</source>
+        <target>Could not load los resultados de Evaluatest</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.empty" datatype="html">
+        <source>No hay variables en el reporte</source>
+        <target>No hay variables en el reporte</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.score" datatype="html">
+        <source>Puntaje</source>
+        <target>Score</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.level" datatype="html">
+        <source>Nivel</source>
+        <target>Level</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.percent" datatype="html">
+        <source>Dominio</source>
+        <target>Dominio</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.pdfError" datatype="html">
+        <source>No se pudo descargar el reporte Word</source>
+        <target>No se pudo descargar el reporte Word</target>
+      </trans-unit>
+      <trans-unit id="evaluatest.results.pdfSuccess" datatype="html">
+        <source>Reporte Word descargado</source>
+        <target>Reporte Word descargado</target>
+      </trans-unit>
       <trans-unit id="excelBulk.action" datatype="html">
         <source>Carga masiva Excel</source>
         <target>Carga masiva Excel</target>
@@ -5676,6 +6168,10 @@
         <source>Usuarios</source>
         <target>Users</target>
       </trans-unit>
+      <trans-unit id="nav.settings.userClients" datatype="html">
+        <source>Vínculo usuario-cliente</source>
+        <target>Vínculo usuario-cliente</target>
+      </trans-unit>
       <trans-unit id="nav.settings.groups" datatype="html">
         <source>Grupos</source>
         <target>Groups</target>
@@ -5958,7 +6454,7 @@
       </trans-unit>
       <trans-unit id="notifications.field.actionHint" datatype="html">
         <source>Variables disponibles</source>
-        <target>Variables disponibles</target>
+        <target>Available variables</target>
       </trans-unit>
       <trans-unit id="notifications.field.variablesHint" datatype="html">
         <source>Haz clic en una variable para insertarla en el mensaje</source>
@@ -5966,7 +6462,7 @@
       </trans-unit>
       <trans-unit id="notifications.insertVariable" datatype="html">
         <source>Insertar variable</source>
-        <target>Insertar variable</target>
+        <target>Insert variable</target>
       </trans-unit>
       <trans-unit id="notifications.placeholder.selectAction" datatype="html">
         <source>Selecciona una acción</source>
@@ -6428,7 +6924,7 @@
       </trans-unit>
       <trans-unit id="positions.searchPlaceholder" datatype="html">
         <source>REQ, cliente, puesto, OT, clave…</source>
-        <target>REQ, client, position, WO, code…</target>
+        <target>Client, position, WO, code…</target>
       </trans-unit>
       <trans-unit id="positions.errors.load" datatype="html">
         <source>No se pudieron cargar las posiciones</source>
@@ -6692,7 +7188,7 @@
       </trans-unit>
       <trans-unit id="positions.publication.noTemplate.create" datatype="html">
         <source>Crear Plantilla de Publicación</source>
-        <target>Create publication template</target>
+        <target>Create publication</target>
       </trans-unit>
       <trans-unit id="positions.publication.noTemplate.checkError" datatype="html">
         <source>No se pudo verificar si existen plantillas de publicación</source>
@@ -6854,6 +7350,10 @@
         <source>Evaluación</source>
         <target>Evaluation</target>
       </trans-unit>
+      <trans-unit id="preselection.col.evaluatest" datatype="html">
+        <source>Evaluatest</source>
+        <target>Evaluatest</target>
+      </trans-unit>
       <trans-unit id="preselection.col.appointment" datatype="html">
         <source>Cita para entrevista</source>
         <target>Interview appointment</target>
@@ -6994,6 +7494,34 @@
         <source>Disponible cuando el candidato responda</source>
         <target>Available when the candidate responds</target>
       </trans-unit>
+      <trans-unit id="preselection.evaluatest.tooltip" datatype="html">
+        <source>Ver resultados Evaluatest</source>
+        <target>Ver resultados Evaluatest</target>
+      </trans-unit>
+      <trans-unit id="preselection.evaluatest.inviteTooltip" datatype="html">
+        <source>Enviar a Evaluatest</source>
+        <target>Enviar a Evaluatest</target>
+      </trans-unit>
+      <trans-unit id="preselection.evaluatest.resendTooltip" datatype="html">
+        <source>Reenviar notificación Evaluatest con el enlace de evaluación</source>
+        <target>Reenviar notificación Evaluatest con el enlace de evaluación</target>
+      </trans-unit>
+      <trans-unit id="preselection.evaluatest.exhaustedTooltip" datatype="html">
+        <source>Se agotaron los recordatorios automáticos — el candidato no completó la evaluación. Puedes reenviar manualmente</source>
+        <target>Se agotaron los recordatorios automáticos — el candidato no completó la evaluación. Puedes reenviar manualmente</target>
+      </trans-unit>
+      <trans-unit id="preselection.evaluatest.pendingTooltip" datatype="html">
+        <source>Evaluatest pendiente — el candidato aún no completa la evaluación</source>
+        <target>Evaluatest pendiente — el candidato aún no completa la evaluación</target>
+      </trans-unit>
+      <trans-unit id="preselection.evaluatest.pendingTitle" datatype="html">
+        <source>Resultados Evaluatest pendientes</source>
+        <target>Resultados Evaluatest pendientes</target>
+      </trans-unit>
+      <trans-unit id="preselection.evaluatest.pendingMessage" datatype="html">
+        <source>Disponible cuando el candidato complete la evaluación en Evaluatest</source>
+        <target>Disponible cuando el candidato complete la evaluación en Evaluatest</target>
+      </trans-unit>
       <trans-unit id="preselection.appointment.tooltip" datatype="html">
         <source>Agendar entrevista</source>
         <target>Schedule interview</target>
@@ -7129,6 +7657,14 @@
       <trans-unit id="preselection.row.viewDocuments" datatype="html">
         <source>Ver documentos</source>
         <target>View documents</target>
+      </trans-unit>
+      <trans-unit id="preselection.row.viewNotes" datatype="html">
+        <source>Ver notas</source>
+        <target>Ver notas</target>
+      </trans-unit>
+      <trans-unit id="preselection.row.addNote" datatype="html">
+        <source>Agregar nota</source>
+        <target>Agregar nota</target>
       </trans-unit>
       <trans-unit id="preselection.row.validateInfo" datatype="html">
         <source>Validar información</source>
@@ -9540,6 +10076,26 @@
         <source>No se pudo cargar el reporte Requisiciones por fuente de reclutamiento. Intenta de nuevo.</source>
         <target>No se pudo cargar el reporte Requisiciones por fuente de reclutamiento. Intenta de nuevo.</target>
       </trans-unit>
+      <trans-unit id="requisition.field.hiredCandidateBlockEnabled" datatype="html">
+        <source>Activar bloqueo de candidato contratado</source>
+        <target>Activar bloqueo de candidato contratado</target>
+      </trans-unit>
+      <trans-unit id="requisition.field.hiredCandidateBlockDays" datatype="html">
+        <source>Tiempo de bloqueo (días)</source>
+        <target>Tiempo de bloqueo (días)</target>
+      </trans-unit>
+      <trans-unit id="requisition.hiredCandidateBlockDays.hint" datatype="html">
+        <source>Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.</source>
+        <target>Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.</target>
+      </trans-unit>
+      <trans-unit id="requisition.hiredCandidateBlockDays.error" datatype="html">
+        <source>Indica un número entero mayor o igual que cero</source>
+        <target>Indica un número entero mayor o igual que cero</target>
+      </trans-unit>
+      <trans-unit id="requisition.field.nonHiredCandidateBlockEnabled" datatype="html">
+        <source>Activar bloqueo de candidato no contratado</source>
+        <target>Activar bloqueo de candidato no contratado</target>
+      </trans-unit>
       <trans-unit id="requisitionFormConfig.pageTitle" datatype="html">
         <source>Configuración del formulario de requisición</source>
         <target>Requisition form configuration</target>
@@ -9570,7 +10126,7 @@
       </trans-unit>
       <trans-unit id="requisitionFormConfig.statusDeprecated" datatype="html">
         <source>Obsoleto</source>
-        <target>Obsolete</target>
+        <target>Obsoleto</target>
       </trans-unit>
       <trans-unit id="requisitionFormConfig.field.status" datatype="html">
         <source>Estado</source>
@@ -9794,7 +10350,7 @@
       </trans-unit>
       <trans-unit id="requisitionFormConfig.readOnlyHint" datatype="html">
         <source>Configuración publicada o obsoleta (solo lectura). Use el icono de copiar para crear un borrador desde plantilla.</source>
-        <target>Published or obsolete configuration (read-only). Use the copy icon to create a draft from the template.</target>
+        <target>Configuration published</target>
       </trans-unit>
       <trans-unit id="requisitionFormConfig.success.deleted" datatype="html">
         <source>Configuración eliminada</source>
@@ -9866,7 +10422,7 @@
       </trans-unit>
       <trans-unit id="requisition.step.manpower" datatype="html">
         <source>Propuesta Económica</source>
-        <target>Economic proposal</target>
+        <target>Propuesta Económica</target>
       </trans-unit>
       <trans-unit id="requisition.step.hiring" datatype="html">
         <source>Contratación</source>
@@ -10104,26 +10660,6 @@
         <source>Fecha de contratación</source>
         <target>Hiring date</target>
       </trans-unit>
-      <trans-unit id="requisition.field.hiredCandidateBlockEnabled" datatype="html">
-        <source>Activar bloqueo de candidato contratado</source>
-        <target>Enable hired candidate block</target>
-      </trans-unit>
-      <trans-unit id="requisition.field.hiredCandidateBlockDays" datatype="html">
-        <source>Tiempo de bloqueo (días)</source>
-        <target>Block duration (days)</target>
-      </trans-unit>
-      <trans-unit id="requisition.field.nonHiredCandidateBlockEnabled" datatype="html">
-        <source>Activar bloqueo de candidato no contratado</source>
-        <target>Enable non-hired candidate block</target>
-      </trans-unit>
-      <trans-unit id="requisition.hiredCandidateBlockDays.hint" datatype="html">
-        <source>Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.</source>
-        <target>Days are counted from the hiring date. Zero days means no block; empty is saved as 0.</target>
-      </trans-unit>
-      <trans-unit id="requisition.hiredCandidateBlockDays.error" datatype="html">
-        <source>Indica un número entero mayor o igual que cero</source>
-        <target>Enter a whole number greater than or equal to zero</target>
-      </trans-unit>
       <trans-unit id="requisition.field.hiringRequirements" datatype="html">
         <source>Requisitos de contratación</source>
         <target>Hiring requirements</target>
@@ -10284,6 +10820,10 @@
         <source>Voz (entrevista IA)</source>
         <target>AI interview voice</target>
       </trans-unit>
+      <trans-unit id="requisition.field.aiInterviewLanguageId" datatype="html">
+        <source>Idioma (entrevista IA)</source>
+        <target>AI interview language</target>
+      </trans-unit>
       <trans-unit id="requisition.field.aiInterviewProfileImage" datatype="html">
         <source>Imagen de perfil (entrevista IA)</source>
         <target>AI interview profile image</target>
@@ -10346,15 +10886,15 @@
       </trans-unit>
       <trans-unit id="requisition.field.budgetType" datatype="html">
         <source>Presupuesto</source>
-        <target>Budget</target>
+        <target>Presupuesto</target>
       </trans-unit>
       <trans-unit id="requisition.budget.internal" datatype="html">
         <source>Interno</source>
-        <target>Internal</target>
+        <target>Interno</target>
       </trans-unit>
       <trans-unit id="requisition.budget.external" datatype="html">
         <source>Externo</source>
-        <target>External</target>
+        <target>Externo</target>
       </trans-unit>
       <trans-unit id="requisition.field.startDate" datatype="html">
         <source>Fecha inicio</source>
@@ -10390,7 +10930,7 @@
       </trans-unit>
       <trans-unit id="requisition.step.manpower.stepper" datatype="html">
         <source>Propuesta Económica</source>
-        <target>Economic proposal</target>
+        <target>Propuesta Económica</target>
       </trans-unit>
       <trans-unit id="requisition.step.hiring.stepper" datatype="html">
         <source>Contratación</source>
@@ -10450,7 +10990,7 @@
       </trans-unit>
       <trans-unit id="requisition.wizard.next" datatype="html">
         <source>Siguiente</source>
-        <target>Next</target>
+        <target>Siguiente</target>
       </trans-unit>
       <trans-unit id="requisition.wizard.previous" datatype="html">
         <source>Anterior</source>
@@ -10500,6 +11040,22 @@
         <source>Cargando...</source>
         <target>Loading...</target>
       </trans-unit>
+      <trans-unit id="requisition.wizard.noPublishedConfigTitle" datatype="html">
+        <source>Sin configuración activa</source>
+        <target>Sin configuración activa</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.noPublishedConfigMessage" datatype="html">
+        <source>No es posible crear una requisición porque no existe una configuración de formulario publicada y activa para el país y tipo de cobertura seleccionados.</source>
+        <target>No es posible crear una requisición porque no existe una configuración de formulario publicada y activa para el país y tipo de cobertura seleccionados.</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.changeScope" datatype="html">
+        <source>Cambiar país / cobertura</source>
+        <target>Cambiar país / cobertura</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.backToList" datatype="html">
+        <source>Volver al listado</source>
+        <target>Volver al listado</target>
+      </trans-unit>
       <trans-unit id="requisition.wizard.errors.loadCountries" datatype="html">
         <source>No se pudieron cargar los países</source>
         <target>Could not load countries</target>
@@ -10535,6 +11091,14 @@
       <trans-unit id="requisition.wizard.errors.validationRequired" datatype="html">
         <source>Complete los campos obligatorios</source>
         <target>Please complete the required fields</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.errors.fieldRequired" datatype="html">
+        <source>Campo obligatorio</source>
+        <target>Required field</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.errors.positiveIntegerMin" datatype="html">
+        <source>Debe ser un número mayor o igual a 1</source>
+        <target>Debe ser un número mayor o igual a 1</target>
       </trans-unit>
       <trans-unit id="requisition.wizard.success.create" datatype="html">
         <source>Requisición creada correctamente</source>
@@ -11152,11 +11716,11 @@
       </trans-unit>
       <trans-unit id="surveys.questions.emptyTitle" datatype="html">
         <source>Aún no hay preguntas</source>
-        <target>No questions yet</target>
+        <target>Aún no hay preguntas</target>
       </trans-unit>
       <trans-unit id="surveys.questions.addFirst" datatype="html">
         <source>Agregar primera pregunta</source>
-        <target>Add first question</target>
+        <target>Agregar primera pregunta</target>
       </trans-unit>
       <trans-unit id="surveys.questions.addMore" datatype="html">
         <source>Agregar pregunta</source>
@@ -11256,7 +11820,7 @@
       </trans-unit>
       <trans-unit id="surveys.send.phoneBusy" datatype="html">
         <source>Teléfono ocupado con la encuesta "<x id="name" equiv-text="surveyName" />"</source>
-        <target>Phone busy with survey "<x id="name" equiv-text="surveyName" />"</target>
+        <target>Teléfono ocupado con la encuesta "<x id="name" equiv-text="surveyName" />"</target>
       </trans-unit>
       <trans-unit id="surveys.results.title" datatype="html">
         <source>Resultados de encuestas</source>
@@ -11542,37 +12106,33 @@
         <source>La contraseña es obligatoria</source>
         <target>Password is required</target>
       </trans-unit>
-      <trans-unit id="users.form.passwordShow" datatype="html">
-        <source>Mostrar contraseña</source>
-        <target>Show password</target>
-      </trans-unit>
-      <trans-unit id="users.form.passwordHide" datatype="html">
-        <source>Ocultar contraseña</source>
-        <target>Hide password</target>
-      </trans-unit>
       <trans-unit id="users.errors.nameRequired" datatype="html">
         <source>El nombre es obligatorio</source>
         <target>El nombre es obligatorio</target>
       </trans-unit>
       <trans-unit id="users.errors.lastNameRequired" datatype="html">
         <source>Los apellidos son obligatorios</source>
-        <target>Last name is required</target>
+        <target>Los apellidos son obligatorios</target>
       </trans-unit>
       <trans-unit id="users.form.photoPick" datatype="html">
         <source>Seleccionar foto de perfil</source>
-        <target>Select profile photo</target>
+        <target>Select foto de perfil</target>
       </trans-unit>
       <trans-unit id="users.errors.photoType" datatype="html">
         <source>Tipo de archivo no permitido. Use PNG o JPG</source>
-        <target>File type not allowed. Use PNG or JPG</target>
+        <target>Tipo de archivo no permitido. Use PNG o JPG</target>
       </trans-unit>
       <trans-unit id="users.errors.photoSize" datatype="html">
         <source>La foto supera el máximo de 10 MB</source>
-        <target>Photo exceeds the 10 MB limit</target>
+        <target>La foto supera el máximo de 10 MB</target>
       </trans-unit>
       <trans-unit id="users.errors.photoUpload" datatype="html">
         <source>No se pudo subir la foto</source>
-        <target>Could not upload the photo</target>
+        <target>No se pudo subir la foto</target>
+      </trans-unit>
+      <trans-unit id="users.success.photoUpdated" datatype="html">
+        <source>Foto actualizada</source>
+        <target>Foto actualizada</target>
       </trans-unit>
       <trans-unit id="validateInfoDialog.title" datatype="html">
         <source>Validar información</source>
@@ -11892,11 +12452,11 @@
       </trans-unit>
       <trans-unit id="viaBot.experienceYears" datatype="html">
         <source>Años de experiencia</source>
-        <target>Years of experience</target>
+        <target>Años de experiencia</target>
       </trans-unit>
       <trans-unit id="viaBot.responseLanguage" datatype="html">
         <source>Idioma de respuesta</source>
-        <target>Response language</target>
+        <target>Idioma de respuesta</target>
       </trans-unit>
       <trans-unit id="viaBot.welcome" datatype="html">
         <source>Pulsa Buscar para obtener candidatos según los datos de esta vacante.</source>
@@ -11974,6 +12534,10 @@
         <source>Selecciona al menos un candidato</source>
         <target>Select at least one candidate</target>
       </trans-unit>
+      <trans-unit id="viaBot.candidateFallback" datatype="html">
+        <source>Candidato #</source>
+        <target>Candidato #</target>
+      </trans-unit>
       <trans-unit id="shell.notifications" datatype="html">
         <source>Notificaciones</source>
         <target>Notifications</target>
@@ -11997,6 +12561,10 @@
       <trans-unit id="shell.help" datatype="html">
         <source>Ayuda</source>
         <target>Help</target>
+      </trans-unit>
+      <trans-unit id="shell.updatePhoto" datatype="html">
+        <source>Actualizar foto</source>
+        <target>Actualizar foto</target>
       </trans-unit>
       <trans-unit id="shell.language" datatype="html">
         <source>Idioma</source>
@@ -12350,10 +12918,6 @@
         <source>Usuario</source>
         <target>Username</target>
       </trans-unit>
-      <trans-unit id="users.form.email" datatype="html">
-        <source>Correo</source>
-        <target>Email</target>
-      </trans-unit>
       <trans-unit id="users.form.password" datatype="html">
         <source>Contraseña</source>
         <target>Password</target>
@@ -12365,6 +12929,14 @@
       <trans-unit id="users.form.lastName" datatype="html">
         <source>Apellidos</source>
         <target>Last name</target>
+      </trans-unit>
+      <trans-unit id="users.form.active" datatype="html">
+        <source>Activo</source>
+        <target>Active</target>
+      </trans-unit>
+      <trans-unit id="users.form.email" datatype="html">
+        <source>Correo</source>
+        <target>Email</target>
       </trans-unit>
       <trans-unit id="users.form.tenantCountry" datatype="html">
         <source>País (tenant)</source>
@@ -12410,9 +12982,9 @@
         <source>Roles</source>
         <target>Roles</target>
       </trans-unit>
-      <trans-unit id="users.form.active" datatype="html">
-        <source>Activo</source>
-        <target>Active</target>
+      <trans-unit id="users.table.photo" datatype="html">
+        <source>Foto</source>
+        <target>Foto</target>
       </trans-unit>
       <trans-unit id="users.table.username" datatype="html">
         <source>Usuario</source>
@@ -12425,6 +12997,18 @@
       <trans-unit id="users.form.editTitle" datatype="html">
         <source>Editar usuario</source>
         <target>Edit user</target>
+      </trans-unit>
+      <trans-unit id="filterableSelect.search" datatype="html">
+        <source>Buscar…</source>
+        <target>Buscar…</target>
+      </trans-unit>
+      <trans-unit id="filterableSelect.noResults" datatype="html">
+        <source>Sin resultados</source>
+        <target>Sin resultados</target>
+      </trans-unit>
+      <trans-unit id="filterableSelect.required" datatype="html">
+        <source>Campo obligatorio</source>
+        <target>Required field</target>
       </trans-unit>
       <trans-unit id="phone.prefix" datatype="html">
         <source>Prefijo del país</source>
@@ -12473,406 +13057,6 @@
       <trans-unit id="candidateApplication.stage.released" datatype="html">
         <source>Liberado</source>
         <target>Released</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.hint" datatype="html">
-        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</source>
-        <target>Download the template, fill in the data and upload the CSV file. Selecting the file validates it automatically; only valid rows will be imported.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.summaryValidation" datatype="html">
-        <source>Resumen global de validaciones</source>
-        <target>Overall validation summary</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.summaryByRows" datatype="html">
-        <source>Resumen de validaciones</source>
-        <target>Validation summary</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.summaryImport" datatype="html">
-        <source>Resumen de importaciones</source>
-        <target>Import summary</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.downloadItems" datatype="html">
-        <source>Descargar ítems</source>
-        <target>Download items</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.validRows" datatype="html">
-        <source>Filas válidas</source>
-        <target>Valid rows</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.invalidRows" datatype="html">
-        <source>Filas inválidas</source>
-        <target>Invalid rows</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.importedRows" datatype="html">
-        <source>Filas importadas</source>
-        <target>Imported rows</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.notImportedRows" datatype="html">
-        <source>Filas no importadas</source>
-        <target>Rows not imported</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.noticeNoFile" datatype="html">
-        <source>Hay que elegir un archivo.</source>
-        <target>You must choose a file.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.noticeHeaderOnly" datatype="html">
-        <source>No hay filas que validar. El archivo solo tiene la cabecera.</source>
-        <target>There are no rows to validate. The file only has the header.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.noticeEmpty" datatype="html">
-        <source>El fichero no trae cabecera.</source>
-        <target>The file has no header.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.partial" datatype="html">
-        <source>La importación quedó parcial: no se importaron todas las filas.</source>
-        <target>The import was partial: not every row was imported.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.noneImported" datatype="html">
-        <source>No se importó ninguna fila.</source>
-        <target>No rows were imported.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.legacyIdConflict" datatype="html">
-        <source>El legacyId ya está asignado a otro género o está repetido en el CSV.</source>
-        <target>The legacyId is already assigned to another gender or is repeated in the CSV.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.businessKeyDuplicate" datatype="html">
-        <source>Hay más de una fila con la misma clave de negocio. Deje solo la primera.</source>
-        <target>More than one row shares the same business key. Keep only the first one.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.globalCountryNotAllowed" datatype="html">
-        <source>En alcance GLOBAL el país debe ir vacío.</source>
-        <target>For GLOBAL scope the country must be empty.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.codeTooLong" datatype="html">
-        <source>El código supera 32 caracteres.</source>
-        <target>The code is longer than 32 characters.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.nameTooLong" datatype="html">
-        <source>El nombre supera 255 caracteres.</source>
-        <target>The name is longer than 255 characters.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.valueTooLong" datatype="html">
-        <source>El valor supera 64 caracteres.</source>
-        <target>The value is longer than 64 characters.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.isActiveInvalid" datatype="html">
-        <source>Solo se importan filas activas (isActive = true).</source>
-        <target>Only active rows are imported (isActive = true).</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.scopeInvalid" datatype="html">
-        <source>El alcance debe ser TENANT o GLOBAL. Vacío se toma como TENANT.</source>
-        <target>Scope must be TENANT or GLOBAL. Blank is treated as TENANT.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.countryNotFound" datatype="html">
-        <source>El país no existe o está eliminado.</source>
-        <target>The country does not exist or is deleted.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.rowTooShort" datatype="html">
-        <source>La fila trae menos celdas que la cabecera.</source>
-        <target>The row has fewer cells than the header.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.rowTooLong" datatype="html">
-        <source>La fila trae más celdas que la cabecera.</source>
-        <target>The row has more cells than the header.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.blankRow" datatype="html">
-        <source>Hay una línea vacía en el CSV.</source>
-        <target>There is a blank line in the CSV.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.missingColumn" datatype="html">
-        <source>El CSV no trae todas las columnas obligatorias.</source>
-        <target>The CSV is missing required columns.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.duplicateColumn" datatype="html">
-        <source>Hay una columna repetida.</source>
-        <target>There is a duplicated column.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.emptyFile" datatype="html">
-        <source>El fichero no trae cabecera.</source>
-        <target>The file has no header.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.badSeparator" datatype="html">
-        <source>El separador debe ser punto y coma.</source>
-        <target>The separator must be a semicolon.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.unclosedQuote" datatype="html">
-        <source>Hay comillas sin cerrar.</source>
-        <target>There is an unclosed quote.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.invalidEncoding" datatype="html">
-        <source>El fichero debe estar en UTF-8.</source>
-        <target>The file must be UTF-8.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.codeRequired" datatype="html">
-        <source>El código es obligatorio.</source>
-        <target>The code is required.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.nameRequired" datatype="html">
-        <source>El nombre es obligatorio.</source>
-        <target>The name is required.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.legacyIdInvalid" datatype="html">
-        <source>El legacyId debe ser un número entero.</source>
-        <target>legacyId must be an integer.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.countryIdInvalid" datatype="html">
-        <source>El countryId debe ser un número entero.</source>
-        <target>countryId must be an integer.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.legacyCountryIdInvalid" datatype="html">
-        <source>El legacyCountryId debe ser un número entero.</source>
-        <target>legacyCountryId must be an integer.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.updateLegacyIdEmpty" datatype="html">
-        <source>En una actualización el legacyId es obligatorio. En un alta nueva puede ir vacío.</source>
-        <target>legacyId is required on update. A new row may leave it blank.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.globalAdminRequired" datatype="html">
-        <source>El alcance GLOBAL solo lo importa un administrador global.</source>
-        <target>GLOBAL scope can only be imported by a global admin.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.companyHeaderRequired" datatype="html">
-        <source>Falta la empresa de la sesión.</source>
-        <target>The session company is missing.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.tenantNotWritable" datatype="html">
-        <source>No se puede modificar este género con la empresa de la sesión.</source>
-        <target>This gender cannot be changed with the session company.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.gender.issue.legacyIdAssignFailed" datatype="html">
-        <source>No se pudo asignar el legacyId del alta.</source>
-        <target>The legacyId for the new row could not be assigned.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.shared.legacyIdConflict" datatype="html">
-        <source>El legacyId ya está asignado a otro registro de <x id="catalogLabel" equiv-text="catalogLabel"/> o está repetido en el CSV.</source>
-        <target>The legacyId is already assigned to another <x id="catalogLabel" equiv-text="catalogLabel"/> record or is repeated in the CSV.</target>
-      </trans-unit>
-      <trans-unit id="catalogImport.shared.tenantNotWritable" datatype="html">
-        <source>No se puede modificar este registro de <x id="catalogLabel" equiv-text="catalogLabel"/> con la empresa de la sesión.</source>
-        <target>This <x id="catalogLabel" equiv-text="catalogLabel"/> record cannot be changed with the session company.</target>
-      </trans-unit>
-      <trans-unit id="filterableSelect.search" datatype="html">
-        <source>Buscar…</source>
-        <target>Search…</target>
-      </trans-unit>
-      <trans-unit id="filterableSelect.noResults" datatype="html">
-        <source>Sin resultados</source>
-        <target>No results</target>
-      </trans-unit>
-      <trans-unit id="catalogs.company.section.candidateBlock" datatype="html">
-        <source>Bloqueo de candidatos</source>
-        <target>Candidate blocking</target>
-      </trans-unit>
-      <trans-unit id="catalogs.company.field.hiredCandidateBlockEnabled" datatype="html">
-        <source>Activar bloqueo de candidato contratado</source>
-        <target>Enable hired candidate block</target>
-      </trans-unit>
-      <trans-unit id="catalogs.company.field.hiredCandidateBlockDays" datatype="html">
-        <source>Tiempo de bloqueo (días)</source>
-        <target>Block duration (days)</target>
-      </trans-unit>
-      <trans-unit id="catalogs.company.hiredCandidateBlockDays.hint" datatype="html">
-        <source>Los días se cuentan desde la fecha de contratación. Cero días no bloquea; vacío se guarda como 0.</source>
-        <target>Days are counted from the hire date. Zero days does not block; empty is saved as 0.</target>
-      </trans-unit>
-      <trans-unit id="catalogs.company.hiredCandidateBlockDays.error" datatype="html">
-        <source>Indica un número entero mayor o igual que cero</source>
-        <target>Enter a whole number greater than or equal to zero</target>
-      </trans-unit>
-      <trans-unit id="catalogs.company.field.nonHiredCandidateBlockEnabled" datatype="html">
-        <source>Activar bloqueo de candidato no contratado</source>
-        <target>Enable non-hired candidate block</target>
-      </trans-unit>
-      <trans-unit id="catalogs.company.nonHiredCandidateBlock.help" datatype="html">
-        <source>Si está activa, la persona no puede preseleccionarse en otra requisición mientras tenga una candidatura en curso distinta de Contratado y de Postulado; si está apagada, puede estar en varias a la vez.</source>
-        <target>If enabled, the person cannot be preselected for another requisition while they have an in-progress application other than Hired and Applied; if disabled, they can be in several at once.</target>
-      </trans-unit>
-      <trans-unit id="candidates.block.col.status" datatype="html">
-        <source>Estatus de bloqueo</source>
-        <target>Block status</target>
-      </trans-unit>
-      <trans-unit id="candidates.block.blocked" datatype="html">
-        <source>Bloqueado</source>
-        <target>Blocked</target>
-      </trans-unit>
-      <trans-unit id="candidates.block.released" datatype="html">
-        <source>Liberado</source>
-        <target>Released</target>
-      </trans-unit>
-      <trans-unit id="candidates.block.updateError" datatype="html">
-        <source>No se pudo actualizar el estatus de bloqueo</source>
-        <target>Could not update the block status</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.action" datatype="html">
-        <source>Historial de modificaciones</source>
-        <target>Modification history</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.col.date" datatype="html">
-        <source>Fecha y hora</source>
-        <target>Date and time</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.col.user" datatype="html">
-        <source>Usuario</source>
-        <target>User</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.col.field" datatype="html">
-        <source>Campo</source>
-        <target>Field</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.col.oldValue" datatype="html">
-        <source>Valor anterior</source>
-        <target>Previous value</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.col.newValue" datatype="html">
-        <source>Valor nuevo</source>
-        <target>New value</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.empty" datatype="html">
-        <source>Este candidato no tiene modificaciones registradas.</source>
-        <target>This candidate has no recorded modifications.</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.loadError" datatype="html">
-        <source>No se pudo cargar el historial de modificaciones</source>
-        <target>Could not load the modification history</target>
-      </trans-unit>
-      <trans-unit id="candidates.changeLog.field.phonePrefix" datatype="html">
-        <source>Prefijo telefónico</source>
-        <target>Phone prefix</target>
-      </trans-unit>
-      <trans-unit id="errors.CANDIDATE_BLOCKED_MANUAL.title" datatype="html">
-        <source>Candidato bloqueado</source>
-        <target>Candidate blocked</target>
-      </trans-unit>
-      <trans-unit id="errors.CANDIDATE_BLOCKED_MANUAL.message" datatype="html">
-        <source>El candidato está bloqueado. Libéralo en el listado de Candidatos para poder preseleccionarlo.</source>
-        <target>The candidate is blocked. Release them in the Candidates list to preselect them.</target>
-      </trans-unit>
-      <trans-unit id="errors.CANDIDATE_ALREADY_IN_PROCESS.title" datatype="html">
-        <source>Candidato en proceso</source>
-        <target>Candidate in process</target>
-      </trans-unit>
-      <trans-unit id="errors.CANDIDATE_ALREADY_IN_PROCESS.message" datatype="html">
-        <source>El candidato ya está en <x id="p0" equiv-text="&apos;{0}&apos;"/> en <x id="p1" equiv-text="&apos;{1}&apos;"/> (<x id="p2" equiv-text="&apos;{2}&apos;"/>).</source>
-        <target>The candidate is already in <x id="p0" equiv-text="&apos;{0}&apos;"/> for <x id="p1" equiv-text="&apos;{1}&apos;"/> (<x id="p2" equiv-text="&apos;{2}&apos;"/>).</target>
-      </trans-unit>
-      <trans-unit id="errors.CANDIDATE_HIRED_BLOCK_ACTIVE.title" datatype="html">
-        <source>Candidato contratado bloqueado</source>
-        <target>Hired candidate blocked</target>
-      </trans-unit>
-      <trans-unit id="errors.CANDIDATE_HIRED_BLOCK_ACTIVE.message" datatype="html">
-        <source>El candidato fue contratado el <x id="p0" equiv-text="&apos;{0}&apos;"/> y permanece bloqueado hasta el <x id="p1" equiv-text="&apos;{1}&apos;"/>.</source>
-        <target>The candidate was hired on <x id="p0" equiv-text="&apos;{0}&apos;"/> and remains blocked until <x id="p1" equiv-text="&apos;{1}&apos;"/>.</target>
-      </trans-unit>
-      <trans-unit id="preselection.col.evaluatest" datatype="html">
-        <source>Evaluatest</source>
-        <target>Evaluatest</target>
-      </trans-unit>
-      <trans-unit id="preselection.evaluatest.tooltip" datatype="html">
-        <source>Ver resultados Evaluatest</source>
-        <target>View Evaluatest results</target>
-      </trans-unit>
-      <trans-unit id="preselection.evaluatest.inviteTooltip" datatype="html">
-        <source>Enviar a Evaluatest</source>
-        <target>Send to Evaluatest</target>
-      </trans-unit>
-      <trans-unit id="preselection.evaluatest.resendTooltip" datatype="html">
-        <source>Reenviar notificación Evaluatest con el enlace de evaluación</source>
-        <target>Resend the Evaluatest notification with the assessment link</target>
-      </trans-unit>
-      <trans-unit id="preselection.evaluatest.exhaustedTooltip" datatype="html">
-        <source>Se agotaron los recordatorios automáticos — el candidato no completó la evaluación. Puedes reenviar manualmente</source>
-        <target>Automatic reminders have been used up — the candidate did not complete the assessment. You can resend manually</target>
-      </trans-unit>
-      <trans-unit id="preselection.evaluatest.pendingTooltip" datatype="html">
-        <source>Evaluatest pendiente — el candidato aún no completa la evaluación</source>
-        <target>Evaluatest pending — the candidate has not completed the assessment yet</target>
-      </trans-unit>
-      <trans-unit id="preselection.evaluatest.pendingTitle" datatype="html">
-        <source>Resultados Evaluatest pendientes</source>
-        <target>Evaluatest results pending</target>
-      </trans-unit>
-      <trans-unit id="preselection.evaluatest.pendingMessage" datatype="html">
-        <source>Disponible cuando el candidato complete la evaluación en Evaluatest</source>
-        <target>Available when the candidate completes the assessment in Evaluatest</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.dialogTitle" datatype="html">
-        <source>Resultados Evaluatest</source>
-        <target>Evaluatest results</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.closeAria" datatype="html">
-        <source>Cerrar</source>
-        <target>Close</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.close" datatype="html">
-        <source>Cerrar</source>
-        <target>Close</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.downloadPdf" datatype="html">
-        <source>Descargar Word</source>
-        <target>Download Word</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.loading" datatype="html">
-        <source>Cargando resultados…</source>
-        <target>Loading results…</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.error" datatype="html">
-        <source>No se pudieron cargar los resultados de Evaluatest</source>
-        <target>Could not load Evaluatest results</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.empty" datatype="html">
-        <source>No hay variables en el reporte</source>
-        <target>There are no variables in the report</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.score" datatype="html">
-        <source>Puntaje</source>
-        <target>Score</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.level" datatype="html">
-        <source>Nivel</source>
-        <target>Level</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.percent" datatype="html">
-        <source>Dominio</source>
-        <target>Mastery</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.pdfError" datatype="html">
-        <source>No se pudo descargar el reporte Word</source>
-        <target>Could not download the Word report</target>
-      </trans-unit>
-      <trans-unit id="evaluatest.results.pdfSuccess" datatype="html">
-        <source>Reporte Word descargado</source>
-        <target>Word report downloaded</target>
-      </trans-unit>
-      <trans-unit id="requisition.wizard.errors.fieldRequired" datatype="html">
-        <source>Campo obligatorio</source>
-        <target>Required field</target>
-      </trans-unit>
-      <trans-unit id="requisition.wizard.errors.positiveIntegerMin" datatype="html">
-        <source>Debe ser un número mayor o igual a 1</source>
-        <target>Must be a number greater than or equal to 1</target>
-      </trans-unit>
-      <trans-unit id="requisition.wizard.noPublishedConfigTitle" datatype="html">
-        <source>Sin configuración activa</source>
-        <target>No active configuration</target>
-      </trans-unit>
-      <trans-unit id="requisition.wizard.noPublishedConfigMessage" datatype="html">
-        <source>No es posible crear una requisición porque no existe una configuración de formulario publicada y activa para el país y tipo de cobertura seleccionados.</source>
-        <target>A requisition cannot be created because there is no published, active form configuration for the selected country and coverage type.</target>
-      </trans-unit>
-      <trans-unit id="requisition.wizard.changeScope" datatype="html">
-        <source>Cambiar país / cobertura</source>
-        <target>Change country / coverage</target>
-      </trans-unit>
-      <trans-unit id="requisition.wizard.backToList" datatype="html">
-        <source>Volver al listado</source>
-        <target>Back to the list</target>
-      </trans-unit>
-      <trans-unit id="filterableSelect.required" datatype="html">
-        <source>Campo obligatorio</source>
-        <target>Required field</target>
-      </trans-unit>
-      <trans-unit id="viaBot.candidateFallback" datatype="html">
-        <source>Candidato #</source>
-        <target>Candidate #</target>
       </trans-unit>
     </body>
   </file>

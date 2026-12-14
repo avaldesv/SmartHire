@@ -3958,28 +3958,32 @@
         <target>Parcialmente coberta</target>
       </trans-unit>
       <trans-unit id="catalogs.company.dialog.subtitle" datatype="html">
-        <source>Datos generales, canales de notificación, Evaluatest, modalidades de examen e integraciones de documentos</source>
-        <target>Dados gerais, canais de notificação, Evaluatest, modalidades de exame e integrações de documentos</target>
+        <source>Configuración de la empresa</source>
+        <target>Configuração da empresa</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.general" datatype="html">
-        <source>1. Datos generales</source>
-        <target>1. Dados gerais</target>
+        <source>Datos generales</source>
+        <target>Dados gerais</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.channels" datatype="html">
-        <source>2. Canales de notificación</source>
-        <target>2. Canais de notificação</target>
+        <source>Canales de notificación</source>
+        <target>Canais de notificação</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.evaluatest" datatype="html">
-        <source>3. Evaluatest</source>
-        <target>3. Evaluatest</target>
+        <source>Evaluatest</source>
+        <target>Evaluatest</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.examModalities" datatype="html">
-        <source>4. Modalidades de examen</source>
-        <target>4. Modalidades de exame</target>
+        <source>Modalidades de examen</source>
+        <target>Modalidades de exame</target>
       </trans-unit>
       <trans-unit id="catalogs.company.section.docServices" datatype="html">
-        <source>5. Servicios de procesamiento de documentos</source>
-        <target>5. Serviços de processamento de documentos</target>
+        <source>Servicios de documentos</source>
+        <target>Serviços de documentos</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.nav.aria" datatype="html">
+        <source>Secciones de configuración de empresa</source>
+        <target>Seções de configuração da empresa</target>
       </trans-unit>
       <trans-unit id="catalogs.company.channel.email" datatype="html">
         <source>Correo (SMTP)</source>
@@ -4093,9 +4097,29 @@
         <source>Plantilla de instrucciones</source>
         <target>Modelo de instruções</target>
       </trans-unit>
+      <trans-unit id="company.examModality.interviewerNameFemale" datatype="html">
+        <source>Nombre entrevistador (mujer)</source>
+        <target>Nome do entrevistador (mulher)</target>
+      </trans-unit>
+      <trans-unit id="company.examModality.interviewerNameMale" datatype="html">
+        <source>Nombre entrevistador (hombre)</source>
+        <target>Nome do entrevistador (homem)</target>
+      </trans-unit>
+      <trans-unit id="company.examModality.variablesLabel" datatype="html">
+        <source>Variables disponibles</source>
+        <target>Variáveis disponíveis</target>
+      </trans-unit>
+      <trans-unit id="company.examModality.variablesHint" datatype="html">
+        <source>Haz clic en una variable para insertarla en la plantilla</source>
+        <target>Clique em uma variável para inseri-la no modelo</target>
+      </trans-unit>
+      <trans-unit id="company.examModality.insertVariable" datatype="html">
+        <source>Insertar variable</source>
+        <target>Inserir variável</target>
+      </trans-unit>
       <trans-unit id="company.examModality.instructionsHint" datatype="html">
-        <source>{{puesto}} se sustituye por el nombre del puesto en la entrevista con IA. {{idioma}} se sustituye en el Asistente VIA por el Idioma de respuesta.</source>
-        <target>{{puesto}} é substituído pelo nome do cargo na entrevista com IA. {{idioma}} é substituído no Assistente VIA pelo idioma de resposta.</target>
+        <source>{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre según la voz. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.</source>
+        <target>{{puesto}} = cargo. {{idioma}} = idioma da entrevista na requisição. {{nombreEntrevistador}} = nome conforme a voz. {{nombreEmpresa}} = nome comercial do cliente ou nome do tenant.</target>
       </trans-unit>
       <trans-unit id="company.examModality.secretHint" datatype="html">
         <source>Dejar vacío para conservar el valor actual</source>
@@ -10259,6 +10283,10 @@
       <trans-unit id="requisition.field.aiInterviewVoice" datatype="html">
         <source>Voz (entrevista IA)</source>
         <target>Voz (entrevista IA)</target>
+      </trans-unit>
+      <trans-unit id="requisition.field.aiInterviewLanguageId" datatype="html">
+        <source>Idioma (entrevista IA)</source>
+        <target>Idioma (entrevista IA)</target>
       </trans-unit>
       <trans-unit id="requisition.field.aiInterviewProfileImage" datatype="html">
         <source>Imagen de perfil (entrevista IA)</source>
