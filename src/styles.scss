@@ -289,16 +289,24 @@ a:hover { text-decoration: underline; }
 }
 
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-surface {
-  width: min(1080px, 94vw) !important;
-  max-width: 94vw !important;
+  width: min(1180px, 96vw) !important;
+  max-width: 96vw !important;
   max-height: 92vh;
 }
 
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-content.sh-catalog-dialog-body,
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-title + .mat-mdc-dialog-content.sh-catalog-dialog-body {
   max-height: calc(92vh - 120px) !important;
-  overflow-y: auto !important;
+  overflow: hidden !important;
   padding: 10px 24px 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.sh-company-integrations-dialog-panel .mat-mdc-dialog-content.sh-catalog-dialog-body > form.company-integrations-form--split {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
 }
 
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-actions .company-btn-cancel {
@@ -345,7 +353,9 @@ a:hover { text-decoration: underline; }
   display: none;
 }
 
-.sh-company-integrations-dialog-panel .company-integrations-form .company-portal-slug .mat-mdc-form-field-subscript-wrapper {
+.sh-company-integrations-dialog-panel .company-integrations-form .company-portal-slug .mat-mdc-form-field-subscript-wrapper,
+.sh-company-integrations-dialog-panel .company-integrations-form .company-instructions-field .mat-mdc-form-field-subscript-wrapper,
+.sh-company-integrations-dialog-panel .company-integrations-form .company-candidate-block__days .mat-mdc-form-field-subscript-wrapper {
   display: block;
   margin-top: 2px;
   min-height: 16px;

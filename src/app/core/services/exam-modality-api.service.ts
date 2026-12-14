@@ -17,6 +17,8 @@ export interface CompanyExamModalityItem {
   model: string | null;
   showTranscription: boolean | null;
   instructionsTemplate: string | null;
+  interviewerNameFemale: string | null;
+  interviewerNameMale: string | null;
 }
 
 export interface CompanyExamModalityListResponse {
@@ -34,6 +36,8 @@ export interface UpsertCompanyExamModalityItemRequest {
   model?: string | null;
   showTranscription?: boolean | null;
   instructionsTemplate?: string | null;
+  interviewerNameFemale?: string | null;
+  interviewerNameMale?: string | null;
 }
 
 export interface UpsertCompanyExamModalitiesRequest {

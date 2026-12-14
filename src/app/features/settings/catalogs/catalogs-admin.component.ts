@@ -72,16 +72,22 @@ import {
   COMPANY_SECTION_EVALUATEST,
   COMPANY_SECTION_EXAM_MODALITIES,
   COMPANY_SECTION_GENERAL,
+  COMPANY_NAV_ARIA,
   COMPANY_EXAM_MODALITY_FIELD_BASE_URL,
   COMPANY_EXAM_MODALITY_FIELD_INSTRUCTIONS,
+  COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_FEMALE,
+  COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_MALE,
   COMPANY_EXAM_MODALITY_FIELD_LINK_TOKEN,
   COMPANY_EXAM_MODALITY_FIELD_MODEL,
   COMPANY_EXAM_MODALITY_FIELD_OWNER_ID,
   COMPANY_EXAM_MODALITY_FIELD_PROFILE_TOKEN,
   COMPANY_EXAM_MODALITY_FIELD_SHOW_TRANSCRIPTION,
+  COMPANY_EXAM_MODALITY_INSERT_VARIABLE,
   COMPANY_EXAM_MODALITY_INSTRUCTIONS_HINT,
   COMPANY_EXAM_MODALITY_FOOTNOTE,
   COMPANY_EXAM_MODALITY_SECRET_HINT,
+  COMPANY_EXAM_MODALITY_VARIABLES_HINT,
+  COMPANY_EXAM_MODALITY_VARIABLES_LABEL,
 } from '../../../core/i18n/company-integrations-labels';
 import {
   COMPANY_FIELD_HIRED_BLOCK_DAYS,
@@ -360,6 +366,32 @@ export class CatalogsAdminComponent implements OnInit {
   readonly companySectionEvaluatest = COMPANY_SECTION_EVALUATEST;
   readonly companySectionExamModalities = COMPANY_SECTION_EXAM_MODALITIES;
   readonly companySectionDocServices = COMPANY_SECTION_DOC_SERVICES;
+  readonly companyNavAria = COMPANY_NAV_ARIA;
+  readonly companyExamModalityInterviewerFemale = COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_FEMALE;
+  readonly companyExamModalityInterviewerMale = COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_MALE;
+  readonly companyExamModalityVariablesLabel = COMPANY_EXAM_MODALITY_VARIABLES_LABEL;
+  readonly companyExamModalityVariablesHint = COMPANY_EXAM_MODALITY_VARIABLES_HINT;
+  readonly companyExamModalityInsertVariable = COMPANY_EXAM_MODALITY_INSERT_VARIABLE;
+  readonly companyInstructionVariables = ['puesto', 'idioma', 'nombreEntrevistador', 'nombreEmpresa'] as const;
+  companyActiveSection:
+    | 'general'
+    | 'candidateBlock'
+    | 'channels'
+    | 'evaluatest'
+    | 'examModalities'
+    | 'docServices' = 'general';
+  readonly companyNavItems: ReadonlyArray<{
+    id: 'general' | 'candidateBlock' | 'channels' | 'evaluatest' | 'examModalities' | 'docServices';
+    label: string;
+    icon: string;
+  }> = [
+    { id: 'general', label: COMPANY_SECTION_GENERAL, icon: 'business' },
+    { id: 'candidateBlock', label: COMPANY_SECTION_CANDIDATE_BLOCK, icon: 'block' },
+    { id: 'channels', label: COMPANY_SECTION_CHANNELS, icon: 'notifications' },
+    { id: 'evaluatest', label: COMPANY_SECTION_EVALUATEST, icon: 'psychology' },
+    { id: 'examModalities', label: COMPANY_SECTION_EXAM_MODALITIES, icon: 'quiz' },
+    { id: 'docServices', label: COMPANY_SECTION_DOC_SERVICES, icon: 'description' },
+  ];
   readonly companyChannelEmail = COMPANY_CHANNEL_EMAIL;
   readonly companyChannelWhatsapp = COMPANY_CHANNEL_WHATSAPP;
   readonly companyFieldEnabled = COMPANY_FIELD_ENABLED;
@@ -4927,6 +4959,7 @@ export class CatalogsAdminComponent implements OnInit {
 
   openCreateCompany(): void {
     this.editingCompanyId = null;
+    this.companyActiveSection = 'general';
     this.portalSlugManual = false;
     this.showSmtpPassword = false;
     this.showWaBearer = false;
@@ -5006,6 +5039,7 @@ export class CatalogsAdminComponent implements OnInit {
 
   openEditCompany(row: CatalogCompany): void {
     this.editingCompanyId = row.id;
+    this.companyActiveSection = 'general';
     this.portalSlugManual = true;
     this.showSmtpPassword = false;
     this.showWaBearer = false;
@@ -5165,6 +5199,8 @@ export class CatalogsAdminComponent implements OnInit {
           model: [item.model ?? ''],
           showTranscription: [item.showTranscription ?? false],
           instructionsTemplate: [item.instructionsTemplate ?? ''],
+          interviewerNameFemale: [item.interviewerNameFemale ?? ''],
+          interviewerNameMale: [item.interviewerNameMale ?? ''],
         }),
       );
       this.examModalityProfileTokenVisible.push(false);
@@ -5186,6 +5222,8 @@ export class CatalogsAdminComponent implements OnInit {
         model: string;
         showTranscription: boolean;
         instructionsTemplate: string;
+        interviewerNameFemale: string;
+        interviewerNameMale: string;
       };
       const item: UpsertCompanyExamModalityItemRequest = {
         examModalityId: row.examModalityId,
@@ -5195,6 +5233,8 @@ export class CatalogsAdminComponent implements OnInit {
         model: row.model.trim() || null,
         showTranscription: row.showTranscription,
         instructionsTemplate: row.instructionsTemplate.trim() || null,
+        interviewerNameFemale: row.interviewerNameFemale.trim() || null,
+        interviewerNameMale: row.interviewerNameMale.trim() || null,
       };
       const profileToken = row.createProfileToken.trim();
       const linkToken = row.createLinkToken.trim();
@@ -5215,6 +5255,18 @@ export class CatalogsAdminComponent implements OnInit {
 
   toggleExamModalityLinkTokenVisible(index: number): void {
     this.examModalityLinkTokenVisible[index] = !this.examModalityLinkTokenVisible[index];
+  }
+
+  insertExamModalityInstructionVariable(index: number, variable: string): void {
+    const control = this.examModalities.at(index)?.get('instructionsTemplate');
+    if (!control) {
+      return;
+    }
+    const token = `{{${variable}}}`;
+    const current = String(control.value ?? '');
+    const spacer = current.length > 0 && !current.endsWith(' ') && !current.endsWith('\n') ? ' ' : '';
+    control.setValue(`${current}${spacer}${token}`);
+    control.markAsDirty();
   }
 
   toggleDocTokenVisible(index: number): void {
