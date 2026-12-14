@@ -292,13 +292,15 @@ a:hover { text-decoration: underline; }
   width: min(1180px, 96vw) !important;
   max-width: 96vw !important;
   max-height: 92vh;
+  border-radius: 14px !important;
+  overflow: hidden;
 }
 
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-content.sh-catalog-dialog-body,
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-title + .mat-mdc-dialog-content.sh-catalog-dialog-body {
   max-height: calc(92vh - 120px) !important;
   overflow: hidden !important;
-  padding: 10px 24px 6px !important;
+  padding: 0 !important;
   display: flex !important;
   flex-direction: column !important;
 }
@@ -309,14 +311,29 @@ a:hover { text-decoration: underline; }
   height: 100%;
 }
 
-.sh-company-integrations-dialog-panel .mat-mdc-dialog-actions .company-btn-cancel {
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+.sh-company-integrations-dialog-panel .mat-mdc-dialog-actions {
+  margin: 0 !important;
+  padding: 14px 24px !important;
+  min-height: 68px;
+  border-top: 1px solid #e2e8f0 !important;
+  background: #fff !important;
+  gap: 12px !important;
 }
 
-.sh-company-integrations-dialog-panel .mat-mdc-dialog-actions .company-btn-save {
+.sh-company-integrations-dialog-panel .mat-mdc-dialog-actions .company-btn-cancel,
+.sh-company-integrations-dialog-panel .company-btn-cancel {
   text-transform: uppercase;
   letter-spacing: 0.02em;
+  min-width: 120px;
+  border-radius: 999px !important;
+}
+
+.sh-company-integrations-dialog-panel .mat-mdc-dialog-actions .company-btn-save,
+.sh-company-integrations-dialog-panel .company-btn-save {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  min-width: 120px;
+  border-radius: 999px !important;
 }
 
 /* Compact but readable outline fields — explicit vertical margin (MDC collapses flex gap) */
@@ -334,8 +351,19 @@ a:hover { text-decoration: underline; }
 }
 
 .sh-company-integrations-dialog-panel .company-integrations-form .company-channel__host-port .mat-mdc-form-field,
-.sh-company-integrations-dialog-panel .company-integrations-form .company-general-grid > .mat-mdc-form-field {
+.sh-company-integrations-dialog-panel .company-integrations-form .company-general-grid > .mat-mdc-form-field,
+.sh-company-integrations-dialog-panel .company-integrations-form .company-prompt-panel__names > .mat-mdc-form-field,
+.sh-company-integrations-dialog-panel .company-integrations-form .company-evaluatest-grid > .mat-mdc-form-field {
   margin-bottom: 0 !important;
+}
+
+.sh-company-integrations-dialog-panel .company-integrations-form .company-prompt-panel .company-instructions-field.mat-mdc-form-field {
+  margin-bottom: 0 !important;
+}
+
+.sh-company-integrations-dialog-panel .company-integrations-form .company-channel--exam-modality .company-evaluatest-grid,
+.sh-company-integrations-dialog-panel .company-integrations-form .company-channel--evaluatest .company-evaluatest-grid {
+  row-gap: 10px;
 }
 
 .sh-company-integrations-dialog-panel .company-integrations-form .mat-mdc-text-field-wrapper {
