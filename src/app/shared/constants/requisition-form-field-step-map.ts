@@ -94,6 +94,7 @@ export const REQUISITION_FIELDS_BY_STEP: Record<(typeof REQUISITION_FORM_DEFAULT
     'aiInterviewRole',
     'aiInterviewDescription',
     'aiInterviewVoice',
+    'aiInterviewLanguageId',
     'aiInterviewProfileImage',
   ],
   whatsappSurvey: ['surveyId'],

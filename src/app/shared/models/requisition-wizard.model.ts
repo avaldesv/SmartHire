@@ -58,6 +58,7 @@ export interface WizardQuestionnaireValue {
   aiInterviewRole?: string | null;
   aiInterviewDescription?: string | null;
   aiInterviewVoice?: string | null;
+  aiInterviewLanguageId?: number | null;
   aiProfileImageStorageKey?: string | null;
   aiProfileImageExtension?: string | null;
 }

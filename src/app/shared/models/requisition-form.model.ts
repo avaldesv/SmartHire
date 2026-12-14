@@ -141,6 +141,7 @@ export const AI_INTERVIEW_PROFILE_FIELD_KEYS = [
   'aiInterviewRole',
   'aiInterviewDescription',
   'aiInterviewVoice',
+  'aiInterviewLanguageId',
   'aiInterviewProfileImage',
 ] as const;
 

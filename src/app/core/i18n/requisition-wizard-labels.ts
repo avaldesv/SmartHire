@@ -107,6 +107,7 @@ const REQUISITION_FIELD_LABELS: Record<string, string> = {
   aiInterviewRole: $localize`:@@requisition.field.aiInterviewRole:Rol del entrevistador IA`,
   aiInterviewDescription: $localize`:@@requisition.field.aiInterviewDescription:Descripción del perfil (entrevista IA)`,
   aiInterviewVoice: $localize`:@@requisition.field.aiInterviewVoice:Voz (entrevista IA)`,
+  aiInterviewLanguageId: $localize`:@@requisition.field.aiInterviewLanguageId:Idioma (entrevista IA)`,
   aiInterviewProfileImage: $localize`:@@requisition.field.aiInterviewProfileImage:Imagen de perfil (entrevista IA)`,
   exam: $localize`:@@requisition.field.exam:Examen`,
   surveyId: $localize`:@@requisition.field.surveyId:Encuesta WhatsApp`,

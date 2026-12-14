@@ -429,7 +429,22 @@
           @if (loadingCompanyDetail) {
             <div class="loading-wrap"><mat-spinner diameter="28" /></div>
           } @else {
-          <form [formGroup]="companyForm" class="company-integrations-form" (ngSubmit)="saveCompany()">
+          <form [formGroup]="companyForm" class="company-integrations-form company-integrations-form--split" (ngSubmit)="saveCompany()">
+            <nav class="company-nav" [attr.aria-label]="companyNavAria">
+              @for (item of companyNavItems; track item.id) {
+                <button
+                  type="button"
+                  class="company-nav__item"
+                  [class.company-nav__item--active]="companyActiveSection === item.id"
+                  (click)="companyActiveSection = item.id"
+                >
+                  <mat-icon>{{ item.icon }}</mat-icon>
+                  <span>{{ item.label }}</span>
+                </button>
+              }
+            </nav>
+            <div class="company-nav-content">
+            @if (companyActiveSection === 'general') {
             <section class="company-section">
               <h3 class="company-section__title">{{ companySectionGeneral }}</h3>
               <div class="company-general-grid">
@@ -501,9 +516,9 @@
                 </div>
               </div>
             </section>
+            }
 
-            <hr class="company-divider" />
-
+            @if (companyActiveSection === 'candidateBlock') {
             <section class="company-section company-candidate-block">
               <h3 class="company-section__title">{{ companySectionCandidateBlock }}</h3>
               <mat-checkbox formControlName="hiredCandidateBlockEnabled">{{ companyFieldHiredBlockEnabled }}</mat-checkbox>
@@ -518,9 +533,9 @@
               <mat-checkbox formControlName="nonHiredCandidateBlockEnabled">{{ companyFieldNonHiredBlockEnabled }}</mat-checkbox>
               <p class="company-candidate-block__help">{{ companyNonHiredBlockHelp }}</p>
             </section>
+            }
 
-            <hr class="company-divider" />
-
+            @if (companyActiveSection === 'channels') {
             <section class="company-section">
               <h3 class="company-section__title">{{ companySectionChannels }}</h3>
               <div class="company-channels-grid">
@@ -591,9 +606,9 @@
                 </div>
               </div>
             </section>
+            }
 
-            <hr class="company-divider" />
-
+            @if (companyActiveSection === 'evaluatest') {
             <section class="company-section">
               <h3 class="company-section__title">{{ companySectionEvaluatest }}</h3>
               <div class="company-channel company-channel--evaluatest" formGroupName="evaluatest">
@@ -667,9 +682,9 @@
                 <p class="company-channel__footnote">{{ companyEvalFootnote }}</p>
               </div>
             </section>
+            }
 
-            <hr class="company-divider" />
-
+            @if (companyActiveSection === 'examModalities') {
             <section class="company-section">
               <h3 class="company-section__title">{{ companySectionExamModalities }}</h3>
               <div formArrayName="examModalities" class="company-exam-modalities">
@@ -746,7 +761,32 @@
                         <mat-checkbox formControlName="showTranscription" class="company-exam-modality__checkbox">
                           {{ companyExamModalityShowTranscription }}
                         </mat-checkbox>
-                        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="company-evaluatest-grid__full">
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                          <mat-label>{{ companyExamModalityInterviewerFemale }}</mat-label>
+                          <input matInput formControlName="interviewerNameFemale" autocomplete="off" />
+                        </mat-form-field>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                          <mat-label>{{ companyExamModalityInterviewerMale }}</mat-label>
+                          <input matInput formControlName="interviewerNameMale" autocomplete="off" />
+                        </mat-form-field>
+                        <div class="company-instruction-variables company-evaluatest-grid__full">
+                          <p class="company-instruction-variables__label">{{ companyExamModalityVariablesLabel }}</p>
+                          <p class="company-instruction-variables__hint">{{ companyExamModalityVariablesHint }}</p>
+                          <div class="company-instruction-variables__chips">
+                            @for (variable of companyInstructionVariables; track variable) {
+                              <button
+                                type="button"
+                                mat-stroked-button
+                                class="company-instruction-variables__chip"
+                                [attr.aria-label]="companyExamModalityInsertVariable + ' ' + variable"
+                                (click)="insertExamModalityInstructionVariable(i, variable)"
+                              >
+                                <code>{{ '{{' + variable + '}}' }}</code>
+                              </button>
+                            }
+                          </div>
+                        </div>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="company-evaluatest-grid__full company-instructions-field">
                           <mat-label>{{ companyExamModalityInstructions }}</mat-label>
                           <textarea matInput formControlName="instructionsTemplate" rows="8"></textarea>
                           <mat-hint>{{ companyExamModalityInstructionsHint }}</mat-hint>
@@ -758,9 +798,9 @@
               </div>
               <p class="company-channel__footnote">{{ companyExamModalityFootnote }}</p>
             </section>
+            }
 
-            <hr class="company-divider" />
-
+            @if (companyActiveSection === 'docServices') {
             <section class="company-section company-section--docs">
               <h3 class="company-section__title">{{ companySectionDocServices }}</h3>
               <div class="company-doc-table-wrap">
@@ -804,6 +844,8 @@
                 </table>
               </div>
             </section>
+            }
+            </div>
 
             <div shModalActions>
               <button mat-stroked-button type="button" class="company-btn-cancel" (click)="cancelCompanyForm()">{{ companyBtnCancel }}</button>

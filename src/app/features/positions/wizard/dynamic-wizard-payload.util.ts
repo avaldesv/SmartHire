@@ -362,6 +362,7 @@ const STANDALONE_QUESTIONNAIRE_FORM_KEYS = [
   'aiInterviewRole',
   'aiInterviewDescription',
   'aiInterviewVoice',
+  'aiInterviewLanguageId',
   'aiInterviewProfileImage',
 ] as const;
 
@@ -392,6 +393,13 @@ function mergeStandaloneQuestionnaireFields(
     }
   }
 
+  if (Object.prototype.hasOwnProperty.call(formValues, 'aiInterviewLanguageId')) {
+    const raw = formValues['aiInterviewLanguageId'];
+    merged.aiInterviewLanguageId =
+      raw === '' || raw == null ? null : Number(raw);
+    delete payload['aiInterviewLanguageId'];
+  }
+
   if (Object.prototype.hasOwnProperty.call(formValues, 'aiInterviewProfileImage')) {
     const image = formValues['aiInterviewProfileImage'] as WizardAiInterviewProfileImageValue | null;
     merged.aiProfileImageStorageKey = image?.storageKey?.trim() || null;
@@ -412,6 +420,7 @@ function questionnaireHasPayload(item: PositionQuestionnaireItem): boolean {
     !!item.aiInterviewRole?.trim() ||
     !!item.aiInterviewDescription?.trim() ||
     !!item.aiInterviewVoice?.trim() ||
+    item.aiInterviewLanguageId != null ||
     !!item.aiProfileImageStorageKey?.trim()
   );
 }
@@ -488,6 +497,7 @@ function assignPayloadField(
           aiInterviewRole: existing?.aiInterviewRole ?? null,
           aiInterviewDescription: existing?.aiInterviewDescription ?? null,
           aiInterviewVoice: existing?.aiInterviewVoice ?? null,
+          aiInterviewLanguageId: existing?.aiInterviewLanguageId ?? null,
           aiProfileImageStorageKey: existing?.aiProfileImageStorageKey ?? null,
           aiProfileImageExtension: existing?.aiProfileImageExtension ?? null,
         } satisfies PositionQuestionnaireItem;
@@ -686,6 +696,9 @@ function resolveHydratedValue(
       }
       if (field.fieldKey === 'aiInterviewVoice') {
         return position.questionnaire?.aiInterviewVoice ?? null;
+      }
+      if (field.fieldKey === 'aiInterviewLanguageId') {
+        return position.questionnaire?.aiInterviewLanguageId ?? null;
       }
       const alias = PAYLOAD_FIELD_ALIASES[field.fieldKey];
       let value =
