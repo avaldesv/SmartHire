@@ -41,6 +41,8 @@ export interface WizardCatalogContext {
   countryId?: number | null;
   stateId?: number | null;
   postalCode?: string | null;
+  /** Normalized/trimmed language code for AI interview voices (e.g. ES, EN). */
+  languageCode?: string | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -116,7 +118,13 @@ export class WizardFieldCatalogService {
   }
 
   private buildCacheKey(dataSourceKey: string, context: WizardCatalogContext): string {
-    return [dataSourceKey, context.countryId ?? '', context.stateId ?? '', context.postalCode ?? ''].join('|');
+    return [
+      dataSourceKey,
+      context.countryId ?? '',
+      context.stateId ?? '',
+      context.postalCode ?? '',
+      context.languageCode?.trim().toLowerCase() ?? '',
+    ].join('|');
   }
 
   private fetchOptions(dataSourceKey: string, context: WizardCatalogContext): Observable<WizardFieldOption[]> {
@@ -219,7 +227,15 @@ export class WizardFieldCatalogService {
           ? this.documentTypeService.list(countryId, 0, 200).pipe(map((r) => this.toOptions(r.items)))
           : of([]);
       case 'languages':
-        return this.languageService.list(0, 200).pipe(map((r) => this.toOptions(r.items)));
+        return this.languageService.list(0, 200).pipe(
+          map((r) =>
+            r.items.map((item) => ({
+              id: item.id,
+              label: item.name,
+              code: item.code?.trim() || undefined,
+            })),
+          ),
+        );
       case 'language-levels':
         return countryId != null
           ? this.languageLevelService.list(countryId, 0, 200).pipe(map((r) => this.toOptions(r.items)))
@@ -271,16 +287,24 @@ export class WizardFieldCatalogService {
           }),
         );
       }
-      case 'ai-interview-voices':
-        return this.aiInterviewVoiceApi.list(0, 100).pipe(
+      case 'ai-interview-voices': {
+        const languageCode = context.languageCode?.trim();
+        if (!languageCode) {
+          return of([]);
+        }
+        return this.aiInterviewVoiceApi.list(0, 100, languageCode).pipe(
           map((items) =>
             items.map((item) => ({
               id: item.id,
               label: (item.name ?? item.code ?? String(item.id)).trim(),
               code: item.code?.trim() || undefined,
+              gender: item.gender?.trim() || undefined,
+              languageCode: item.languageCode?.trim() || undefined,
+              sampleUrl: item.sampleUrl?.trim() || undefined,
             })),
           ),
         );
+      }
       case 'surveys':
         return this.surveyService
           .list({ isActive: true }, 0, 200)

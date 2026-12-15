@@ -11196,6 +11196,18 @@
         <source>No se pudo subir la imagen. Intente de nuevo.</source>
         <target>No se pudo subir la imagen. Intente de nuevo.</target>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
+        <source>Reproducir muestra de voz</source>
+        <target>Reproducir muestra de voz</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.stopSample" datatype="html">
+        <source>Detener muestra de voz</source>
+        <target>Detener muestra de voz</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.selectLanguageFirst" datatype="html">
+        <source>Seleccione primero el idioma de la entrevista</source>
+        <target>Seleccione primero el idioma de la entrevista</target>
+      </trans-unit>
       <trans-unit id="requisition.wizard.evaluationType" datatype="html">
         <source>Tipo evaluación</source>
         <target>Tipo evaluación</target>

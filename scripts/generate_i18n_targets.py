@@ -83,6 +83,12 @@ EN_BY_ID = {
     "requisition.wizard.aiProfileImage.choose": "Choose image",
     "requisition.wizard.aiProfileImage.uploading": "Uploading image…",
     "requisition.wizard.aiProfileImage.uploadError": "Could not upload the image. Please try again.",
+    "requisition.wizard.aiVoice.playSample": "Play voice sample",
+    "requisition.wizard.aiVoice.stopSample": "Stop voice sample",
+    "requisition.wizard.aiVoice.selectLanguageFirst": "Select the interview language first",
+    "Reproducir muestra de voz": "Play voice sample",
+    "Detener muestra de voz": "Stop voice sample",
+    "Seleccione primero el idioma de la entrevista": "Select the interview language first",
     "requisitionFormConfig.rule.visibleWhenAiInterview": "Visible when exam modality is AI interview",
     "requisitionFormConfig.rule.requiredWhenAiInterview": "Required when exam modality is AI interview",
 }

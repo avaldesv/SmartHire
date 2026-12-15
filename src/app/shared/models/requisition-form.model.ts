@@ -140,8 +140,8 @@ export const EXAM_MODALITY_ID_FIELD_KEY = 'examModalityId';
 export const AI_INTERVIEW_PROFILE_FIELD_KEYS = [
   'aiInterviewRole',
   'aiInterviewDescription',
-  'aiInterviewVoice',
   'aiInterviewLanguageId',
+  'aiInterviewVoice',
   'aiInterviewProfileImage',
 ] as const;
 
