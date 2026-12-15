@@ -17,7 +17,7 @@
 
 /*
  * Preselection AI block:
- * left = Rol / Idioma / Voz | right = foto (rowspan 2 vs Rol+Idioma) + nombre + cámara
+ * left = Rol / Idioma | right = foto (rowspan 2) + nombre + cámara; Voz bajo la foto
  */
 .preselection-ai-block {
   display: grid;
@@ -43,7 +43,7 @@
 }
 
 .preselection-ai-block__voice {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 3;
   min-width: 0;
 }
