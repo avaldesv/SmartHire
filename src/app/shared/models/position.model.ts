@@ -27,6 +27,8 @@ export interface PositionQuestionnaireItem {
   aiInterviewLanguageId?: number | null;
   aiProfileImageStorageKey?: string | null;
   aiProfileImageExtension?: string | null;
+  aiProfileImageFileName?: string | null;
+  aiProfileImagePreviewUrl?: string | null;
 }
 
 export interface UploadAiInterviewProfileImageResponse {
@@ -34,6 +36,7 @@ export interface UploadAiInterviewProfileImageResponse {
   extension: string;
   contentType: string;
   previewUrl?: string | null;
+  fileName?: string | null;
 }
 
 export interface CreatePositionRequest {

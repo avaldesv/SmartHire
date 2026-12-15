@@ -1,4 +1,13 @@
-import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  QueryList,
+  ViewChild,
+  ViewChildren,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -87,6 +96,7 @@ import {
   REQUISITION_WIZARD_SAVE_SUCCESS_UPDATE,
   REQUISITION_WIZARD_SAVE_ERROR_CREATE,
   REQUISITION_WIZARD_SAVE_ERROR_UPDATE,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOAD_ERROR,
   REQUISITION_SCOPE_LOADING,
   REQUISITION_WIZARD_NONE,
   REQUISITION_WIZARD_LOADING_DOCUMENTS,
@@ -187,6 +197,7 @@ export class PositionWizardComponent implements OnInit {
 
   @ViewChild('dynamicStepper') dynamicStepper?: MatStepper;
   @ViewChild('staticStepper') staticStepper?: MatStepper;
+  @ViewChildren(DynamicWizardStepComponent) dynamicStepCmps?: QueryList<DynamicWizardStepComponent>;
   staticSelectedIndex = 0;
   creating = false;
   loadingPosition = false;
@@ -1663,12 +1674,26 @@ export class PositionWizardComponent implements OnInit {
         : this.positionService.create(payload);
 
     request$.subscribe({
-      next: () => {
-        this.creating = false;
-        this.feedback.showSuccess(
-          this.isEditMode ? REQUISITION_WIZARD_SAVE_SUCCESS_UPDATE : REQUISITION_WIZARD_SAVE_SUCCESS_CREATE,
-        );
-        this.router.navigate(['/positions']);
+      next: (response) => {
+        const positionId = response?.id ?? this.editPositionId;
+        const pendingFile = this.takePendingAiProfileImageFile();
+        if (pendingFile && positionId != null) {
+          this.positionService.uploadAiInterviewProfileImage(positionId, pendingFile).subscribe({
+            next: (uploadResponse) => {
+              this.applyAiProfileImageUploadResponse(uploadResponse);
+              this.finishPersistSuccess();
+            },
+            error: (err) => {
+              this.creating = false;
+              this.feedback.showApiError(err, {
+                fallbackMessage: REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOAD_ERROR,
+              });
+              this.router.navigate(['/positions']);
+            },
+          });
+          return;
+        }
+        this.finishPersistSuccess();
       },
       error: (err) => {
         this.creating = false;
@@ -1679,6 +1704,34 @@ export class PositionWizardComponent implements OnInit {
         });
       },
     });
+  }
+
+  private finishPersistSuccess(): void {
+    this.creating = false;
+    this.feedback.showSuccess(
+      this.isEditMode ? REQUISITION_WIZARD_SAVE_SUCCESS_UPDATE : REQUISITION_WIZARD_SAVE_SUCCESS_CREATE,
+    );
+    this.router.navigate(['/positions']);
+  }
+
+  private takePendingAiProfileImageFile(): File | null {
+    for (const step of this.dynamicStepCmps ?? []) {
+      if (step.hasPendingAiProfileImageFile()) {
+        return step.takePendingAiProfileImageFile();
+      }
+    }
+    return null;
+  }
+
+  private applyAiProfileImageUploadResponse(response: {
+    storageKey: string;
+    extension: string;
+    previewUrl?: string | null;
+    fileName?: string | null;
+  }): void {
+    for (const step of this.dynamicStepCmps ?? []) {
+      step.applyAiProfileImageUploadResponse(response);
+    }
   }
 
   create(): void {

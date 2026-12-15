@@ -32,9 +32,12 @@ export interface WizardFieldOption {
 }
 
 export interface WizardAiInterviewProfileImageValue {
-  storageKey: string;
-  extension: string;
+  storageKey?: string | null;
+  extension?: string | null;
+  fileName?: string | null;
   previewUrl?: string | null;
+  /** True when a local File is held until create/update succeeds. */
+  pendingLocal?: boolean;
 }
 
 export interface WizardLanguageRow {

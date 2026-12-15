@@ -1,4 +1,13 @@
-import { Component, DestroyRef, Input, OnChanges, OnInit, SimpleChanges, inject } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  SimpleChanges,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -34,7 +43,6 @@ import {
   updateExamModalityCodeByIdFromOptions,
 } from '../dynamic-wizard-rules.util';
 import { DynamicRequisitionWizardService } from '../../../../core/services/dynamic-requisition-wizard.service';
-import { PositionService } from '../../../../core/services/position.service';
 import {
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_CHOOSE,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_MODIFY,
@@ -42,6 +50,9 @@ import {
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOAD_ERROR,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_EMPTY_FILE,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_CLEAR,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOO_LARGE,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_TYPE_NOT_ALLOWED,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME,
 } from '../../../../core/i18n/requisition-wizard-labels';
 import { WizardAiInterviewProfileImageValue } from '../../../../shared/models/requisition-wizard.model';
 import { RequisitionFormFieldRules } from '../../../../shared/models/requisition-form.model';
@@ -74,6 +85,15 @@ import { PositionEvaluatestPayload } from '../../../../shared/models/position.mo
 
 import { ShFilterableSelectComponent } from '../../../../shared/components/filterable-select/sh-filterable-select.component';
 
+const AI_PROFILE_IMAGE_MAX_BYTES = 10 * 1024 * 1024;
+const AI_PROFILE_IMAGE_ALLOWED_EXTENSIONS = new Set(['png', 'jpeg', 'jpg', 'webp']);
+const AI_PROFILE_IMAGE_ALLOWED_TYPES = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/jpg',
+  'image/webp',
+]);
+
 @Component({
   selector: 'sh-dynamic-wizard-step',
   standalone: true,
@@ -98,10 +118,9 @@ import { ShFilterableSelectComponent } from '../../../../shared/components/filte
   templateUrl: './dynamic-wizard-step.component.html',
   styleUrl: './dynamic-wizard-step.component.scss',
 })
-export class DynamicWizardStepComponent implements OnInit, OnChanges {
+export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy {
   private readonly catalogService = inject(WizardFieldCatalogService);
   private readonly dynamicWizardService = inject(DynamicRequisitionWizardService);
-  private readonly positionService = inject(PositionService);
   private readonly fb = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -119,6 +138,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
   readonly aiProfileImageUploadErrorLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOAD_ERROR;
   readonly aiProfileImageEmptyFileLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_EMPTY_FILE;
   readonly aiProfileImageClearLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_CLEAR;
+  readonly aiProfileImageFallbackLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME;
 
   @Input({ required: true }) step!: ResolvedRequisitionFormStep;
   @Input({ required: true }) stepForm!: FormGroup;
@@ -160,6 +180,8 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
   private readonly aiInterviewVoiceStop$ = new Subject<void>();
   imageUploadBusyByField: Partial<Record<string, boolean>> = {};
   imageUploadErrorByField: Partial<Record<string, string | null>> = {};
+  private pendingAiImageFiles: Partial<Record<string, File>> = {};
+  private pendingAiImageBlobUrls: Partial<Record<string, string>> = {};
 
   ngOnInit(): void {
     this.rootForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
@@ -251,7 +273,14 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
 
   aiProfileImageValue(fieldKey: string): WizardAiInterviewProfileImageValue | null {
     const raw = this.fieldControl(fieldKey).value;
-    if (raw && typeof raw === 'object' && 'storageKey' in (raw as object)) {
+    if (
+      raw &&
+      typeof raw === 'object' &&
+      ('storageKey' in (raw as object) ||
+        'previewUrl' in (raw as object) ||
+        'fileName' in (raw as object) ||
+        'pendingLocal' in (raw as object))
+    ) {
       return raw as WizardAiInterviewProfileImageValue;
     }
     return null;
@@ -263,13 +292,17 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
 
   aiProfileImageFileLabel(fieldKey: string): string | null {
     const value = this.aiProfileImageValue(fieldKey);
-    if (!value?.storageKey) {
+    if (!value) {
       return null;
     }
-    const ext = value.extension ? `.${value.extension}` : '';
-    const parts = value.storageKey.split('/');
-    const name = parts[parts.length - 1] || value.storageKey;
-    return `${name}${ext && !name.endsWith(ext) ? ext : ''}`;
+    const fileName = value.fileName?.trim();
+    if (fileName) {
+      return fileName;
+    }
+    if (value.previewUrl?.trim() || value.storageKey?.trim()) {
+      return this.aiProfileImageFallbackLabel;
+    }
+    return null;
   }
 
   onAiProfileImageSelected(fieldKey: string, event: Event): void {
@@ -278,27 +311,35 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
     if (!file) {
       return;
     }
-    this.imageUploadBusyByField[fieldKey] = true;
     this.imageUploadErrorByField[fieldKey] = null;
-    this.positionService.uploadAiInterviewProfileImage(file).subscribe({
-      next: (response) => {
-        this.fieldControl(fieldKey).setValue({
-          storageKey: response.storageKey,
-          extension: response.extension,
-          previewUrl: response.previewUrl ?? null,
-        });
-        this.imageUploadBusyByField[fieldKey] = false;
-        input.value = '';
-      },
-      error: () => {
-        this.imageUploadBusyByField[fieldKey] = false;
-        this.imageUploadErrorByField[fieldKey] = this.aiProfileImageUploadErrorLabel;
-        input.value = '';
-      },
-    });
+
+    const validationError = this.validateAiProfileImageFile(file);
+    if (validationError) {
+      this.imageUploadErrorByField[fieldKey] = validationError;
+      input.value = '';
+      return;
+    }
+
+    this.revokePendingAiImageBlob(fieldKey);
+    const previous = this.aiProfileImageValue(fieldKey);
+    const blobUrl = URL.createObjectURL(file);
+    this.pendingAiImageFiles[fieldKey] = file;
+    this.pendingAiImageBlobUrls[fieldKey] = blobUrl;
+
+    this.fieldControl(fieldKey).setValue({
+      // Keep previous S3 pointers for update payload until post-save upload.
+      storageKey: previous?.storageKey ?? null,
+      extension: previous?.extension ?? null,
+      fileName: file.name,
+      previewUrl: blobUrl,
+      pendingLocal: true,
+    } satisfies WizardAiInterviewProfileImageValue);
+    input.value = '';
   }
 
   clearAiProfileImage(fieldKey: string): void {
+    this.revokePendingAiImageBlob(fieldKey);
+    delete this.pendingAiImageFiles[fieldKey];
     this.fieldControl(fieldKey).setValue(null);
     this.imageUploadErrorByField[fieldKey] = null;
   }
@@ -306,6 +347,82 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
   triggerAiProfileImagePicker(fieldKey: string): void {
     const input = document.getElementById(`ai-profile-image-${fieldKey}`) as HTMLInputElement | null;
     input?.click();
+  }
+
+  /** Returns and clears the pending local file (if any) for post-save upload. */
+  takePendingAiProfileImageFile(): File | null {
+    const fieldKey = 'aiInterviewProfileImage';
+    const file = this.pendingAiImageFiles[fieldKey] ?? null;
+    if (!file) {
+      return null;
+    }
+    delete this.pendingAiImageFiles[fieldKey];
+    this.revokePendingAiImageBlob(fieldKey);
+    return file;
+  }
+
+  hasPendingAiProfileImageFile(): boolean {
+    return !!this.pendingAiImageFiles['aiInterviewProfileImage'];
+  }
+
+  applyAiProfileImageUploadResponse(
+    response: {
+      storageKey: string;
+      extension: string;
+      previewUrl?: string | null;
+      fileName?: string | null;
+    },
+  ): void {
+    const fieldKey = 'aiInterviewProfileImage';
+    if (!this.stepForm?.get(fieldKey)) {
+      return;
+    }
+    this.revokePendingAiImageBlob(fieldKey);
+    delete this.pendingAiImageFiles[fieldKey];
+    this.fieldControl(fieldKey).setValue({
+      storageKey: response.storageKey,
+      extension: response.extension,
+      fileName: response.fileName ?? null,
+      previewUrl: response.previewUrl ?? null,
+      pendingLocal: false,
+    } satisfies WizardAiInterviewProfileImageValue);
+  }
+
+  ngOnDestroy(): void {
+    for (const fieldKey of Object.keys(this.pendingAiImageBlobUrls)) {
+      this.revokePendingAiImageBlob(fieldKey);
+    }
+    this.pendingAiImageFiles = {};
+  }
+
+  private validateAiProfileImageFile(file: File): string | null {
+    if (file.size > AI_PROFILE_IMAGE_MAX_BYTES) {
+      return REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOO_LARGE;
+    }
+    const extension = this.extensionOf(file.name);
+    const typeOk =
+      AI_PROFILE_IMAGE_ALLOWED_TYPES.has((file.type || '').toLowerCase()) ||
+      (extension != null && AI_PROFILE_IMAGE_ALLOWED_EXTENSIONS.has(extension));
+    if (!typeOk) {
+      return REQUISITION_WIZARD_AI_PROFILE_IMAGE_TYPE_NOT_ALLOWED;
+    }
+    return null;
+  }
+
+  private extensionOf(fileName: string): string | null {
+    const idx = fileName.lastIndexOf('.');
+    if (idx < 0 || idx === fileName.length - 1) {
+      return null;
+    }
+    return fileName.substring(idx + 1).toLowerCase();
+  }
+
+  private revokePendingAiImageBlob(fieldKey: string): void {
+    const url = this.pendingAiImageBlobUrls[fieldKey];
+    if (url) {
+      URL.revokeObjectURL(url);
+      delete this.pendingAiImageBlobUrls[fieldKey];
+    }
   }
 
   private syncMirroredFields(): void {
