@@ -8466,7 +8466,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="company.examModality.variablesHint" datatype="html">
-        <source>Haz clic en una variable para insertarla en la plantilla</source>
+        <source>Haz clic en una variable para insertarla (sustituye la selección, posición del cursor; por defecto al final)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/company-integrations-labels.ts</context>
           <context context-type="linenumber">39</context>

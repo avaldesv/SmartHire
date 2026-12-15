@@ -261,7 +261,7 @@ h3 { margin: 0 0 16px; font-size: 1.1rem; }
   background: var(--company-teal-soft);
   border-left-color: var(--company-teal);
   color: #0f766e;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .company-nav__item--active mat-icon {
@@ -459,6 +459,20 @@ h3 { margin: 0 0 16px; font-size: 1.1rem; }
   gap: 10px;
   margin-bottom: 2px;
   min-height: 36px;
+}
+
+.company-enabled-toggle {
+  flex-shrink: 0;
+}
+
+.company-channel__enabled-label {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0f172a;
+  white-space: nowrap;
+  line-height: 1.25;
+  user-select: none;
 }
 
 .company-channel__icon {

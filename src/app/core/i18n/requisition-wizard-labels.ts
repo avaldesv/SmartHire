@@ -103,7 +103,7 @@ const REQUISITION_FIELD_LABELS: Record<string, string> = {
   clientExpansionDescription: $localize`:@@requisition.field.clientExpansionDescription:Descripción expansión cliente`,
   extraBenefitsText: $localize`:@@requisition.field.extraBenefitsText:Texto beneficios adicionales`,
   questionnaire: $localize`:@@requisition.field.questionnaire:Cuestionario`,
-  examModalityId: $localize`:@@requisition.field.examModalityId:Modalidad de examen`,
+  examModalityId: $localize`:@@requisition.field.examModalityId:Modalidad de exámen`,
   aiInterviewRole: $localize`:@@requisition.field.aiInterviewRole:Rol del entrevistador IA`,
   aiInterviewDescription: $localize`:@@requisition.field.aiInterviewDescription:Descripción del perfil (entrevista IA)`,
   aiInterviewVoice: $localize`:@@requisition.field.aiInterviewVoice:Voz (entrevista IA)`,

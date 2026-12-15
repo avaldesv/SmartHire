@@ -2,7 +2,7 @@ export const COMPANY_DIALOG_SUBTITLE = $localize`:@@catalogs.company.dialog.subt
 export const COMPANY_SECTION_GENERAL = $localize`:@@catalogs.company.section.general:Datos generales`;
 export const COMPANY_SECTION_CHANNELS = $localize`:@@catalogs.company.section.channels:Canales de notificación`;
 export const COMPANY_SECTION_EVALUATEST = $localize`:@@catalogs.company.section.evaluatest:Evaluatest`;
-export const COMPANY_SECTION_EXAM_MODALITIES = $localize`:@@catalogs.company.section.examModalities:Modalidades de examen`;
+export const COMPANY_SECTION_EXAM_MODALITIES = $localize`:@@catalogs.company.section.examModalities:Modalidades de exámen`;
 export const COMPANY_SECTION_DOC_SERVICES = $localize`:@@catalogs.company.section.docServices:Servicios de documentos`;
 export const COMPANY_NAV_ARIA = $localize`:@@catalogs.company.nav.aria:Secciones de configuración de empresa`;
 export const COMPANY_CHANNEL_EMAIL = $localize`:@@catalogs.company.channel.email:Correo (SMTP)`;
@@ -36,7 +36,7 @@ export const COMPANY_EXAM_MODALITY_FIELD_INSTRUCTIONS = $localize`:@@company.exa
 export const COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_FEMALE = $localize`:@@company.examModality.interviewerNameFemale:Nombre entrevistador (mujer)`;
 export const COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_MALE = $localize`:@@company.examModality.interviewerNameMale:Nombre entrevistador (hombre)`;
 export const COMPANY_EXAM_MODALITY_VARIABLES_LABEL = $localize`:@@company.examModality.variablesLabel:Variables disponibles`;
-export const COMPANY_EXAM_MODALITY_VARIABLES_HINT = $localize`:@@company.examModality.variablesHint:Haz clic en una variable para insertarla en la plantilla`;
+export const COMPANY_EXAM_MODALITY_VARIABLES_HINT = $localize`:@@company.examModality.variablesHint:Haz clic en una variable para insertarla (sustituye la selección, posición del cursor; por defecto al final)`;
 export const COMPANY_EXAM_MODALITY_INSERT_VARIABLE = $localize`:@@company.examModality.insertVariable:Insertar variable`;
 export const COMPANY_EXAM_MODALITY_INSTRUCTIONS_HINT = $localize`:@@company.examModality.instructionsHint:{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre según la voz. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.`;
 export const COMPANY_EXAM_MODALITY_SECRET_HINT = $localize`:@@company.examModality.secretHint:Dejar vacío para conservar el valor actual`;

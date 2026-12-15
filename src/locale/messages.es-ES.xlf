@@ -4541,8 +4541,8 @@
         <target>Variables disponibles</target>
       </trans-unit>
       <trans-unit id="company.examModality.variablesHint" datatype="html">
-        <source>Haz clic en una variable para insertarla en la plantilla</source>
-        <target>Haz clic en una variable para insertarla en la plantilla</target>
+        <source>Haz clic en una variable para insertarla (sustituye la selección, posición del cursor; por defecto al final)</source>
+        <target>Haz clic en una variable para insertarla (sustituye la selección, posición del cursor; por defecto al final)</target>
       </trans-unit>
       <trans-unit id="company.examModality.insertVariable" datatype="html">
         <source>Insertar variable</source>

@@ -288,17 +288,24 @@ a:hover { text-decoration: underline; }
   overflow: hidden;
 }
 
+/* Fixed size ≈ Modalidades de exámen so tab switches do not resize the dialog. */
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-surface {
-  width: min(1440px, 98vw) !important;
-  max-width: 98vw !important;
-  max-height: 92vh;
+  width: min(1080px, 94vw) !important;
+  max-width: 94vw !important;
+  height: min(820px, 92vh) !important;
+  max-height: 92vh !important;
   border-radius: 14px !important;
   overflow: hidden;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-content.sh-catalog-dialog-body,
 .sh-company-integrations-dialog-panel .mat-mdc-dialog-title + .mat-mdc-dialog-content.sh-catalog-dialog-body {
-  max-height: calc(92vh - 120px) !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
   overflow: hidden !important;
   padding: 0 !important;
   display: flex !important;
@@ -315,6 +322,7 @@ a:hover { text-decoration: underline; }
   margin: 0 !important;
   padding: 14px 24px !important;
   min-height: 68px;
+  flex-shrink: 0 !important;
   border-top: 1px solid #e2e8f0 !important;
   background: #fff !important;
   gap: 12px !important;
@@ -406,11 +414,9 @@ a:hover { text-decoration: underline; }
   padding: 0;
 }
 
-.sh-company-integrations-dialog-panel .company-integrations-form .mat-mdc-slide-toggle {
-  --mdc-switch-track-height: 18px;
-  --mdc-switch-track-width: 34px;
-  transform: scale(0.9);
-  transform-origin: right center;
+/* Company toggles: stock Material sizes only (custom track/handle vars break thumb travel). */
+.sh-company-integrations-dialog-panel .company-integrations-form .company-channel__header .mat-mdc-slide-toggle {
+  flex-shrink: 0;
 }
 
 .sh-catalog-dialog-header-bar__text,
