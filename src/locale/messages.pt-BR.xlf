@@ -10627,8 +10627,12 @@
         <target>Não há exames publicados. Publique-os em Questionários → Exames.</target>
       </trans-unit>
       <trans-unit id="requisition.wizard.aiProfileImage.choose" datatype="html">
-        <source>Seleccionar imagen</source>
-        <target>Selecionar imagem</target>
+        <source>Cargar imagen de perfil (entrevista IA)</source>
+        <target>Carregar imagem de perfil (entrevista com IA)</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.modify" datatype="html">
+        <source>Modificar imagen de perfil (entrevista IA)</source>
+        <target>Alterar imagem de perfil (entrevista com IA)</target>
       </trans-unit>
       <trans-unit id="requisition.wizard.aiProfileImage.uploading" datatype="html">
         <source>Subiendo imagen…</source>
@@ -10637,6 +10641,14 @@
       <trans-unit id="requisition.wizard.aiProfileImage.uploadError" datatype="html">
         <source>No se pudo subir la imagen. Intente de nuevo.</source>
         <target>Não foi possível enviar a imagem. Tente novamente.</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.emptyFile" datatype="html">
+        <source>Sin archivo seleccionado</source>
+        <target>Nenhum arquivo selecionado</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.clear" datatype="html">
+        <source>Quitar imagen</source>
+        <target>Remover imagem</target>
       </trans-unit>
       <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
         <source>Reproducir muestra de voz</source>

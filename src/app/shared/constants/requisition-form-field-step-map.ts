@@ -91,11 +91,11 @@ export const REQUISITION_FIELDS_BY_STEP: Record<(typeof REQUISITION_FORM_DEFAULT
   preselection: [
     'examModalityId',
     'questionnaire',
+    'aiInterviewProfileImage',
     'aiInterviewRole',
-    'aiInterviewDescription',
     'aiInterviewLanguageId',
     'aiInterviewVoice',
-    'aiInterviewProfileImage',
+    'aiInterviewDescription',
   ],
   whatsappSurvey: ['surveyId'],
   evaluatestJob: [],

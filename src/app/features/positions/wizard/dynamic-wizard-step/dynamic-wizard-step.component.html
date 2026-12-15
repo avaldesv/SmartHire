@@ -87,6 +87,118 @@
       </div>
     } @else if (isConsumedByGeneralRequirementsBlock(field.fieldKey)) {
       <!-- rendered inside general-requirements-block -->
+    } @else if (isPreselectionAiBlockStart(field)) {
+      <div class="preselection-ai-block span-2">
+        <div class="preselection-ai-block__photo ai-profile-image-field">
+          <input
+            type="file"
+            accept="image/*"
+            class="ai-profile-image-field__file-input"
+            [id]="'ai-profile-image-' + preselectionAiBlock!.image.fieldKey"
+            [disabled]="isReadOnly(preselectionAiBlock!.image) || imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]"
+            (change)="onAiProfileImageSelected(preselectionAiBlock!.image.fieldKey, $event)"
+          />
+          <!-- Col1 rowspan 3: preview | Col2 r1 empty | r2 filename | r3 button -->
+          <button
+            type="button"
+            class="ai-profile-image-field__photo preselection-ai-block__photo-box"
+            [class.ai-profile-image-field__photo--filled]="!!aiProfileImagePreviewUrl(preselectionAiBlock!.image.fieldKey)"
+            [class.ai-profile-image-field__photo--disabled]="
+              isReadOnly(preselectionAiBlock!.image) || imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]
+            "
+            [disabled]="isReadOnly(preselectionAiBlock!.image) || imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]"
+            [attr.aria-label]="
+              aiProfileImagePreviewUrl(preselectionAiBlock!.image.fieldKey)
+                ? aiProfileImageModifyLabel
+                : aiProfileImageChooseLabel
+            "
+            (click)="triggerAiProfileImagePicker(preselectionAiBlock!.image.fieldKey)"
+          >
+            @if (imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]) {
+              <mat-spinner diameter="28"></mat-spinner>
+            } @else {
+              @if (aiProfileImagePreviewUrl(preselectionAiBlock!.image.fieldKey); as previewUrl) {
+                <img class="ai-profile-image-field__photo-img" [src]="previewUrl" alt="" />
+              } @else {
+                <span class="preselection-ai-block__photo-empty" aria-hidden="true">
+                  <mat-icon>person</mat-icon>
+                </span>
+              }
+            }
+          </button>
+          <div class="preselection-ai-block__photo-spacer" aria-hidden="true"></div>
+          @if (aiProfileImageFileLabel(preselectionAiBlock!.image.fieldKey); as fileLabel) {
+            <div class="preselection-ai-block__photo-name">
+              <span class="preselection-ai-block__photo-filename" [title]="fileLabel">{{ fileLabel }}</span>
+              @if (aiProfileImageValue(preselectionAiBlock!.image.fieldKey) && !isReadOnly(preselectionAiBlock!.image)) {
+                <button
+                  mat-icon-button
+                  type="button"
+                  class="preselection-ai-block__photo-clear"
+                  [attr.aria-label]="aiProfileImageClearLabel"
+                  (click)="clearAiProfileImage(preselectionAiBlock!.image.fieldKey)"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              }
+            </div>
+          } @else {
+            <div class="preselection-ai-block__photo-name preselection-ai-block__photo-name--empty" aria-hidden="true"></div>
+          }
+          <button
+            mat-stroked-button
+            type="button"
+            class="preselection-ai-block__photo-pick"
+            [disabled]="isReadOnly(preselectionAiBlock!.image) || imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]"
+            (click)="triggerAiProfileImagePicker(preselectionAiBlock!.image.fieldKey)"
+          >
+            @if (imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]) {
+              <mat-spinner diameter="18"></mat-spinner>
+              {{ aiProfileImageUploadingLabel }}
+            } @else if (aiProfileImagePreviewUrl(preselectionAiBlock!.image.fieldKey)) {
+              {{ aiProfileImageModifyLabel }}
+            } @else {
+              {{ aiProfileImageChooseLabel }}
+            }
+          </button>
+          @if (imageUploadErrorByField[preselectionAiBlock!.image.fieldKey]) {
+            <p class="ai-profile-image-field__error preselection-ai-block__photo-error">
+              {{ imageUploadErrorByField[preselectionAiBlock!.image.fieldKey] }}
+            </p>
+          }
+        </div>
+        <div class="preselection-ai-block__fields">
+          <sh-dynamic-wizard-field
+            [attr.data-wizard-field]="preselectionAiBlock!.role.fieldKey"
+            [field]="preselectionAiBlock!.role"
+            [control]="fieldControl(preselectionAiBlock!.role.fieldKey)"
+            [options]="optionsByField[preselectionAiBlock!.role.fieldKey] ?? []"
+            [loadingOptions]="loadingByField[preselectionAiBlock!.role.fieldKey] ?? false"
+            [disabled]="isReadOnly(preselectionAiBlock!.role)"
+            [required]="isRequired(preselectionAiBlock!.role)"
+          />
+          <sh-dynamic-wizard-field
+            [attr.data-wizard-field]="preselectionAiBlock!.language.fieldKey"
+            [field]="preselectionAiBlock!.language"
+            [control]="fieldControl(preselectionAiBlock!.language.fieldKey)"
+            [options]="optionsByField[preselectionAiBlock!.language.fieldKey] ?? []"
+            [loadingOptions]="loadingByField[preselectionAiBlock!.language.fieldKey] ?? false"
+            [disabled]="isReadOnly(preselectionAiBlock!.language)"
+            [required]="isRequired(preselectionAiBlock!.language)"
+          />
+          <sh-dynamic-wizard-field
+            [attr.data-wizard-field]="preselectionAiBlock!.voice.fieldKey"
+            [field]="preselectionAiBlock!.voice"
+            [control]="fieldControl(preselectionAiBlock!.voice.fieldKey)"
+            [options]="optionsByField[preselectionAiBlock!.voice.fieldKey] ?? []"
+            [loadingOptions]="loadingByField[preselectionAiBlock!.voice.fieldKey] ?? false"
+            [disabled]="isReadOnly(preselectionAiBlock!.voice)"
+            [required]="isRequired(preselectionAiBlock!.voice)"
+          />
+        </div>
+      </div>
+    } @else if (isConsumedByPreselectionAiBlock(field.fieldKey)) {
+      <!-- rendered inside preselection-ai-block -->
     } @else if (field.uiType === 'language-grid') {
       <div class="span-2 language-grid">
         <h4 class="grid-title">{{ fieldLabel(field) }}</h4>
@@ -160,21 +272,19 @@
         }
       </div>
     } @else if (field.uiType === 'questionnaire-picker') {
-      <div class="span-2 questionnaire-picker" [formGroup]="questionnaireGroup(field.fieldKey)">
-        <div class="questionnaire-fields">
-          <mat-form-field appearance="outline">
-            <mat-label>{{ examFieldLabel }}</mat-label>
-            <mat-select formControlName="examId" [required]="isRequired(field)">
-              <mat-option [value]="null">—</mat-option>
-              @if (!(optionsByField[field.fieldKey] ?? []).length && !loadingByField[field.fieldKey]) {
-                <mat-option disabled>{{ noExamsLabel }}</mat-option>
-              }
-              @for (opt of optionsByField[field.fieldKey] ?? []; track opt.id) {
-                <mat-option [value]="opt.id">{{ opt.label }}</mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
-        </div>
+      <div class="questionnaire-picker" [formGroup]="questionnaireGroup(field.fieldKey)">
+        <mat-form-field appearance="outline" class="questionnaire-picker__exam" subscriptSizing="dynamic">
+          <mat-label>{{ examFieldLabel }}</mat-label>
+          <mat-select formControlName="examId" [required]="isRequired(field)">
+            <mat-option [value]="null">—</mat-option>
+            @if (!(optionsByField[field.fieldKey] ?? []).length && !loadingByField[field.fieldKey]) {
+              <mat-option disabled>{{ noExamsLabel }}</mat-option>
+            }
+            @for (opt of optionsByField[field.fieldKey] ?? []; track opt.id) {
+              <mat-option [value]="opt.id">{{ opt.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
       </div>
     } @else if (field.fieldKey === 'stateId') {
       <sh-filterable-select
@@ -229,41 +339,57 @@
         />
       </div>
     } @else if (field.uiType === 'image-upload') {
-      <div class="span-2 ai-profile-image-field">
-        <label class="ai-profile-image-field__label">{{ fieldLabel(field) }}</label>
-        @if (aiProfileImagePreviewUrl(field.fieldKey); as previewUrl) {
-          <img class="ai-profile-image-field__preview" [src]="previewUrl" alt="" />
-        }
-        @if (aiProfileImageFileLabel(field.fieldKey); as fileLabel) {
-          <p class="ai-profile-image-field__filename">{{ fileLabel }}</p>
-        }
-        <div class="ai-profile-image-field__actions">
-          <input
-            type="file"
-            accept="image/*"
-            class="ai-profile-image-field__file-input"
-            [id]="'ai-profile-image-' + field.fieldKey"
-            [disabled]="isReadOnly(field) || imageUploadBusyByField[field.fieldKey]"
-            (change)="onAiProfileImageSelected(field.fieldKey, $event)"
-          />
-          <label
+      <div class="span-2 ai-profile-image-field ai-profile-image-field--standalone">
+        <input
+          type="file"
+          accept="image/*"
+          class="ai-profile-image-field__file-input"
+          [id]="'ai-profile-image-' + field.fieldKey"
+          [disabled]="isReadOnly(field) || imageUploadBusyByField[field.fieldKey]"
+          (change)="onAiProfileImageSelected(field.fieldKey, $event)"
+        />
+        <div
+          class="ai-profile-image-field__photo"
+          [class.ai-profile-image-field__photo--filled]="!!aiProfileImagePreviewUrl(field.fieldKey)"
+        >
+          @if (imageUploadBusyByField[field.fieldKey]) {
+            <mat-spinner diameter="28"></mat-spinner>
+          } @else {
+            @if (aiProfileImagePreviewUrl(field.fieldKey); as previewUrl) {
+              <img class="ai-profile-image-field__photo-img" [src]="previewUrl" alt="" />
+            }
+          }
+        </div>
+        <div class="preselection-ai-block__photo-actions">
+          <div class="preselection-ai-block__photo-name">
+            @if (aiProfileImageFileLabel(field.fieldKey); as fileLabel) {
+              <p class="ai-profile-image-field__filename" [title]="fileLabel">{{ fileLabel }}</p>
+            } @else {
+              <p class="ai-profile-image-field__filename ai-profile-image-field__filename--empty">—</p>
+            }
+            @if (aiProfileImageValue(field.fieldKey) && !isReadOnly(field)) {
+              <button mat-icon-button type="button" (click)="clearAiProfileImage(field.fieldKey)">
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+          </div>
+          <button
             mat-stroked-button
-            class="ai-profile-image-field__choose"
-            [for]="'ai-profile-image-' + field.fieldKey"
-            [class.ai-profile-image-field__choose--disabled]="isReadOnly(field) || imageUploadBusyByField[field.fieldKey]"
+            color="primary"
+            type="button"
+            class="preselection-ai-block__photo-pick"
+            [disabled]="isReadOnly(field) || imageUploadBusyByField[field.fieldKey]"
+            (click)="triggerAiProfileImagePicker(field.fieldKey)"
           >
             @if (imageUploadBusyByField[field.fieldKey]) {
               <mat-spinner diameter="18"></mat-spinner>
               {{ aiProfileImageUploadingLabel }}
+            } @else if (aiProfileImagePreviewUrl(field.fieldKey)) {
+              {{ aiProfileImageModifyLabel }}
             } @else {
               {{ aiProfileImageChooseLabel }}
             }
-          </label>
-          @if (aiProfileImageValue(field.fieldKey) && !isReadOnly(field)) {
-            <button mat-button type="button" (click)="clearAiProfileImage(field.fieldKey)">
-              <mat-icon>close</mat-icon>
-            </button>
-          }
+          </button>
         </div>
         @if (imageUploadErrorByField[field.fieldKey]) {
           <p class="ai-profile-image-field__error">{{ imageUploadErrorByField[field.fieldKey] }}</p>
