@@ -543,7 +543,14 @@
                   <div class="company-channel__header">
                     <mat-icon class="company-channel__icon">mail_outline</mat-icon>
                     <span class="company-channel__title">{{ companyChannelEmail }}</span>
-                    <mat-slide-toggle formControlName="isEnabled" color="primary">{{ companyFieldEnabled }}</mat-slide-toggle>
+                    <mat-slide-toggle
+                      class="company-enabled-toggle"
+                      formControlName="isEnabled"
+                      color="primary"
+                      hideIcon
+                      [ariaLabel]="companyFieldEnabled"
+                    ></mat-slide-toggle>
+                    <span class="company-channel__enabled-label">{{ companyFieldEnabled }}</span>
                   </div>
                   <mat-form-field appearance="outline" subscriptSizing="dynamic">
                     <mat-label>{{ companyFieldMailFrom }}</mat-label>
@@ -579,7 +586,14 @@
                   <div class="company-channel__header">
                     <mat-icon class="company-channel__icon company-channel__icon--wa">chat</mat-icon>
                     <span class="company-channel__title">{{ companyChannelWhatsapp }}</span>
-                    <mat-slide-toggle formControlName="isEnabled" color="primary">{{ companyFieldEnabled }}</mat-slide-toggle>
+                    <mat-slide-toggle
+                      class="company-enabled-toggle"
+                      formControlName="isEnabled"
+                      color="primary"
+                      hideIcon
+                      [ariaLabel]="companyFieldEnabled"
+                    ></mat-slide-toggle>
+                    <span class="company-channel__enabled-label">{{ companyFieldEnabled }}</span>
                   </div>
                   <mat-form-field appearance="outline" subscriptSizing="dynamic">
                     <mat-label>{{ companyFieldWaBaseUrl }}</mat-label>
@@ -615,7 +629,14 @@
                 <div class="company-channel__header">
                   <mat-icon class="company-channel__icon">psychology</mat-icon>
                   <span class="company-channel__title">Evaluatest</span>
-                  <mat-slide-toggle formControlName="isEnabled" color="primary">{{ companyFieldEnabled }}</mat-slide-toggle>
+                  <mat-slide-toggle
+                    class="company-enabled-toggle"
+                    formControlName="isEnabled"
+                    color="primary"
+                    hideIcon
+                    [ariaLabel]="companyFieldEnabled"
+                  ></mat-slide-toggle>
+                  <span class="company-channel__enabled-label">{{ companyFieldEnabled }}</span>
                 </div>
                 <div class="company-evaluatest-grid">
                   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="company-evaluatest-grid__full">
@@ -697,7 +718,14 @@
                     <div class="company-channel__header">
                       <mat-icon class="company-channel__icon">quiz</mat-icon>
                       <span class="company-channel__title">{{ modality.get('name')?.value }}</span>
-                      <mat-slide-toggle formControlName="isEnabled" color="primary">{{ companyFieldEnabled }}</mat-slide-toggle>
+                      <mat-slide-toggle
+                        class="company-enabled-toggle"
+                        formControlName="isEnabled"
+                        color="primary"
+                        hideIcon
+                        [ariaLabel]="companyFieldEnabled"
+                      ></mat-slide-toggle>
+                      <span class="company-channel__enabled-label">{{ companyFieldEnabled }}</span>
                     </div>
                     @if (modality.get('description')?.value) {
                       <p class="company-channel__description">{{ modality.get('description')?.value }}</p>
@@ -781,6 +809,7 @@
                                   type="button"
                                   class="company-instruction-variables__chip"
                                   [attr.aria-label]="companyExamModalityInsertVariable + ' ' + variable"
+                                  (mousedown)="$event.preventDefault()"
                                   (click)="insertExamModalityInstructionVariable(i, variable)"
                                 >
                                   <code>{{ '{{' + variable + '}}' }}</code>
@@ -790,7 +819,16 @@
                           </div>
                           <mat-form-field appearance="outline" subscriptSizing="dynamic" class="company-instructions-field">
                             <mat-label>{{ companyExamModalityInstructions }}</mat-label>
-                            <textarea matInput formControlName="instructionsTemplate" rows="7"></textarea>
+                            <textarea
+                              matInput
+                              formControlName="instructionsTemplate"
+                              rows="7"
+                              (select)="rememberExamModalityInstructionsSelection(i, $event)"
+                              (keyup)="rememberExamModalityInstructionsSelection(i, $event)"
+                              (mouseup)="rememberExamModalityInstructionsSelection(i, $event)"
+                              (click)="rememberExamModalityInstructionsSelection(i, $event)"
+                              (blur)="rememberExamModalityInstructionsSelection(i, $event)"
+                            ></textarea>
                             <mat-hint>{{ companyExamModalityInstructionsHint }}</mat-hint>
                           </mat-form-field>
                         </div>

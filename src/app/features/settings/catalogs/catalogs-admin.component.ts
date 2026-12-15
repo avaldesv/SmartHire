@@ -445,6 +445,9 @@ export class CatalogsAdminComponent implements OnInit {
   examModalityLinkTokenVisible: boolean[] = [];
   examModalityProfileTokenConfigured: boolean[] = [];
   examModalityLinkTokenConfigured: boolean[] = [];
+  /** Last caret/selection in instructions textarea per modality (survives chip click blur). */
+  private examModalityInstructionsCaret: Array<{ start: number; end: number } | null> = [];
+  private examModalityInstructionsEls: Array<HTMLTextAreaElement | null> = [];
   docTokenVisible: boolean[] = [];
   readonly colSymbol = CATALOG_COLUMN_SYMBOL;
   readonly colDenomination = CATALOG_COLUMN_DENOMINATION;
@@ -1920,6 +1923,7 @@ export class CatalogsAdminComponent implements OnInit {
     const isCompany = key === 'company';
     const ref = this.dialog.open(CatalogFormDialogShellComponent, {
       width: isCompany ? '1080px' : '720px',
+      height: isCompany ? '820px' : undefined,
       maxWidth: isCompany ? '94vw' : '95vw',
       maxHeight: isCompany ? '92vh' : undefined,
       autoFocus: 'first-tabbable',
@@ -5178,6 +5182,8 @@ export class CatalogsAdminComponent implements OnInit {
     this.examModalityLinkTokenVisible = [];
     this.examModalityProfileTokenConfigured = [];
     this.examModalityLinkTokenConfigured = [];
+    this.examModalityInstructionsCaret = [];
+    this.examModalityInstructionsEls = [];
   }
 
   private applyExamModalitiesToForm(items: CompanyExamModalityItem[]): void {
@@ -5207,6 +5213,8 @@ export class CatalogsAdminComponent implements OnInit {
       this.examModalityLinkTokenVisible.push(false);
       this.examModalityProfileTokenConfigured.push(item.createProfileTokenConfigured);
       this.examModalityLinkTokenConfigured.push(item.createLinkTokenConfigured);
+      this.examModalityInstructionsCaret.push(null);
+      this.examModalityInstructionsEls.push(null);
     }
   }
 
@@ -5257,6 +5265,18 @@ export class CatalogsAdminComponent implements OnInit {
     this.examModalityLinkTokenVisible[index] = !this.examModalityLinkTokenVisible[index];
   }
 
+  rememberExamModalityInstructionsSelection(index: number, event: Event): void {
+    const el = event.target as HTMLTextAreaElement | null;
+    if (!el || el.tagName !== 'TEXTAREA') {
+      return;
+    }
+    this.examModalityInstructionsEls[index] = el;
+    this.examModalityInstructionsCaret[index] = {
+      start: el.selectionStart ?? 0,
+      end: el.selectionEnd ?? 0,
+    };
+  }
+
   insertExamModalityInstructionVariable(index: number, variable: string): void {
     const control = this.examModalities.at(index)?.get('instructionsTemplate');
     if (!control) {
@@ -5264,9 +5284,35 @@ export class CatalogsAdminComponent implements OnInit {
     }
     const token = `{{${variable}}}`;
     const current = String(control.value ?? '');
-    const spacer = current.length > 0 && !current.endsWith(' ') && !current.endsWith('\n') ? ' ' : '';
-    control.setValue(`${current}${spacer}${token}`);
+    const el = this.examModalityInstructionsEls[index];
+    const live =
+      el && document.activeElement === el
+        ? { start: el.selectionStart ?? 0, end: el.selectionEnd ?? 0 }
+        : this.examModalityInstructionsCaret[index];
+    let start = live?.start ?? current.length;
+    let end = live?.end ?? current.length;
+    start = Math.max(0, Math.min(start, current.length));
+    end = Math.max(start, Math.min(end, current.length));
+
+    const before = current.slice(0, start);
+    const after = current.slice(end);
+    const needsSpace = before.length > 0 && !before.endsWith(' ') && !before.endsWith('\n');
+    const insert = `${needsSpace ? ' ' : ''}${token}`;
+    const next = `${before}${insert}${after}`;
+    const newPos = before.length + insert.length;
+
+    control.setValue(next);
     control.markAsDirty();
+    this.examModalityInstructionsCaret[index] = { start: newPos, end: newPos };
+
+    if (el) {
+      // Defer so Angular updates the textarea value before restoring caret.
+      queueMicrotask(() => {
+        el.focus();
+        el.setSelectionRange(newPos, newPos);
+        this.examModalityInstructionsCaret[index] = { start: newPos, end: newPos };
+      });
+    }
   }
 
   toggleDocTokenVisible(index: number): void {
