@@ -157,6 +157,7 @@ import { CatalogResponsibilityLevel } from '../../../../shared/models/catalog-re
 import { CatalogWorkplace } from '../../../../shared/models/catalog-workplace.model';
 import {
   PositionCancellationRequest,
+  PositionDetail,
   PositionListItem,
   PositionUserSummary,
   UploadCancellationEvidenceResponse,
@@ -1455,18 +1456,44 @@ export class PositionsTableComponent implements OnInit {
     if (!this.canEdit() || row.status !== 'PUBLISHED') {
       return;
     }
-    if (row.contactEmail && row.contactPhone) {
-      this.openPublicationGenerateDialog(row.id, row.contactEmail, row.contactPhone);
-      return;
+    this.positionService
+      .getById(row.id)
+      .pipe(switchMap((detail) => this.resolvePublicationContact(detail)))
+      .subscribe({
+        next: (contact) => this.openPublicationGenerateDialog(row.id, contact.email, contact.phone),
+        error: (err) => {
+          this.feedback.showApiError(err, { fallbackMessage: POSITIONS_GENERATE_PUBLICATION_LOAD_ERROR });
+        },
+      });
+  }
+
+  /**
+   * The ad contact is the client catalog (same source as Datos Cliente).
+   * The position copy is only a fallback when the client has no value.
+   */
+  private resolvePublicationContact(detail: PositionDetail) {
+    const positionEmail = (detail.contactEmail ?? '').trim();
+    const positionPhone = (detail.contactPhone ?? '').trim();
+    if (detail.clientId == null) {
+      return of({ email: positionEmail, phone: positionPhone });
     }
-    this.positionService.getById(row.id).subscribe({
-      next: (detail) => {
-        this.openPublicationGenerateDialog(row.id, detail.contactEmail ?? '', detail.contactPhone ?? '');
-      },
-      error: (err) => {
-        this.feedback.showApiError(err, { fallbackMessage: POSITIONS_GENERATE_PUBLICATION_LOAD_ERROR });
-      },
-    });
+    return this.catalogClientService.getById(detail.clientId).pipe(
+      map((client) => ({
+        email: this.firstFilled(client.email, positionEmail),
+        phone: this.firstFilled(client.phone, positionPhone),
+      })),
+      catchError(() => of({ email: positionEmail, phone: positionPhone })),
+    );
+  }
+
+  private firstFilled(...values: Array<string | null | undefined>): string {
+    for (const value of values) {
+      const trimmed = (value ?? '').trim();
+      if (trimmed) {
+        return trimmed;
+      }
+    }
+    return '';
   }
 
   openCvBulkUpload(row: PositionListItem): void {
