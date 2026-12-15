@@ -898,6 +898,7 @@ EN_BY_SOURCE: dict[str, str] = {
     "No se pudo enviar la publicación por correo": "Could not send the publication by email",
     "Enviando por correo…": "Sending by email…",
     "Generando la vista previa…": "Generating preview…",
+    "Ingrese los datos para generar la vista previa.": "Enter the data to generate the preview.",
     "Generando anuncio…": "Generating announcement…",
     "No se pudo obtener la información de contacto de la posición": (
         "Could not load the position contact information"

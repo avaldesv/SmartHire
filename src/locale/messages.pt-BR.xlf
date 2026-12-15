@@ -7563,6 +7563,10 @@
         <source>Generando la vista previa…</source>
         <target>Gerando pré-visualização…</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.preview.missingContact" datatype="html">
+        <source>Ingrese los datos para generar la vista previa.</source>
+        <target>Informe os dados para gerar a pré-visualização.</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.preview.loading" datatype="html">
         <source>Generando anuncio…</source>
         <target>Gerando anúncio…</target>
