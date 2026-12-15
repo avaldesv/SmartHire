@@ -29,6 +29,7 @@ import {
   PUBGEN_FORMAT_JPG,
   PUBGEN_FORMAT_PDF,
   PUBGEN_PREVIEW_EMPTY,
+  PUBGEN_PREVIEW_MISSING_CONTACT,
   PUBGEN_PREVIEW_LOADING,
   PUBGEN_PREVIEW_PDF_ARIA,
   PUBGEN_PREVIEW_TITLE,
@@ -121,6 +122,7 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
   readonly previewTitle = PUBGEN_PREVIEW_TITLE;
   readonly previewPdfAria = PUBGEN_PREVIEW_PDF_ARIA;
   readonly previewEmptyLabel = PUBGEN_PREVIEW_EMPTY;
+  readonly previewMissingContactLabel = PUBGEN_PREVIEW_MISSING_CONTACT;
   readonly previewLoadingLabel = PUBGEN_PREVIEW_LOADING;
   readonly shareSectionLabel = PUBGEN_SHARE_SECTION;
   readonly whatsappSectionLabel = PUBGEN_WHATSAPP_SECTION;
@@ -241,6 +243,17 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
     this.contactSub?.unsubscribe();
     this.localeSub?.unsubscribe();
     this.revokeObjectUrl();
+  }
+
+  /** Contact on the announcement is required before a preview can be generated. */
+  get hasAnnouncementContact(): boolean {
+    const email = this.configForm.controls.contactEmail.value.trim();
+    const phone = this.configForm.controls.contactPhone.value.trim();
+    return email.length > 0 && phone.length > 0;
+  }
+
+  get previewEmptyMessage(): string {
+    return this.hasAnnouncementContact ? this.previewEmptyLabel : this.previewMissingContactLabel;
   }
 
   get canShareWhatsApp(): boolean {

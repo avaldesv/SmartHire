@@ -45,6 +45,7 @@ export const PUBGEN_EMAIL_LOADING = $localize`:@@publicationGenerate.email.loadi
 export const PUBGEN_PREVIEW_TITLE = $localize`:@@publicationGenerate.preview.title:Vista previa`;
 export const PUBGEN_PREVIEW_PDF_ARIA = $localize`:@@publicationGenerate.preview.pdfAria:Vista previa PDF`;
 export const PUBGEN_PREVIEW_EMPTY = $localize`:@@publicationGenerate.preview.empty:Generando la vista previa…`;
+export const PUBGEN_PREVIEW_MISSING_CONTACT = $localize`:@@publicationGenerate.preview.missingContact:Ingrese los datos para generar la vista previa.`;
 export const PUBGEN_PREVIEW_LOADING = $localize`:@@publicationGenerate.preview.loading:Generando anuncio…`;
 
 export const PUBGEN_ERROR_LOAD_CONTACT = $localize`:@@publicationGenerate.errors.loadContact:No se pudo obtener la información de contacto de la posición`;

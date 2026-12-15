@@ -8094,6 +8094,10 @@
         <source>Generando la vista previa…</source>
         <target>Generando la vista previa…</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.preview.missingContact" datatype="html">
+        <source>Ingrese los datos para generar la vista previa.</source>
+        <target>Ingrese los datos para generar la vista previa.</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.preview.loading" datatype="html">
         <source>Generando anuncio…</source>
         <target>Generando anuncio…</target>
