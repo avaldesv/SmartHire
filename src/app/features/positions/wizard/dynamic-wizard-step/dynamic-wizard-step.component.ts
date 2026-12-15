@@ -37,8 +37,11 @@ import { DynamicRequisitionWizardService } from '../../../../core/services/dynam
 import { PositionService } from '../../../../core/services/position.service';
 import {
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_CHOOSE,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_MODIFY,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOADING,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOAD_ERROR,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_EMPTY_FILE,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_CLEAR,
 } from '../../../../core/i18n/requisition-wizard-labels';
 import { WizardAiInterviewProfileImageValue } from '../../../../shared/models/requisition-wizard.model';
 import { RequisitionFormFieldRules } from '../../../../shared/models/requisition-form.model';
@@ -111,8 +114,11 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
   readonly noExamsLabel = REQUISITION_WIZARD_NO_EXAMS;
   readonly loadingOptionsLabel = REQUISITION_SCOPE_LOADING;
   readonly aiProfileImageChooseLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_CHOOSE;
+  readonly aiProfileImageModifyLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_MODIFY;
   readonly aiProfileImageUploadingLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOADING;
   readonly aiProfileImageUploadErrorLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOAD_ERROR;
+  readonly aiProfileImageEmptyFileLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_EMPTY_FILE;
+  readonly aiProfileImageClearLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_CLEAR;
 
   @Input({ required: true }) step!: ResolvedRequisitionFormStep;
   @Input({ required: true }) stepForm!: FormGroup;
@@ -157,13 +163,9 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.rootForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-      this.flatValues = this.flattenRootValues();
-      this.visibleFields = this.step.fields.filter((f) => this.isRenderableField(f));
-      this.syncMirroredFields();
+      this.refreshVisibleFields();
     });
-    this.flatValues = this.flattenRootValues();
-    this.visibleFields = this.step.fields.filter((f) => this.isRenderableField(f));
-    this.syncMirroredFields();
+    this.refreshVisibleFields();
 
     const langField = this.step.fields.find((f) => f.uiType === 'language-grid');
     if (langField) {
@@ -301,6 +303,11 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
     this.imageUploadErrorByField[fieldKey] = null;
   }
 
+  triggerAiProfileImagePicker(fieldKey: string): void {
+    const input = document.getElementById(`ai-profile-image-${fieldKey}`) as HTMLInputElement | null;
+    input?.click();
+  }
+
   private syncMirroredFields(): void {
     for (const field of this.step.fields) {
       const control = this.stepForm.get(field.fieldKey);
@@ -366,9 +373,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
             control.setValue(next, { emitEvent: false });
           }
         }
-        this.flatValues = this.flattenRootValues();
-        this.visibleFields = this.step.fields.filter((f) => this.isRenderableField(f));
-        this.syncMirroredFields();
+        this.refreshVisibleFields();
       },
     });
   }
@@ -398,8 +403,33 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
 
   private refreshVisibleFields(): void {
     this.flatValues = this.flattenRootValues();
-    this.visibleFields = this.step.fields.filter((f) => this.isRenderableField(f));
+    const fields = this.step.fields.filter((f) => this.isRenderableField(f));
+    this.visibleFields =
+      this.step.stepKey === 'preselection' ? this.sortPreselectionFields(fields) : fields;
     this.syncMirroredFields();
+  }
+
+  /**
+   * Preselection order: modality|exam, then image+role/language/voice block, description last.
+   */
+  private sortPreselectionFields(
+    fields: ResolvedRequisitionFormField[],
+  ): ResolvedRequisitionFormField[] {
+    const order = [
+      'examModalityId',
+      'questionnaire',
+      'aiInterviewProfileImage',
+      'aiInterviewRole',
+      'aiInterviewLanguageId',
+      'aiInterviewVoice',
+      'aiInterviewDescription',
+    ];
+    const rank = new Map(order.map((key, index) => [key, index]));
+    return [...fields].sort((a, b) => {
+      const ai = rank.get(a.fieldKey) ?? order.length;
+      const bi = rank.get(b.fieldKey) ?? order.length;
+      return ai - bi;
+    });
   }
 
   private isRenderableField(field: ResolvedRequisitionFormField): boolean {
@@ -777,6 +807,47 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
       return false;
     }
     return (DynamicWizardStepComponent.GENERAL_REQUIREMENTS_BLOCK_KEYS as readonly string[]).includes(
+      fieldKey,
+    );
+  }
+
+  private static readonly PRESELECTION_AI_BLOCK_KEYS = [
+    'aiInterviewProfileImage',
+    'aiInterviewRole',
+    'aiInterviewLanguageId',
+    'aiInterviewVoice',
+  ] as const;
+
+  /** Image left (rowspan 3) + role / language / voice on the right. */
+  get preselectionAiBlock(): {
+    image: ResolvedRequisitionFormField;
+    role: ResolvedRequisitionFormField;
+    language: ResolvedRequisitionFormField;
+    voice: ResolvedRequisitionFormField;
+  } | null {
+    if (this.step?.stepKey !== 'preselection') {
+      return null;
+    }
+    const byKey = new Map(this.visibleFields.map((f) => [f.fieldKey, f]));
+    const image = byKey.get('aiInterviewProfileImage');
+    const role = byKey.get('aiInterviewRole');
+    const language = byKey.get('aiInterviewLanguageId');
+    const voice = byKey.get('aiInterviewVoice');
+    if (!image || !role || !language || !voice) {
+      return null;
+    }
+    return { image, role, language, voice };
+  }
+
+  isPreselectionAiBlockStart(field: ResolvedRequisitionFormField): boolean {
+    return field.fieldKey === 'aiInterviewProfileImage' && this.preselectionAiBlock !== null;
+  }
+
+  isConsumedByPreselectionAiBlock(fieldKey: string): boolean {
+    if (!this.preselectionAiBlock) {
+      return false;
+    }
+    return (DynamicWizardStepComponent.PRESELECTION_AI_BLOCK_KEYS as readonly string[]).includes(
       fieldKey,
     );
   }
