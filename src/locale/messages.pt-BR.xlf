@@ -10638,6 +10638,18 @@
         <source>No se pudo subir la imagen. Intente de nuevo.</source>
         <target>Não foi possível enviar a imagem. Tente novamente.</target>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
+        <source>Reproducir muestra de voz</source>
+        <target>Reproduzir amostra de voz</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.stopSample" datatype="html">
+        <source>Detener muestra de voz</source>
+        <target>Parar amostra de voz</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.selectLanguageFirst" datatype="html">
+        <source>Seleccione primero el idioma de la entrevista</source>
+        <target>Selecione primeiro o idioma da entrevista</target>
+      </trans-unit>
       <trans-unit id="requisition.wizard.evaluationType" datatype="html">
         <source>Tipo evaluación</source>
         <target>Tipo de avaliação</target>

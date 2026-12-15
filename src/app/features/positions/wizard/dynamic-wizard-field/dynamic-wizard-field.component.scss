@@ -8,6 +8,24 @@ sh-filterable-select {
   min-width: 0;
 }
 
+.ai-voice-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.ai-voice-field__select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ai-voice-field__play {
+  margin-top: 0.35rem;
+  flex: 0 0 auto;
+}
+
 mat-checkbox {
   align-self: center;
 }

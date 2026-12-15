@@ -4236,7 +4236,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">318</context>
+          <context context-type="linenumber">321</context>
         </context-group>
       </trans-unit>
       <trans-unit id="candidateDocuments.missing.file" datatype="html">
@@ -5355,7 +5355,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">298</context>
+          <context context-type="linenumber">301</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/users-labels.ts</context>
@@ -5386,7 +5386,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">299</context>
+          <context context-type="linenumber">302</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/users-labels.ts</context>
@@ -22496,382 +22496,403 @@
           <context context-type="linenumber">282</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
+        <source>Reproducir muestra de voz</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
+          <context context-type="linenumber">283</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.stopSample" datatype="html">
+        <source>Detener muestra de voz</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
+          <context context-type="linenumber">284</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.selectLanguageFirst" datatype="html">
+        <source>Seleccione primero el idioma de la entrevista</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
+          <context context-type="linenumber">285</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="requisition.wizard.evaluationType" datatype="html">
         <source>Tipo evaluación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">283</context>
+          <context context-type="linenumber">286</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.evalPercentage" datatype="html">
         <source>Porcentaje</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">284</context>
+          <context context-type="linenumber">287</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.evalScore" datatype="html">
         <source>Puntaje</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">285</context>
+          <context context-type="linenumber">288</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.acceptancePercent" datatype="html">
         <source>% aceptación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">286</context>
+          <context context-type="linenumber">289</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.selectCountryHint" datatype="html">
         <source>Seleccione el país del cliente en el paso anterior para cargar la geografía.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">287</context>
+          <context context-type="linenumber">290</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.selectCountryDocumentsHint" datatype="html">
         <source>Seleccione el país del cliente para cargar tipos de documento.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">288</context>
+          <context context-type="linenumber">291</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.subtitle" datatype="html">
         <source>Configure los documentos que el candidato debe entregar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">290</context>
+          <context context-type="linenumber">293</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.type" datatype="html">
         <source>Tipo de documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">291</context>
+          <context context-type="linenumber">294</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.validateAi" datatype="html">
         <source>Validar con IA</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">292</context>
+          <context context-type="linenumber">295</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.validateName" datatype="html">
         <source>Nombre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">293</context>
+          <context context-type="linenumber">296</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.validateValidity" datatype="html">
         <source>Vigencia</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">294</context>
+          <context context-type="linenumber">297</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.validityMonths" datatype="html">
         <source>Meses</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">295</context>
+          <context context-type="linenumber">298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.validityMonthsPlaceholder" datatype="html">
         <source>Número de meses</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">296</context>
+          <context context-type="linenumber">299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.mandatory" datatype="html">
         <source>Obligatorio</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">297</context>
+          <context context-type="linenumber">300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.add" datatype="html">
         <source>Agregar documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">300</context>
+          <context context-type="linenumber">303</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.update" datatype="html">
         <source>Actualizar documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">301</context>
+          <context context-type="linenumber">304</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.configuredTitle" datatype="html">
         <source>Documentos definidos y configurados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">302</context>
+          <context context-type="linenumber">305</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.colStatus" datatype="html">
         <source>Estado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">303</context>
+          <context context-type="linenumber">306</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.statusConfigured" datatype="html">
         <source>Configurado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">304</context>
+          <context context-type="linenumber">307</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.statusNotConfigured" datatype="html">
         <source>No configurado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">305</context>
+          <context context-type="linenumber">308</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.colType" datatype="html">
         <source>Tipo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">306</context>
+          <context context-type="linenumber">309</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.colAi" datatype="html">
         <source>Validar IA</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">307</context>
+          <context context-type="linenumber">310</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.colMonths" datatype="html">
         <source>Vigencia (meses)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">308</context>
+          <context context-type="linenumber">311</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.colMandatory" datatype="html">
         <source>Obligatorio</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">309</context>
+          <context context-type="linenumber">312</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.colActions" datatype="html">
         <source>Acciones</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">310</context>
+          <context context-type="linenumber">313</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.empty" datatype="html">
         <source>No hay tipos de documento en el catálogo del país.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">311</context>
+          <context context-type="linenumber">314</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.duplicateType" datatype="html">
         <source>Este tipo de documento ya está en la lista</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">312</context>
+          <context context-type="linenumber">315</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.validityMonthsRequired" datatype="html">
         <source>Indique el tiempo de validez en meses</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">313</context>
+          <context context-type="linenumber">316</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.edit" datatype="html">
         <source>Editar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">314</context>
+          <context context-type="linenumber">317</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.editDialog" datatype="html">
         <source>Editar documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">315</context>
+          <context context-type="linenumber">318</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.delete" datatype="html">
         <source>Eliminar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">316</context>
+          <context context-type="linenumber">319</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.documents.wizard.addHint" datatype="html">
         <source>Adicionar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">317</context>
+          <context context-type="linenumber">320</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.openTimePicker" datatype="html">
         <source>Abrir selector de hora</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">333</context>
+          <context context-type="linenumber">336</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.moneyIncrement" datatype="html">
         <source>Aumentar 0.01</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">334</context>
+          <context context-type="linenumber">337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.moneyDecrement" datatype="html">
         <source>Disminuir 0.01</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">335</context>
+          <context context-type="linenumber">338</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.clientSearchPlaceholder" datatype="html">
         <source>Buscar por nombre, email, código o nombre comercial</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">336</context>
+          <context context-type="linenumber">339</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.clientSearchNoCountry" datatype="html">
         <source>Seleccione un país para buscar clientes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">337</context>
+          <context context-type="linenumber">340</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.clientSearchNoResults" datatype="html">
         <source>Sin coincidencias</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">338</context>
+          <context context-type="linenumber">341</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.wizard.clientSearchClear" datatype="html">
         <source>Quitar cliente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">339</context>
+          <context context-type="linenumber">342</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.legacy.clientCountry" datatype="html">
         <source>País cliente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">340</context>
+          <context context-type="linenumber">343</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.legacy.recruitmentType" datatype="html">
         <source>Tipo reclutamiento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">341</context>
+          <context context-type="linenumber">344</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.legacy.coverageCategory" datatype="html">
         <source>Categoría cobertura</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">342</context>
+          <context context-type="linenumber">345</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.legacy.contact" datatype="html">
         <source>Contacto</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">343</context>
+          <context context-type="linenumber">346</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.legacy.generalsStep" datatype="html">
         <source>Generales</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">344</context>
+          <context context-type="linenumber">347</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.legacy.workDays" datatype="html">
         <source>Días laborales</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">345</context>
+          <context context-type="linenumber">348</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.legacy.positionsCount" datatype="html">
         <source># Posiciones</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">346</context>
+          <context context-type="linenumber">349</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.legacy.state" datatype="html">
         <source>Estado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">347</context>
+          <context context-type="linenumber">350</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.weekday.monday" datatype="html">
         <source>Lunes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">354</context>
+          <context context-type="linenumber">357</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.weekday.tuesday" datatype="html">
         <source>Martes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">355</context>
+          <context context-type="linenumber">358</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.weekday.wednesday" datatype="html">
         <source>Miércoles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">356</context>
+          <context context-type="linenumber">359</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.weekday.thursday" datatype="html">
         <source>Jueves</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">357</context>
+          <context context-type="linenumber">360</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.weekday.friday" datatype="html">
         <source>Viernes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">358</context>
+          <context context-type="linenumber">361</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.weekday.saturday" datatype="html">
         <source>Sábado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">359</context>
+          <context context-type="linenumber">362</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requisition.weekday.sunday" datatype="html">
         <source>Domingo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
-          <context context-type="linenumber">360</context>
+          <context context-type="linenumber">363</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selection.pageTitle" datatype="html">
@@ -25054,7 +25075,7 @@
         <source>Requerimiento del Empleo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/positions/wizard/dynamic-wizard-step/dynamic-wizard-step.component.ts</context>
-          <context context-type="linenumber">649</context>
+          <context context-type="linenumber">749</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/positions/wizard/job-description-ai-field/job-description-ai-field.component.ts</context>

@@ -11200,6 +11200,18 @@
         <source>No se pudo subir la imagen. Intente de nuevo.</source>
         <target>Could not upload the image. Please try again.</target>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
+        <source>Reproducir muestra de voz</source>
+        <target>Play voice sample</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.stopSample" datatype="html">
+        <source>Detener muestra de voz</source>
+        <target>Stop voice sample</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiVoice.selectLanguageFirst" datatype="html">
+        <source>Seleccione primero el idioma de la entrevista</source>
+        <target>Select the interview language first</target>
+      </trans-unit>
       <trans-unit id="requisition.wizard.evaluationType" datatype="html">
         <source>Tipo evaluación</source>
         <target>Evaluation type</target>

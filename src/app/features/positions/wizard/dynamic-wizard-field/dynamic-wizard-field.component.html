@@ -1,5 +1,33 @@
 @if (isCheckbox) {
   <mat-checkbox [formControl]="control" [disabled]="disabled">{{ label }}</mat-checkbox>
+} @else if (isSelect && isAiInterviewVoice) {
+  <div class="ai-voice-field">
+    <sh-filterable-select
+      class="ai-voice-field__select"
+      subscriptSizing="dynamic"
+      [label]="label"
+      [options]="options"
+      [valueField]="selectValueField"
+      [valueFallbackField]="selectValueFallbackField"
+      emptyLabel="—"
+      [loading]="loadingOptions"
+      [loadingLabel]="loadingOptionsLabel"
+      [formControl]="control"
+      [disabled]="disabled"
+      [required]="required"
+    />
+    <button
+      mat-icon-button
+      type="button"
+      class="ai-voice-field__play"
+      [disabled]="!canPlaySample"
+      [matTooltip]="playingSample ? stopSampleLabel : playSampleLabel"
+      [attr.aria-label]="playingSample ? stopSampleLabel : playSampleLabel"
+      (click)="toggleVoiceSample()"
+    >
+      <mat-icon>{{ playingSample ? 'stop' : 'play_arrow' }}</mat-icon>
+    </button>
+  </div>
 } @else if (isSelect) {
   <sh-filterable-select
     subscriptSizing="dynamic"

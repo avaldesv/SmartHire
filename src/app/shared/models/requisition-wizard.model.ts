@@ -26,6 +26,9 @@ export interface WizardFieldOption {
   id: number;
   label: string;
   code?: string;
+  gender?: string;
+  languageCode?: string;
+  sampleUrl?: string;
 }
 
 export interface WizardAiInterviewProfileImageValue {

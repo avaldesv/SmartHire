@@ -151,6 +151,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
   private flatValues: Record<string, unknown> = {};
   private geographySetup = false;
   private readonly catalogFillStop$ = new Subject<void>();
+  private readonly aiInterviewVoiceStop$ = new Subject<void>();
   imageUploadBusyByField: Partial<Record<string, boolean>> = {};
   imageUploadErrorByField: Partial<Record<string, string | null>> = {};
 
@@ -223,6 +224,13 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
   }
 
   isReadOnly(field: ResolvedRequisitionFormField): boolean {
+    if (field.fieldKey === 'aiInterviewVoice') {
+      const languageId = this.stepForm?.get('aiInterviewLanguageId')?.value;
+      const hasLanguage = languageId != null && languageId !== '';
+      if (!hasLanguage) {
+        return true;
+      }
+    }
     return isFieldReadOnly(field, this.flatValues, this.fieldRulesContext());
   }
 
@@ -455,6 +463,9 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
       if (['states', 'municipalities', 'neighborhoods', 'clients'].includes(field.dataSourceKey)) {
         continue;
       }
+      if (field.dataSourceKey === 'ai-interview-voices' || field.fieldKey === 'aiInterviewVoice') {
+        continue;
+      }
       this.loadingByField[field.fieldKey] = true;
       this.catalogService.loadOptions(field.dataSourceKey, { countryId: this.countryId }).subscribe({
         next: (opts) => {
@@ -472,6 +483,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
         },
       });
     }
+    this.setupAiInterviewVoiceOptions();
     if (this.step.fields.some((f) => f.uiType === 'document-grid')) {
       this.loadingByField['__documents__'] = true;
       this.catalogService.loadOptions('document-types', { countryId: this.countryId }).subscribe({
@@ -512,6 +524,94 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
         },
       });
     }
+  }
+
+  private setupAiInterviewVoiceOptions(): void {
+    const voiceField = this.step?.fields.find((f) => f.fieldKey === 'aiInterviewVoice');
+    if (!voiceField || !this.stepForm) {
+      return;
+    }
+    this.aiInterviewVoiceStop$.next();
+    const languageCtrl = this.stepForm.get('aiInterviewLanguageId');
+
+    const resolveLanguageCode = (languageId: unknown): string | null => {
+      const id = typeof languageId === 'number' ? languageId : Number(languageId);
+      if (!Number.isFinite(id) || id <= 0) {
+        return null;
+      }
+      const languageOptions = this.optionsByField['aiInterviewLanguageId'] ?? [];
+      return languageOptions.find((opt) => opt.id === id)?.code?.trim() || null;
+    };
+
+    const reload = (languageId: unknown): void => {
+      const languageCode = resolveLanguageCode(languageId);
+      if (!languageCode) {
+        this.optionsByField['aiInterviewVoice'] = [];
+        this.loadingByField['aiInterviewVoice'] = false;
+        const voiceCtrl = this.stepForm.get('aiInterviewVoice');
+        if (voiceCtrl && voiceCtrl.value != null && voiceCtrl.value !== '') {
+          voiceCtrl.setValue(null);
+        }
+        return;
+      }
+      this.loadingByField['aiInterviewVoice'] = true;
+      this.catalogService.clearCache('ai-interview-voices');
+      this.catalogService
+        .loadOptions('ai-interview-voices', { languageCode })
+        .pipe(takeUntil(this.aiInterviewVoiceStop$), takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: (opts) => {
+            this.optionsByField['aiInterviewVoice'] = opts;
+            this.loadingByField['aiInterviewVoice'] = false;
+            const voiceCtrl = this.stepForm.get('aiInterviewVoice');
+            const current = voiceCtrl?.value;
+            if (current == null || current === '') {
+              return;
+            }
+            const currentCode = String(current).trim().toLowerCase();
+            const stillValid = opts.some(
+              (opt) => (opt.code ?? String(opt.id)).trim().toLowerCase() === currentCode,
+            );
+            if (!stillValid) {
+              voiceCtrl?.setValue(null);
+            }
+          },
+          error: () => {
+            this.optionsByField['aiInterviewVoice'] = [];
+            this.loadingByField['aiInterviewVoice'] = false;
+          },
+        });
+    };
+
+    const bind = (): void => {
+      languageCtrl?.valueChanges
+        .pipe(
+          takeUntil(this.aiInterviewVoiceStop$),
+          takeUntilDestroyed(this.destroyRef),
+          distinctUntilChanged(),
+        )
+        .subscribe((value) => reload(value));
+      reload(languageCtrl?.value);
+    };
+
+    const existing = this.optionsByField['aiInterviewLanguageId'];
+    if (existing?.length) {
+      bind();
+      return;
+    }
+    this.catalogService
+      .loadOptions('languages', {})
+      .pipe(takeUntil(this.aiInterviewVoiceStop$), takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (opts) => {
+          this.optionsByField['aiInterviewLanguageId'] = opts;
+          bind();
+        },
+        error: () => {
+          this.optionsByField['aiInterviewVoice'] = [];
+          this.loadingByField['aiInterviewVoice'] = false;
+        },
+      });
   }
 
   private loadExamOptions(): void {
