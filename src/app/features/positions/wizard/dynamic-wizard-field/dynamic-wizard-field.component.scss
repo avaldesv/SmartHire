@@ -24,6 +24,27 @@ sh-filterable-select {
 .ai-voice-field__play {
   margin-top: 0.35rem;
   flex: 0 0 auto;
+  color: #0d9488;
+
+  mat-icon {
+    color: #0d9488;
+  }
+
+  &:hover:not(:disabled) {
+    color: #0f766e;
+
+    mat-icon {
+      color: #0f766e;
+    }
+  }
+
+  &:disabled {
+    color: rgba(0, 0, 0, 0.26);
+
+    mat-icon {
+      color: rgba(0, 0, 0, 0.26);
+    }
+  }
 }
 
 mat-checkbox {
