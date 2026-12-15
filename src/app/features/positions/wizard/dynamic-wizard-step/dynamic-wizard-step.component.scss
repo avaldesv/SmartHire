@@ -17,7 +17,7 @@
 
 /*
  * Preselection AI block:
- * left = Rol / Idioma | right = foto (rowspan 2) + nombre + cámara; Voz bajo la foto
+ * left = Nombre / Rol / Idioma | right = foto (rowspan 2 vs Nombre+Rol) + label archivo + cámara; Voz bajo foto
  */
 .preselection-ai-block {
   display: grid;
@@ -30,15 +30,22 @@
   min-width: 0;
 }
 
-.preselection-ai-block__role {
+.preselection-ai-block__name {
   grid-column: 1;
   grid-row: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.preselection-ai-block__role {
+  grid-column: 1;
+  grid-row: 2;
   min-width: 0;
 }
 
 .preselection-ai-block__language {
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 3;
   min-width: 0;
 }
 
@@ -562,6 +569,7 @@
     align-items: start;
   }
 
+  .preselection-ai-block__name,
   .preselection-ai-block__role,
   .preselection-ai-block__language,
   .preselection-ai-block__voice,

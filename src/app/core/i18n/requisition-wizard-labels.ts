@@ -286,6 +286,8 @@ export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_CLEAR = $localize`:@@requisitio
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOO_LARGE = $localize`:@@requisition.wizard.aiProfileImage.tooLarge:La imagen no debe superar 10 MB.`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_TYPE_NOT_ALLOWED = $localize`:@@requisition.wizard.aiProfileImage.typeNotAllowed:Formato no permitido. Use PNG, JPG o WEBP.`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME = $localize`:@@requisition.wizard.aiProfileImage.fallbackName:Imagen de perfil`;
+/** UI-only label (no DB/API yet) for AI interview profile display name. */
+export const REQUISITION_WIZARD_AI_PROFILE_NAME = $localize`:@@requisition.wizard.aiProfileName:Nombre`;
 export const REQUISITION_WIZARD_AI_VOICE_PLAY_SAMPLE = $localize`:@@requisition.wizard.aiVoice.playSample:Reproducir muestra de voz`;
 export const REQUISITION_WIZARD_AI_VOICE_STOP_SAMPLE = $localize`:@@requisition.wizard.aiVoice.stopSample:Detener muestra de voz`;
 export const REQUISITION_WIZARD_AI_VOICE_SELECT_LANGUAGE_FIRST = $localize`:@@requisition.wizard.aiVoice.selectLanguageFirst:Seleccione primero el idioma de la entrevista`;

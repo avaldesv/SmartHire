@@ -53,6 +53,7 @@ import {
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOO_LARGE,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TYPE_NOT_ALLOWED,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME,
+  REQUISITION_WIZARD_AI_PROFILE_NAME,
 } from '../../../../core/i18n/requisition-wizard-labels';
 import { WizardAiInterviewProfileImageValue } from '../../../../shared/models/requisition-wizard.model';
 import { RequisitionFormFieldRules } from '../../../../shared/models/requisition-form.model';
@@ -139,6 +140,9 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
   readonly aiProfileImageEmptyFileLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_EMPTY_FILE;
   readonly aiProfileImageClearLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_CLEAR;
   readonly aiProfileImageFallbackLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME;
+  readonly aiProfileNameLabel = REQUISITION_WIZARD_AI_PROFILE_NAME;
+  /** UI-only — not persisted until DB/API exist. */
+  readonly aiProfileNameControl = new FormControl<string>('', { nonNullable: true });
 
   @Input({ required: true }) step!: ResolvedRequisitionFormStep;
   @Input({ required: true }) stepForm!: FormGroup;
