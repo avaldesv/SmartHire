@@ -11224,6 +11224,10 @@
         <source>Imagen de perfil</source>
         <target>Profile image</target>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileName" datatype="html">
+        <source>Nombre</source>
+        <target>Name</target>
+      </trans-unit>
       <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
         <source>Reproducir muestra de voz</source>
         <target>Play voice sample</target>
