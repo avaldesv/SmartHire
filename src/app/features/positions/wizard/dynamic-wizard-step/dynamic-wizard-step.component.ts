@@ -329,6 +329,8 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges {
       control.valueChanges
         .pipe(distinctUntilChanged(), takeUntil(this.catalogFillStop$), takeUntilDestroyed(this.destroyRef))
         .subscribe((id) => this.applyCatalogFill(fill, id));
+      // Edit opens with the snapshot saved on the position. Refresh from the client catalog.
+      this.applyCatalogFill(fill, control.getRawValue());
     }
   }
 
