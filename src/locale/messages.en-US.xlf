@@ -11212,6 +11212,18 @@
         <source>Quitar imagen</source>
         <target>Remove image</target>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.tooLarge" datatype="html">
+        <source>La imagen no debe superar 10 MB.</source>
+        <target>The image must not exceed 10 MB.</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.typeNotAllowed" datatype="html">
+        <source>Formato no permitido. Use PNG, JPG o WEBP.</source>
+        <target>Format not allowed. Use PNG, JPG, or WEBP.</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.fallbackName" datatype="html">
+        <source>Imagen de perfil</source>
+        <target>Profile image</target>
+      </trans-unit>
       <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
         <source>Reproducir muestra de voz</source>
         <target>Play voice sample</target>

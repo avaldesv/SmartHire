@@ -402,8 +402,15 @@ function mergeStandaloneQuestionnaireFields(
 
   if (Object.prototype.hasOwnProperty.call(formValues, 'aiInterviewProfileImage')) {
     const image = formValues['aiInterviewProfileImage'] as WizardAiInterviewProfileImageValue | null;
-    merged.aiProfileImageStorageKey = image?.storageKey?.trim() || null;
-    merged.aiProfileImageExtension = image?.extension?.trim() || null;
+    if (image?.pendingLocal) {
+      // Preserve existing S3 pointers until post-save upload replaces them.
+      merged.aiProfileImageStorageKey = image.storageKey?.trim() || null;
+      merged.aiProfileImageExtension = image.extension?.trim() || null;
+    } else {
+      merged.aiProfileImageStorageKey = image?.storageKey?.trim() || null;
+      merged.aiProfileImageExtension = image?.extension?.trim() || null;
+      merged.aiProfileImageFileName = image?.fileName?.trim() || null;
+    }
     delete payload['aiInterviewProfileImage'];
   }
 
@@ -665,7 +672,13 @@ function resolveHydratedValue(
         const storageKey = position.questionnaire.aiProfileImageStorageKey?.trim();
         const extension = position.questionnaire.aiProfileImageExtension?.trim();
         if (storageKey && extension) {
-          return { storageKey, extension } satisfies WizardAiInterviewProfileImageValue;
+          return {
+            storageKey,
+            extension,
+            fileName: position.questionnaire.aiProfileImageFileName?.trim() || null,
+            previewUrl: position.questionnaire.aiProfileImagePreviewUrl?.trim() || null,
+            pendingLocal: false,
+          } satisfies WizardAiInterviewProfileImageValue;
         }
       }
       return null;

@@ -367,11 +367,14 @@ export class PositionService {
       );
   }
 
-  uploadAiInterviewProfileImage(file: File): Observable<UploadAiInterviewProfileImageResponse> {
+  uploadAiInterviewProfileImage(
+    positionId: number,
+    file: File,
+  ): Observable<UploadAiInterviewProfileImageResponse> {
     const formData = new FormData();
     formData.append('file', file, file.name);
     return this.http.post<UploadAiInterviewProfileImageResponse>(
-      this.api.apiUrl('/api/v1/positions/ai-interview-profile-image'),
+      this.api.apiUrl(`/api/v1/positions/${positionId}/ai-interview-profile-image`),
       formData,
       { headers: this.buildMultipartHeaders() },
     );

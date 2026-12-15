@@ -22517,6 +22517,27 @@
           <context context-type="linenumber">285</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.tooLarge" datatype="html">
+        <source>La imagen no debe superar 10 MB.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
+          <context context-type="linenumber">286</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.typeNotAllowed" datatype="html">
+        <source>Formato no permitido. Use PNG, JPG o WEBP.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
+          <context context-type="linenumber">287</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.fallbackName" datatype="html">
+        <source>Imagen de perfil</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
+          <context context-type="linenumber">288</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
         <source>Reproducir muestra de voz</source>
         <context-group purpose="location">

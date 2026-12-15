@@ -92,7 +92,7 @@
         <div class="preselection-ai-block__photo ai-profile-image-field">
           <input
             type="file"
-            accept="image/*"
+            accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
             class="ai-profile-image-field__file-input"
             [id]="'ai-profile-image-' + preselectionAiBlock!.image.fieldKey"
             [disabled]="isReadOnly(preselectionAiBlock!.image) || imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]"
@@ -342,7 +342,7 @@
       <div class="span-2 ai-profile-image-field ai-profile-image-field--standalone">
         <input
           type="file"
-          accept="image/*"
+          accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
           class="ai-profile-image-field__file-input"
           [id]="'ai-profile-image-' + field.fieldKey"
           [disabled]="isReadOnly(field) || imageUploadBusyByField[field.fieldKey]"
