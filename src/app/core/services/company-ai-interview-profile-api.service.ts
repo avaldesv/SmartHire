@@ -62,6 +62,14 @@ export class CompanyAiInterviewProfileApiService {
     );
   }
 
+  createBoth(): Observable<CompanyAiInterviewProfileItem[]> {
+    return this.http.post<CompanyAiInterviewProfileItem[]>(
+      this.api.apiUrl('/api/v1/company-ai-interview-profiles/create-both'),
+      null,
+      { headers: this.api.buildHeaders() },
+    );
+  }
+
   update(id: number, request: UpdateCompanyAiInterviewProfileRequest): Observable<CompanyAiInterviewProfileItem> {
     return this.http.put<CompanyAiInterviewProfileItem>(
       this.api.apiUrl(`/api/v1/company-ai-interview-profiles/${id}`),
