@@ -175,6 +175,24 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
     return saving ? this.submitUpdatingLabel : this.submitUpdateLabel;
   }
 
+  /**
+   * Create: enabled when the form is valid.
+   * Update: enabled only when something changed (form dirty or pending image).
+   */
+  canSubmit(gender: AiInterviewProfileGender): boolean {
+    if (this.savingGender === gender) {
+      return false;
+    }
+    const form = this.forms[gender];
+    if (form.invalid) {
+      return false;
+    }
+    if (this.isCreateMode(gender)) {
+      return true;
+    }
+    return form.dirty || this.pendingImageByGender.has(gender);
+  }
+
   createBoth(): void {
     if (!this.canEdit || this.creatingBoth || this.bothProfilesExist || this.loading) {
       return;
@@ -310,6 +328,7 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
     this.pendingImageByGender.set(gender, file);
     this.previewImageReadyByGender.set(gender, false);
     this.previewUrlByGender.set(gender, URL.createObjectURL(file));
+    this.forms[gender].markAsDirty();
   }
 
   save(gender: AiInterviewProfileGender): void {
@@ -534,19 +553,31 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
       }
     }
     this.syncVoiceSelections();
+    // Voice auto-correct must not leave Update enabled without user edits.
+    for (const gender of GENDERS) {
+      if (this.profilesByGender.has(gender) && !this.pendingImageByGender.has(gender)) {
+        this.forms[gender].markAsPristine();
+        this.forms[gender].markAsUntouched();
+      }
+    }
   }
 
   private patchFormFromProfile(gender: AiInterviewProfileGender, profile: CompanyAiInterviewProfileItem): void {
-    this.forms[gender].patchValue({
-      interviewerName: profile.interviewerName ?? '',
-      languageCode: profile.languageCode ?? 'ES',
-      voiceCode: profile.voiceCode ?? '',
-      principalProfile: profile.principalProfile === true,
-      isActive: profile.isActive !== false,
-    });
+    this.forms[gender].patchValue(
+      {
+        interviewerName: profile.interviewerName ?? '',
+        languageCode: profile.languageCode ?? 'ES',
+        voiceCode: profile.voiceCode ?? '',
+        principalProfile: profile.principalProfile === true,
+        isActive: profile.isActive !== false,
+      },
+      { emitEvent: false },
+    );
     if (!this.canEdit) {
       this.forms[gender].disable({ emitEvent: false });
     }
+    this.forms[gender].markAsPristine();
+    this.forms[gender].markAsUntouched();
   }
 
   private buildProfileForm() {
@@ -575,12 +606,14 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
     const control = this.forms[gender].controls.voiceCode;
     const options = this.voicesFor(gender);
     if (!options.length) {
-      control.setValue('');
+      if (control.value) {
+        control.setValue('', { emitEvent: false });
+      }
       return;
     }
     const current = control.value;
     if (!options.some((voice) => voice.code === current)) {
-      control.setValue(options[0].code);
+      control.setValue(options[0].code, { emitEvent: false });
     }
   }
 
