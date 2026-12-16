@@ -264,6 +264,76 @@ export function shouldApplyAiInterviewPrefillOnGenderChange(
 }
 
 /**
+ * Infer which tenant gender-profile the form still reflects (name and/or image).
+ * Used when lastSelectedVoiceGender was wrongly set to the principal (male) on edit
+ * hydrate while the position still has Susana / woman image.
+ */
+export function inferGenderFromMatchingProfileDefaults(
+  currentValues: Pick<
+    AiInterviewPrefillSnapshot,
+    'aiInterviewInterviewerName' | 'aiInterviewProfileImage' | 'aiInterviewVoice'
+  >,
+  profiles: CompanyAiInterviewProfileItem[],
+  languageOptions: WizardFieldOption[],
+): AiInterviewProfileGender | null {
+  let nameGender: AiInterviewProfileGender | null = null;
+  let imageGender: AiInterviewProfileGender | null = null;
+  let voiceGender: AiInterviewProfileGender | null = null;
+
+  for (const profile of profiles) {
+    const snapshot = snapshotFromCompanyProfile(profile, languageOptions);
+    if (
+      !isAiInterviewPrefillFieldEmpty(
+        'aiInterviewInterviewerName',
+        currentValues.aiInterviewInterviewerName,
+      ) &&
+      aiInterviewPrefillValuesEqual(
+        'aiInterviewInterviewerName',
+        currentValues.aiInterviewInterviewerName,
+        snapshot.aiInterviewInterviewerName,
+      )
+    ) {
+      nameGender = profile.gender;
+    }
+    if (
+      !isAiInterviewPrefillFieldEmpty(
+        'aiInterviewProfileImage',
+        currentValues.aiInterviewProfileImage,
+      ) &&
+      aiInterviewPrefillValuesEqual(
+        'aiInterviewProfileImage',
+        currentValues.aiInterviewProfileImage,
+        snapshot.aiInterviewProfileImage,
+      )
+    ) {
+      imageGender = profile.gender;
+    }
+    if (
+      !isAiInterviewPrefillFieldEmpty('aiInterviewVoice', currentValues.aiInterviewVoice) &&
+      aiInterviewPrefillValuesEqual(
+        'aiInterviewVoice',
+        currentValues.aiInterviewVoice,
+        snapshot.aiInterviewVoice,
+      )
+    ) {
+      voiceGender = profile.gender;
+    }
+  }
+
+  // Prefer name/image agreement (what the user sees) over voice-code match.
+  if (nameGender && imageGender && nameGender === imageGender) {
+    return nameGender;
+  }
+  if (nameGender) {
+    return nameGender;
+  }
+  if (imageGender) {
+    return imageGender;
+  }
+  return voiceGender;
+}
+
+/**
  * After edit hydrate / initial prefill: record lastApplied for any control that still
  * equals a company profile default (by current voice gender, else principal).
  */

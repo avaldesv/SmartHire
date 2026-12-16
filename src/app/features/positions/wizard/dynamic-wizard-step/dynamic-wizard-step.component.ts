@@ -38,6 +38,7 @@ import {
   emptyAiInterviewPrefillSnapshot,
   findAiInterviewProfileByGender,
   findPrincipalAiInterviewProfile,
+  inferGenderFromMatchingProfileDefaults,
   isAiInterviewPrefillFieldCustom,
   isAiInterviewPrefillFieldEmpty,
   normalizeAiInterviewVoiceGender,
@@ -793,6 +794,8 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
               voiceCtrl?.setValue(null, { emitEvent: false });
             }
             this.tryApplyPendingProfileVoiceFromPrefill();
+            // Voices often load after principal prefill; sync gender so woman→man round-trip works.
+            this.syncLastSelectedVoiceGenderFromControl();
           },
           error: () => {
             this.optionsByField['aiInterviewVoice'] = [];
@@ -957,7 +960,10 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
     this.withAiInterviewLanguageOptions(run);
   }
 
-  /** Prefer the gender of the voice currently selected in the form (edit hydrate). */
+  /**
+   * Prefer the gender of the voice currently selected; fall back to name/image matching
+   * a company profile (edit hydrate often runs before voice options include gender).
+   */
   private syncLastSelectedVoiceGenderFromControl(): void {
     const voiceCtrl = this.stepForm?.get('aiInterviewVoice');
     const voiceCode =
@@ -965,10 +971,34 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
         ? null
         : String(voiceCtrl.value).trim() || null;
     const option = voiceOptionMatchesCode(this.optionsByField['aiInterviewVoice'] ?? [], voiceCode);
-    const gender = normalizeAiInterviewVoiceGender(option?.gender);
-    if (gender) {
-      this.lastSelectedVoiceGender = gender;
+    const fromVoice = normalizeAiInterviewVoiceGender(option?.gender);
+    if (fromVoice) {
+      this.lastSelectedVoiceGender = fromVoice;
+      return;
     }
+    const inferred = this.inferGenderFromCurrentFormDefaults();
+    if (inferred) {
+      this.lastSelectedVoiceGender = inferred;
+    }
+  }
+
+  private inferGenderFromCurrentFormDefaults(): AiInterviewProfileGender | null {
+    if (!this.stepForm || this.companyAiInterviewProfiles.length === 0) {
+      return null;
+    }
+    return inferGenderFromMatchingProfileDefaults(
+      {
+        aiInterviewInterviewerName:
+          (this.stepForm.get('aiInterviewInterviewerName')?.value as string | null) ?? null,
+        aiInterviewVoice: (this.stepForm.get('aiInterviewVoice')?.value as string | null) ?? null,
+        aiInterviewProfileImage:
+          (this.stepForm.get('aiInterviewProfileImage')?.value as
+            | WizardAiInterviewProfileImageValue
+            | null) ?? null,
+      },
+      this.companyAiInterviewProfiles,
+      this.optionsByField['aiInterviewLanguageId'] ?? [],
+    );
   }
 
   /**
@@ -1039,7 +1069,13 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
     if (!gender) {
       return;
     }
-    const previousGender = this.lastSelectedVoiceGender;
+    // Round-trip edit: principal prefill may have left lastSelectedVoiceGender=MALE while
+    // the form still shows Susana/woman. Infer previous gender from name/image defaults.
+    const formGender = this.inferGenderFromCurrentFormDefaults();
+    const previousGender =
+      formGender && formGender !== gender
+        ? formGender
+        : (this.lastSelectedVoiceGender ?? formGender);
     this.lastSelectedVoiceGender = gender;
     if (previousGender == null || previousGender === gender) {
       return;
@@ -1150,6 +1186,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
         if (selected) {
           this.lastAppliedAiDefaults.aiInterviewVoice = selected;
         }
+        this.lastSelectedVoiceGender = profile.gender;
       } else if (snapshot.aiInterviewVoice) {
         if (languageChanged) {
           this.pendingProfileVoiceCode = snapshot.aiInterviewVoice;
@@ -1157,9 +1194,9 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
         } else {
           this.setAiInterviewVoiceFromProfile(snapshot.aiInterviewVoice, mode);
         }
+        // Do not force principal gender here — syncLastSelectedVoiceGenderFromControl
+        // (and form name/image inference) owns edit-hydrate gender.
       }
-
-      this.lastSelectedVoiceGender = profile.gender;
     } finally {
       this.applyingAiProfileDefaults = false;
     }
