@@ -4215,16 +4215,7 @@
       <trans-unit id="company.examModality.instructionsTemplate" datatype="html">
         <source>Plantilla de instrucciones</source>
         <target>Modelo de instruções</target>
-      </trans-unit>
-      <trans-unit id="company.examModality.interviewerNameFemale" datatype="html">
-        <source>Nombre entrevistador (mujer)</source>
-        <target>Nome do entrevistador (mulher)</target>
-      </trans-unit>
-      <trans-unit id="company.examModality.interviewerNameMale" datatype="html">
-        <source>Nombre entrevistador (hombre)</source>
-        <target>Nome do entrevistador (homem)</target>
-      </trans-unit>
-      <trans-unit id="company.examModality.variablesLabel" datatype="html">
+      </trans-unit>      <trans-unit id="company.examModality.variablesLabel" datatype="html">
         <source>Variables disponibles</source>
         <target>Variáveis disponíveis</target>
       </trans-unit>
