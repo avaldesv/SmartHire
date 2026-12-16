@@ -165,6 +165,11 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_PROMPTS_READ,
   },
   {
+    label: $localize`:@@nav.settings.aiInterviewProfiles:Perfiles Entrevista IA`,
+    path: 'ai-interview-profiles',
+    authority: AppPermissions.SETTINGS_AI_INTERVIEW_PROFILES_READ,
+  },
+  {
     label: $localize`:@@nav.settings.publicationTemplates:Plantillas de publicación`,
     path: 'publication-templates',
     authority: AppPermissions.SETTINGS_PUBLICATION_READ,
