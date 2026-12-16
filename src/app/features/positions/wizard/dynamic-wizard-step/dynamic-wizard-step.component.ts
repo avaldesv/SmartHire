@@ -330,6 +330,22 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
     return this.aiProfileImageValue(fieldKey)?.previewUrl?.trim() || null;
   }
 
+  /** Drop a broken signed/public preview URL so the empty person placeholder shows. */
+  onAiProfileImagePreviewError(fieldKey: string): void {
+    const current = this.aiProfileImageValue(fieldKey);
+    if (!current?.previewUrl?.trim()) {
+      return;
+    }
+    if (current.previewUrl.startsWith('blob:')) {
+      // Local blob failures should not clear the pending file selection.
+      return;
+    }
+    this.fieldControl(fieldKey).setValue({
+      ...current,
+      previewUrl: null,
+    } satisfies WizardAiInterviewProfileImageValue);
+  }
+
   aiProfileImageFileLabel(fieldKey: string): string | null {
     const value = this.aiProfileImageValue(fieldKey);
     if (!value) {

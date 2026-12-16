@@ -42,7 +42,11 @@
               <div class="image-row">
                 <div class="image-preview" [class.image-preview--empty]="!previewUrl(card.gender)">
                   @if (previewUrl(card.gender)) {
-                    <img [src]="previewUrl(card.gender)!" [alt]="card.title" />
+                    <img
+                      [src]="previewUrl(card.gender)!"
+                      [alt]="card.title"
+                      (error)="onPreviewImageError(card.gender)"
+                    />
                   } @else {
                     <mat-icon>person</mat-icon>
                   }
