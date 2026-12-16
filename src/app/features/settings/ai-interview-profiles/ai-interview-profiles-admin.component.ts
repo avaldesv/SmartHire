@@ -146,12 +146,9 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
     return this.profilesByGender.get(gender);
   }
 
-  /** Shown while at least one gender still lacks a saved profile. */
-  get showCreateBoth(): boolean {
-    if (this.loading || this.accessDenied) {
-      return false;
-    }
-    return !this.profileFor('MALE') || !this.profileFor('FEMALE');
+  /** True when MALE and FEMALE profiles are already saved. */
+  get bothProfilesExist(): boolean {
+    return !!this.profileFor('MALE') && !!this.profileFor('FEMALE');
   }
 
   isCreating(gender: AiInterviewProfileGender): boolean {
@@ -159,7 +156,7 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   }
 
   createBoth(): void {
-    if (!this.canEdit || this.creatingBoth || !this.showCreateBoth) {
+    if (!this.canEdit || this.creatingBoth || this.bothProfilesExist || this.loading) {
       return;
     }
     this.creatingBoth = true;

@@ -1,13 +1,13 @@
 <div class="sh-list-page-header">
   <h3>{{ pageTitle }}</h3>
-  @if (canEdit && showCreateBoth) {
+  @if (canEdit && !accessDenied) {
     <div class="sh-list-page-header__actions">
       <button
         mat-flat-button
         color="primary"
         type="button"
         (click)="createBoth()"
-        [disabled]="creatingBoth || loading"
+        [disabled]="creatingBoth || loading || bothProfilesExist"
       >
         <mat-icon>person_add</mat-icon>
         {{ creatingBoth ? creatingBothLabel : createBothLabel }}
