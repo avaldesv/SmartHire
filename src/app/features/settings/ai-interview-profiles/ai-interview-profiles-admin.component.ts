@@ -17,12 +17,14 @@ import {
   AI_INTERVIEW_PROFILES_CARD_MALE,
   AI_INTERVIEW_PROFILES_CHANGE_IMAGE,
   AI_INTERVIEW_PROFILES_CHOOSE_IMAGE,
+  AI_INTERVIEW_PROFILES_CREATE_BOTH,
   AI_INTERVIEW_PROFILES_CREATE_BUTTON,
+  AI_INTERVIEW_PROFILES_CREATING_BOTH,
   AI_INTERVIEW_PROFILES_ERRORS_ACCESS,
+  AI_INTERVIEW_PROFILES_ERRORS_CREATE_BOTH,
   AI_INTERVIEW_PROFILES_ERRORS_LIST,
   AI_INTERVIEW_PROFILES_ERRORS_SAVE,
   AI_INTERVIEW_PROFILES_FIELD_ACTIVE,
-  AI_INTERVIEW_PROFILES_FIELD_IMAGE,
   AI_INTERVIEW_PROFILES_FIELD_INTERVIEWER_NAME,
   AI_INTERVIEW_PROFILES_FIELD_LANGUAGE,
   AI_INTERVIEW_PROFILES_FIELD_PRINCIPAL,
@@ -34,6 +36,7 @@ import {
   AI_INTERVIEW_PROFILES_PRINCIPAL_HINT,
   AI_INTERVIEW_PROFILES_SAVE,
   AI_INTERVIEW_PROFILES_SAVING,
+  AI_INTERVIEW_PROFILES_SUCCESS_CREATE_BOTH,
   AI_INTERVIEW_PROFILES_SUCCESS_SAVED,
 } from '../../../core/i18n/ai-interview-profiles-i18n-labels';
 import { AiInterviewVoiceApiService, AiInterviewVoiceItem } from '../../../core/services/ai-interview-voice-api.service';
@@ -95,10 +98,11 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   readonly fieldVoice = AI_INTERVIEW_PROFILES_FIELD_VOICE;
   readonly fieldPrincipal = AI_INTERVIEW_PROFILES_FIELD_PRINCIPAL;
   readonly fieldActive = AI_INTERVIEW_PROFILES_FIELD_ACTIVE;
-  readonly fieldImage = AI_INTERVIEW_PROFILES_FIELD_IMAGE;
   readonly chooseImageLabel = AI_INTERVIEW_PROFILES_CHOOSE_IMAGE;
   readonly changeImageLabel = AI_INTERVIEW_PROFILES_CHANGE_IMAGE;
   readonly createButton = AI_INTERVIEW_PROFILES_CREATE_BUTTON;
+  readonly createBothLabel = AI_INTERVIEW_PROFILES_CREATE_BOTH;
+  readonly creatingBothLabel = AI_INTERVIEW_PROFILES_CREATING_BOTH;
   readonly saveLabel = AI_INTERVIEW_PROFILES_SAVE;
   readonly savingLabel = AI_INTERVIEW_PROFILES_SAVING;
   readonly missingProfile = AI_INTERVIEW_PROFILES_MISSING_PROFILE;
@@ -118,6 +122,7 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   accessDenied = false;
   savingGender: AiInterviewProfileGender | null = null;
   creatingGender: AiInterviewProfileGender | null = null;
+  creatingBoth = false;
 
   private profilesByGender = new Map<AiInterviewProfileGender, CompanyAiInterviewProfileItem>();
   private allVoices: AiInterviewVoiceItem[] = [];
@@ -141,8 +146,43 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
     return this.profilesByGender.get(gender);
   }
 
+  /** Shown while at least one gender still lacks a saved profile. */
+  get showCreateBoth(): boolean {
+    if (this.loading || this.accessDenied) {
+      return false;
+    }
+    return !this.profileFor('MALE') || !this.profileFor('FEMALE');
+  }
+
   isCreating(gender: AiInterviewProfileGender): boolean {
     return this.creatingGender === gender;
+  }
+
+  createBoth(): void {
+    if (!this.canEdit || this.creatingBoth || !this.showCreateBoth) {
+      return;
+    }
+    this.creatingBoth = true;
+    this.creatingGender = null;
+    this.profileApi
+      .createBoth()
+      .pipe(
+        finalize(() => {
+          this.creatingBoth = false;
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (items) => {
+          this.applyProfiles(items);
+          this.feedback.showSuccess(AI_INTERVIEW_PROFILES_SUCCESS_CREATE_BOTH);
+        },
+        error: (err) => {
+          this.feedback.showApiError(err, {
+            fallbackMessage: AI_INTERVIEW_PROFILES_ERRORS_CREATE_BOTH,
+          });
+        },
+      });
   }
 
   voicesFor(gender: AiInterviewProfileGender): AiInterviewVoiceItem[] {

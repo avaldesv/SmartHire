@@ -2,6 +2,110 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="es-MX" target-language="pt" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="aiInterviewProfiles.pageTitle" datatype="html">
+        <source>Perfiles Entrevista IA</source>
+        <target>Perfis Entrevista IA</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.card.male" datatype="html">
+        <source>Perfil masculino</source>
+        <target>Perfil masculino</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.card.female" datatype="html">
+        <source>Perfil femenino</source>
+        <target>Perfil feminino</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.field.interviewerName" datatype="html">
+        <source>Nombre del entrevistador</source>
+        <target>Nome do entrevistador</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.field.language" datatype="html">
+        <source>Idioma</source>
+        <target>Idioma</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.field.voice" datatype="html">
+        <source>Voz</source>
+        <target>Voz</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.field.principal" datatype="html">
+        <source>Perfil principal</source>
+        <target>Perfil principal</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.field.active" datatype="html">
+        <source>Activo</source>
+        <target>Ativo</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.chooseImage" datatype="html">
+        <source>Seleccionar imagen</source>
+        <target>Selecionar imagem</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.changeImage" datatype="html">
+        <source>Cambiar imagen</source>
+        <target>Alterar imagem</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.createButton" datatype="html">
+        <source>Crear perfil</source>
+        <target>Criar perfil</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.createBoth" datatype="html">
+        <source>Crear Ambos Perfiles</source>
+        <target>Criar ambos os perfis</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.save" datatype="html">
+        <source>Guardar</source>
+        <target>Salvar</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.saving" datatype="html">
+        <source>Guardando...</source>
+        <target>Salvando...</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.creatingBoth" datatype="html">
+        <source>Creando...</source>
+        <target>Criando...</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.missingProfile" datatype="html">
+        <source>Aún no hay un perfil configurado para este género.</source>
+        <target>Ainda não há um perfil configurado para este gênero.</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.errors.list" datatype="html">
+        <source>No se pudieron cargar los perfiles</source>
+        <target>Não foi possível carregar os perfis</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.errors.save" datatype="html">
+        <source>No se pudo guardar el perfil</source>
+        <target>Não foi possível salvar o perfil</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.errors.createBoth" datatype="html">
+        <source>No se pudieron crear los perfiles</source>
+        <target>Não foi possível criar os perfis</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.errors.voices" datatype="html">
+        <source>No se pudieron cargar las voces</source>
+        <target>Não foi possível carregar as vozes</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.errors.access" datatype="html">
+        <source>La modalidad Entrevista IA no está habilitada para esta empresa</source>
+        <target>A modalidade Entrevista IA não está habilitada para esta empresa</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.success.saved" datatype="html">
+        <source>Perfil guardado</source>
+        <target>Perfil salvo</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.success.createBoth" datatype="html">
+        <source>Perfiles creados</source>
+        <target>Perfis criados</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.language.es" datatype="html">
+        <source>Español</source>
+        <target>Espanhol</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.language.en" datatype="html">
+        <source>Inglés</source>
+        <target>Inglês</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.principalHint" datatype="html">
+        <source>Solo un perfil puede ser principal; al activarlo se desmarca el otro.</source>
+        <target>Apenas um perfil pode ser principal; ao ativá-lo, o outro é desmarcado.</target>
+      </trans-unit>
       <trans-unit id="analysis.loadError" datatype="html">
         <source>No fue posible cargar el análisis para la posición</source>
         <target>Não foi possível carregar a análise para a posição</target>
@@ -5702,6 +5806,10 @@
       <trans-unit id="nav.settings.prompts" datatype="html">
         <source>Prompts IA</source>
         <target>Prompts IA</target>
+      </trans-unit>
+      <trans-unit id="nav.settings.aiInterviewProfiles" datatype="html">
+        <source>Perfiles Entrevista IA</source>
+        <target>Perfis Entrevista IA</target>
       </trans-unit>
       <trans-unit id="nav.settings.publicationTemplates" datatype="html">
         <source>Plantillas de publicación</source>

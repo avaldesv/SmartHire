@@ -1,5 +1,19 @@
 <div class="sh-list-page-header">
   <h3>{{ pageTitle }}</h3>
+  @if (canEdit && showCreateBoth) {
+    <div class="sh-list-page-header__actions">
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        (click)="createBoth()"
+        [disabled]="creatingBoth || loading"
+      >
+        <mat-icon>person_add</mat-icon>
+        {{ creatingBoth ? creatingBothLabel : createBothLabel }}
+      </button>
+    </div>
+  }
 </div>
 
 @if (loading) {
@@ -28,7 +42,7 @@
               <div class="image-row">
                 <div class="image-preview" [class.image-preview--empty]="!previewUrl(card.gender)">
                   @if (previewUrl(card.gender)) {
-                    <img [src]="previewUrl(card.gender)!" [alt]="fieldImage" />
+                    <img [src]="previewUrl(card.gender)!" [alt]="card.title" />
                   } @else {
                     <mat-icon>person</mat-icon>
                   }
@@ -46,7 +60,6 @@
                       <mat-icon>photo_camera</mat-icon>
                       {{ previewUrl(card.gender) ? changeImageLabel : chooseImageLabel }}
                     </button>
-                    <span class="image-label">{{ fieldImage }}</span>
                   </div>
                 }
               </div>
