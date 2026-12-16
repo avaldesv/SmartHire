@@ -17,12 +17,12 @@
 
 /*
  * Preselection AI block:
- * left = Nombre / Rol / Idioma | right = foto (rowspan 2 vs Nombre+Rol) + label archivo + cámara; Voz bajo foto
+ * left = Nombre / Rol / Voz (+ Idioma debajo) | right = foto rowspan 3 + label + cámara
  */
 .preselection-ai-block {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto auto auto auto;
   column-gap: 16px;
   row-gap: 12px;
   align-items: stretch;
@@ -43,27 +43,27 @@
   min-width: 0;
 }
 
-.preselection-ai-block__language {
+.preselection-ai-block__voice {
   grid-column: 1;
   grid-row: 3;
   min-width: 0;
 }
 
-.preselection-ai-block__voice {
-  grid-column: 2;
-  grid-row: 3;
+.preselection-ai-block__language {
+  grid-column: 1;
+  grid-row: 4;
   min-width: 0;
 }
 
 /*
  * Image subgrid (must beat .ai-profile-image-field { display:flex }):
  * col1 rowspan 2 = preview | col2 r1 filename | r2 camera
- * height follows Nombre+Rol (rows 1–2); Voz under photo on row 3
+ * height follows Nombre+Rol+Voz (rows 1–3)
  */
 .preselection-ai-block__photo.ai-profile-image-field {
   position: relative;
   grid-column: 2;
-  grid-row: 1 / 3;
+  grid-row: 1 / 4;
   display: grid;
   flex-direction: unset;
   grid-template-columns: minmax(120px, 1fr) minmax(140px, 1fr);

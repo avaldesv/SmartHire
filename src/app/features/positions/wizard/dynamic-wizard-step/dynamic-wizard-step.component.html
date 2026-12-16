@@ -111,17 +111,6 @@
             [required]="isRequired(preselectionAiBlock!.role)"
           />
         </div>
-        <div class="preselection-ai-block__language">
-          <sh-dynamic-wizard-field
-            [attr.data-wizard-field]="preselectionAiBlock!.language.fieldKey"
-            [field]="preselectionAiBlock!.language"
-            [control]="fieldControl(preselectionAiBlock!.language.fieldKey)"
-            [options]="optionsByField[preselectionAiBlock!.language.fieldKey] ?? []"
-            [loadingOptions]="loadingByField[preselectionAiBlock!.language.fieldKey] ?? false"
-            [disabled]="isReadOnly(preselectionAiBlock!.language)"
-            [required]="isRequired(preselectionAiBlock!.language)"
-          />
-        </div>
         <div
           class="preselection-ai-block__voice"
           [matTooltip]="
@@ -136,6 +125,17 @@
             [loadingOptions]="loadingByField[preselectionAiBlock!.voice.fieldKey] ?? false"
             [disabled]="isReadOnly(preselectionAiBlock!.voice)"
             [required]="isRequired(preselectionAiBlock!.voice)"
+          />
+        </div>
+        <div class="preselection-ai-block__language">
+          <sh-dynamic-wizard-field
+            [attr.data-wizard-field]="preselectionAiBlock!.language.fieldKey"
+            [field]="preselectionAiBlock!.language"
+            [control]="fieldControl(preselectionAiBlock!.language.fieldKey)"
+            [options]="optionsByField[preselectionAiBlock!.language.fieldKey] ?? []"
+            [loadingOptions]="loadingByField[preselectionAiBlock!.language.fieldKey] ?? false"
+            [disabled]="isReadOnly(preselectionAiBlock!.language)"
+            [required]="isRequired(preselectionAiBlock!.language)"
           />
         </div>
         <div
