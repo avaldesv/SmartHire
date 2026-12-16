@@ -1,3 +1,4 @@
+import { EXAM_MODALITY_CODE_AI_INTERVIEW } from '../../../core/services/exam-modality-api.service';
 import {
   EXAM_MODALITY_ID_FIELD_KEY,
   PEOPLE_IN_CHARGE_COUNT_FIELD_KEY,
@@ -128,6 +129,13 @@ export function isFieldRequired(
   if (field.isRequired) {
     return true;
   }
+  // Exam is mandatory when modality is Entrevista IA (payload must include examId).
+  if (
+    (field.uiType === 'questionnaire-picker' || field.fieldKey === 'questionnaire') &&
+    isAiInterviewModalitySelected(formValues, context)
+  ) {
+    return true;
+  }
   const rules = parseFieldRules(field.rulesJson);
   const requiredWhen =
     rules?.requiredWhen ??
@@ -138,6 +146,20 @@ export function isFieldRequired(
     return false;
   }
   return evaluateFieldCondition(requiredWhen, formValues, context);
+}
+
+function isAiInterviewModalitySelected(
+  formValues: Record<string, unknown>,
+  context: FieldRulesContext,
+): boolean {
+  const raw = formValues[EXAM_MODALITY_ID_FIELD_KEY];
+  const modalityId = typeof raw === 'number' ? raw : Number(raw);
+  if (raw == null || raw === '' || Number.isNaN(modalityId)) {
+    return false;
+  }
+  const code =
+    context.modalityCodeById?.get(modalityId) ?? cachedModalityCodeById.get(modalityId) ?? null;
+  return code === EXAM_MODALITY_CODE_AI_INTERVIEW;
 }
 
 export function isFieldReadOnly(
