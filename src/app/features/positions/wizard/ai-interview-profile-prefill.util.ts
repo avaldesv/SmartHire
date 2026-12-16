@@ -154,6 +154,33 @@ function normalizeVoiceCode(value: unknown): string | null {
   return text === '' ? null : text;
 }
 
+/** Canonical global template key for the male default recruiter image (typo in S3). */
+const DEFAULT_MAN_IMAGE_KEY_CANONICAL =
+  'company/ai-interview-default-profiles/defaul-recruiter-man.jpeg';
+/** Alternate spelling used when the object was uploaded as default-recruiter-man.jpeg. */
+const DEFAULT_MAN_IMAGE_KEY_ALT =
+  'company/ai-interview-default-profiles/default-recruiter-man.jpeg';
+
+/**
+ * Collapse known male default-template key spellings so edit hydrate (fileName/key
+ * alternate) still compares equal to the company profile snapshot.
+ */
+export function normalizeDefaultAiProfileImageStorageKey(
+  storageKey: string | null | undefined,
+): string | null {
+  const key = storageKey?.trim() || null;
+  if (!key) {
+    return null;
+  }
+  if (key === DEFAULT_MAN_IMAGE_KEY_CANONICAL || key === DEFAULT_MAN_IMAGE_KEY_ALT) {
+    return DEFAULT_MAN_IMAGE_KEY_CANONICAL;
+  }
+  if (key.endsWith('/defaul-recruiter-man.jpeg') || key.endsWith('/default-recruiter-man.jpeg')) {
+    return DEFAULT_MAN_IMAGE_KEY_CANONICAL;
+  }
+  return key;
+}
+
 function normalizeImageValue(
   value: unknown,
 ): WizardAiInterviewProfileImageValue | null {
@@ -162,7 +189,7 @@ function normalizeImageValue(
   }
   const image = value as WizardAiInterviewProfileImageValue;
   return {
-    storageKey: image.storageKey?.trim() || null,
+    storageKey: normalizeDefaultAiProfileImageStorageKey(image.storageKey) ?? null,
     extension: image.extension?.trim() || null,
     fileName: image.fileName?.trim() || null,
     previewUrl: image.previewUrl?.trim() || null,
@@ -210,6 +237,84 @@ export function isAiInterviewPrefillFieldCustom(
   lastApplied: AiInterviewPrefillSnapshot,
 ): boolean {
   return !aiInterviewPrefillValuesEqual(fieldKey, current, lastApplied[fieldKey]);
+}
+
+/**
+ * RF D9 on gender switch (especially edit hydrate): reapply when the control still
+ * matches the last applied default OR the previous gender's company-profile default.
+ * Hydrated positions never ran a setValue for those fields, so lastApplied stays null
+ * and a plain "custom vs lastApplied" check would incorrectly skip Guillermo/Susana.
+ */
+export function shouldApplyAiInterviewPrefillOnGenderChange(
+  fieldKey: AiInterviewPrefillFieldKey,
+  current: unknown,
+  lastApplied: AiInterviewPrefillSnapshot,
+  previousGenderSnapshot: AiInterviewPrefillSnapshot | null,
+): boolean {
+  if (!isAiInterviewPrefillFieldCustom(fieldKey, current, lastApplied)) {
+    return true;
+  }
+  if (
+    previousGenderSnapshot &&
+    aiInterviewPrefillValuesEqual(fieldKey, current, previousGenderSnapshot[fieldKey])
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * After edit hydrate / initial prefill: record lastApplied for any control that still
+ * equals a company profile default (by current voice gender, else principal).
+ */
+export function seedLastAppliedFromMatchingProfile(
+  currentValues: AiInterviewPrefillSnapshot,
+  profiles: CompanyAiInterviewProfileItem[],
+  languageOptions: WizardFieldOption[],
+  preferredGender: AiInterviewProfileGender | null,
+): AiInterviewPrefillSnapshot {
+  const seeded = emptyAiInterviewPrefillSnapshot();
+  const preferred =
+    (preferredGender
+      ? findAiInterviewProfileByGender(profiles, preferredGender)
+      : null) ?? findPrincipalAiInterviewProfile(profiles);
+  const candidates: CompanyAiInterviewProfileItem[] = [];
+  if (preferred) {
+    candidates.push(preferred);
+  }
+  for (const profile of profiles) {
+    if (!candidates.some((c) => c.id === profile.id)) {
+      candidates.push(profile);
+    }
+  }
+  for (const fieldKey of AI_INTERVIEW_PREFILL_FIELD_KEYS) {
+    const current = currentValues[fieldKey];
+    if (isAiInterviewPrefillFieldEmpty(fieldKey, current)) {
+      continue;
+    }
+    for (const profile of candidates) {
+      const snapshot = snapshotFromCompanyProfile(profile, languageOptions);
+      if (!aiInterviewPrefillValuesEqual(fieldKey, current, snapshot[fieldKey])) {
+        continue;
+      }
+      switch (fieldKey) {
+        case 'aiInterviewInterviewerName':
+          seeded.aiInterviewInterviewerName = snapshot.aiInterviewInterviewerName;
+          break;
+        case 'aiInterviewLanguageId':
+          seeded.aiInterviewLanguageId = snapshot.aiInterviewLanguageId;
+          break;
+        case 'aiInterviewVoice':
+          seeded.aiInterviewVoice = snapshot.aiInterviewVoice;
+          break;
+        case 'aiInterviewProfileImage':
+          seeded.aiInterviewProfileImage = snapshot.aiInterviewProfileImage;
+          break;
+      }
+      break;
+    }
+  }
+  return seeded;
 }
 
 export function voiceOptionMatchesCode(
