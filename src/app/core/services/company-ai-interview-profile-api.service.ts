@@ -5,6 +5,7 @@ import {
   CompanyAiInterviewProfileItem,
   CompanyAiInterviewProfileListResponse,
   CreateCompanyAiInterviewProfileRequest,
+  DefaultAiInterviewImagePreview,
   ListCompanyAiInterviewProfilesRequest,
   UpdateCompanyAiInterviewProfileRequest,
 } from '../../shared/models/company-ai-interview-profile.model';
@@ -14,6 +15,13 @@ import { ApiClientService } from './api-client.service';
 export class CompanyAiInterviewProfileApiService {
   private readonly http = inject(HttpClient);
   private readonly api = inject(ApiClientService);
+
+  listDefaultImagePreviews(): Observable<DefaultAiInterviewImagePreview[]> {
+    return this.http.get<DefaultAiInterviewImagePreview[]>(
+      this.api.apiUrl('/api/v1/company-ai-interview-profiles/default-image-previews'),
+      { headers: this.api.buildHeaders() },
+    );
+  }
 
   list(
     page = 0,
