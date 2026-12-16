@@ -10,7 +10,7 @@
         [disabled]="creatingBoth || loading || bothProfilesExist"
       >
         <mat-icon>person_add</mat-icon>
-        {{ creatingBoth ? creatingBothLabel : createBothLabel }}
+        {{ headerCreateBothLabel() }}
       </button>
     </div>
   }
@@ -107,7 +107,7 @@
                     type="submit"
                     [disabled]="savingGender === card.gender || forms[card.gender].invalid"
                   >
-                    {{ savingGender === card.gender ? savingLabel : saveLabel }}
+                    {{ submitLabel(card.gender) }}
                   </button>
                 </div>
               }

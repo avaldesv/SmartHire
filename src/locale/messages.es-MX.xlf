@@ -80,17 +80,52 @@
         </context-group>
       </trans-unit>
       <trans-unit id="aiInterviewProfiles.createBoth" datatype="html">
-        <source>Crear Ambos Perfiles</source>
+        <source>Crear</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/ai-interview-profiles-i18n-labels.ts</context>
           <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.updateBoth" datatype="html">
+        <source>Actualizar</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/ai-interview-profiles-i18n-labels.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.submit.create" datatype="html">
+        <source>Crear</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/ai-interview-profiles-i18n-labels.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.submit.update" datatype="html">
+        <source>Actualizar</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/ai-interview-profiles-i18n-labels.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.submit.creating" datatype="html">
+        <source>Creando...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/ai-interview-profiles-i18n-labels.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.submit.updating" datatype="html">
+        <source>Actualizando...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/ai-interview-profiles-i18n-labels.ts</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aiInterviewProfiles.creatingBoth" datatype="html">
         <source>Creando...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/ai-interview-profiles-i18n-labels.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aiInterviewProfiles.errors.createBoth" datatype="html">

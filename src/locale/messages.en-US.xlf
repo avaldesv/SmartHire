@@ -47,8 +47,28 @@
         <target>Create profile</target>
       </trans-unit>
       <trans-unit id="aiInterviewProfiles.createBoth" datatype="html">
-        <source>Crear Ambos Perfiles</source>
-        <target>Create Both Profiles</target>
+        <source>Crear</source>
+        <target>Create</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.updateBoth" datatype="html">
+        <source>Actualizar</source>
+        <target>Update</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.submit.create" datatype="html">
+        <source>Crear</source>
+        <target>Create</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.submit.update" datatype="html">
+        <source>Actualizar</source>
+        <target>Update</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.submit.creating" datatype="html">
+        <source>Creando...</source>
+        <target>Creating...</target>
+      </trans-unit>
+      <trans-unit id="aiInterviewProfiles.submit.updating" datatype="html">
+        <source>Actualizando...</source>
+        <target>Updating...</target>
       </trans-unit>
       <trans-unit id="aiInterviewProfiles.save" datatype="html">
         <source>Guardar</source>

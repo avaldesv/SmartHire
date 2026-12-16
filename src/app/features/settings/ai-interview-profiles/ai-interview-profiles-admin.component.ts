@@ -34,10 +34,13 @@ import {
   AI_INTERVIEW_PROFILES_MISSING_PROFILE,
   AI_INTERVIEW_PROFILES_PAGE_TITLE,
   AI_INTERVIEW_PROFILES_PRINCIPAL_HINT,
-  AI_INTERVIEW_PROFILES_SAVE,
-  AI_INTERVIEW_PROFILES_SAVING,
+  AI_INTERVIEW_PROFILES_SUBMIT_CREATE,
+  AI_INTERVIEW_PROFILES_SUBMIT_CREATING,
+  AI_INTERVIEW_PROFILES_SUBMIT_UPDATE,
+  AI_INTERVIEW_PROFILES_SUBMIT_UPDATING,
   AI_INTERVIEW_PROFILES_SUCCESS_CREATE_BOTH,
   AI_INTERVIEW_PROFILES_SUCCESS_SAVED,
+  AI_INTERVIEW_PROFILES_UPDATE_BOTH,
 } from '../../../core/i18n/ai-interview-profiles-i18n-labels';
 import { AiInterviewVoiceApiService, AiInterviewVoiceItem } from '../../../core/services/ai-interview-voice-api.service';
 import { CompanyAiInterviewProfileApiService } from '../../../core/services/company-ai-interview-profile-api.service';
@@ -102,9 +105,12 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   readonly changeImageLabel = AI_INTERVIEW_PROFILES_CHANGE_IMAGE;
   readonly createButton = AI_INTERVIEW_PROFILES_CREATE_BUTTON;
   readonly createBothLabel = AI_INTERVIEW_PROFILES_CREATE_BOTH;
+  readonly updateBothLabel = AI_INTERVIEW_PROFILES_UPDATE_BOTH;
   readonly creatingBothLabel = AI_INTERVIEW_PROFILES_CREATING_BOTH;
-  readonly saveLabel = AI_INTERVIEW_PROFILES_SAVE;
-  readonly savingLabel = AI_INTERVIEW_PROFILES_SAVING;
+  readonly submitCreateLabel = AI_INTERVIEW_PROFILES_SUBMIT_CREATE;
+  readonly submitUpdateLabel = AI_INTERVIEW_PROFILES_SUBMIT_UPDATE;
+  readonly submitCreatingLabel = AI_INTERVIEW_PROFILES_SUBMIT_CREATING;
+  readonly submitUpdatingLabel = AI_INTERVIEW_PROFILES_SUBMIT_UPDATING;
   readonly missingProfile = AI_INTERVIEW_PROFILES_MISSING_PROFILE;
   readonly principalHint = AI_INTERVIEW_PROFILES_PRINCIPAL_HINT;
   readonly errorsAccess = AI_INTERVIEW_PROFILES_ERRORS_ACCESS;
@@ -153,6 +159,26 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
 
   isCreating(gender: AiInterviewProfileGender): boolean {
     return this.creatingGender === gender;
+  }
+
+  /** True when the card form is creating a new profile (not editing). */
+  isCreateMode(gender: AiInterviewProfileGender): boolean {
+    return this.isCreating(gender) || !this.profileFor(gender);
+  }
+
+  submitLabel(gender: AiInterviewProfileGender): string {
+    const saving = this.savingGender === gender;
+    if (this.isCreateMode(gender)) {
+      return saving ? this.submitCreatingLabel : this.submitCreateLabel;
+    }
+    return saving ? this.submitUpdatingLabel : this.submitUpdateLabel;
+  }
+
+  headerCreateBothLabel(): string {
+    if (this.creatingBoth) {
+      return this.creatingBothLabel;
+    }
+    return this.bothProfilesExist ? this.updateBothLabel : this.createBothLabel;
   }
 
   createBoth(): void {
