@@ -227,6 +227,20 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
     );
   }
 
+  /** Hide broken S3/signed URLs (e.g. legacy plantilla key) so the empty state shows. */
+  onPreviewImageError(gender: AiInterviewProfileGender): void {
+    const blob = this.previewUrlByGender.get(gender);
+    if (blob?.startsWith('blob:')) {
+      URL.revokeObjectURL(blob);
+    }
+    this.previewUrlByGender.delete(gender);
+    this.defaultPreviewByGender.delete(gender);
+    const profile = this.profilesByGender.get(gender);
+    if (profile?.imagePreviewUrl) {
+      this.profilesByGender.set(gender, { ...profile, imagePreviewUrl: null });
+    }
+  }
+
   startCreate(gender: AiInterviewProfileGender): void {
     if (!this.canEdit) {
       return;

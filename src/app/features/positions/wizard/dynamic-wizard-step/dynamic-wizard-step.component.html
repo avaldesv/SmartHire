@@ -159,7 +159,12 @@
               <mat-spinner diameter="28"></mat-spinner>
             } @else {
               @if (aiProfileImagePreviewUrl(preselectionAiBlock!.image.fieldKey); as previewUrl) {
-                <img class="ai-profile-image-field__photo-img" [src]="previewUrl" alt="" />
+                <img
+                  class="ai-profile-image-field__photo-img"
+                  [src]="previewUrl"
+                  alt=""
+                  (error)="onAiProfileImagePreviewError(preselectionAiBlock!.image.fieldKey)"
+                />
               } @else {
                 <span class="preselection-ai-block__photo-empty" aria-hidden="true">
                   <mat-icon>person</mat-icon>
@@ -387,7 +392,12 @@
             <mat-spinner diameter="28"></mat-spinner>
           } @else {
             @if (aiProfileImagePreviewUrl(field.fieldKey); as previewUrl) {
-              <img class="ai-profile-image-field__photo-img" [src]="previewUrl" alt="" />
+              <img
+                class="ai-profile-image-field__photo-img"
+                [src]="previewUrl"
+                alt=""
+                (error)="onAiProfileImagePreviewError(field.fieldKey)"
+              />
             }
           }
         </div>
