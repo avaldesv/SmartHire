@@ -40,13 +40,29 @@
           } @else {
             <form class="profile-form" [formGroup]="forms[card.gender]" (ngSubmit)="save(card.gender)">
               <div class="image-row">
-                <div class="image-preview" [class.image-preview--empty]="!previewUrl(card.gender)">
-                  @if (previewUrl(card.gender)) {
-                    <img
-                      [src]="previewUrl(card.gender)!"
-                      [alt]="card.title"
-                      (error)="onPreviewImageError(card.gender)"
-                    />
+                <div
+                  class="image-preview"
+                  [class.image-preview--empty]="!previewUrl(card.gender)"
+                  [class.image-preview--loading]="
+                    !!previewUrl(card.gender) &&
+                    (!isPreviewImageReady(card.gender) || isPreviewRefreshing(card.gender))
+                  "
+                >
+                  @if (previewUrl(card.gender); as url) {
+                    @if (isPreviewRefreshing(card.gender) && !url.startsWith('blob:')) {
+                      <mat-spinner diameter="28" />
+                    } @else {
+                      <img
+                        [src]="url"
+                        [alt]="card.title"
+                        [class.image-preview__img--ready]="isPreviewImageReady(card.gender)"
+                        (load)="onPreviewImageLoad(card.gender)"
+                        (error)="onPreviewImageError(card.gender)"
+                      />
+                      @if (!isPreviewImageReady(card.gender)) {
+                        <mat-spinner class="image-preview__spinner" diameter="28" />
+                      }
+                    }
                   } @else {
                     <mat-icon>person</mat-icon>
                   }
