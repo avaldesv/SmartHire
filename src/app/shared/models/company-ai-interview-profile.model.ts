@@ -40,3 +40,10 @@ export interface UpdateCompanyAiInterviewProfileRequest {
   principalProfile: boolean;
   isActive?: boolean | null;
 }
+
+export interface DefaultAiInterviewImagePreview {
+  gender: AiInterviewProfileGender;
+  imageStorageKey: string;
+  imageFileName: string;
+  imagePreviewUrl: string | null;
+}

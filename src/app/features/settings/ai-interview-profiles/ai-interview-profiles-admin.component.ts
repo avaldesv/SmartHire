@@ -9,7 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { finalize, forkJoin, of, switchMap } from 'rxjs';
+import { catchError, finalize, forkJoin, of, switchMap } from 'rxjs';
 import { AppPermissions } from '../../../core/auth/app-permissions';
 import { FeedbackDialogService } from '../../../core/feedback/feedback-dialog.service';
 import {
@@ -125,6 +125,8 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   private allVoices: AiInterviewVoiceItem[] = [];
   private pendingImageByGender = new Map<AiInterviewProfileGender, File>();
   private previewUrlByGender = new Map<AiInterviewProfileGender, string>();
+  /** Shared S3 plantilla preview (signed/public) per gender — used before create and as fallback. */
+  private defaultPreviewByGender = new Map<AiInterviewProfileGender, string>();
 
   readonly forms = {
     MALE: this.buildProfileForm(),
@@ -164,7 +166,12 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   }
 
   previewUrl(gender: AiInterviewProfileGender): string | null {
-    return this.previewUrlByGender.get(gender) ?? this.profilesByGender.get(gender)?.imagePreviewUrl ?? null;
+    return (
+      this.previewUrlByGender.get(gender) ??
+      this.profilesByGender.get(gender)?.imagePreviewUrl ??
+      this.defaultPreviewByGender.get(gender) ??
+      null
+    );
   }
 
   startCreate(gender: AiInterviewProfileGender): void {
@@ -304,6 +311,7 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
           return forkJoin({
             profiles: this.profileApi.list(0, 10),
             voices: this.voiceApi.list(0, 500),
+            defaults: this.profileApi.listDefaultImagePreviews().pipe(catchError(() => of([]))),
           });
         }),
         takeUntilDestroyed(this.destroyRef),
@@ -314,6 +322,7 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
             return;
           }
           this.allVoices = result.voices;
+          this.applyDefaultPreviews(result.defaults);
           this.applyProfiles(result.profiles.items);
           this.loading = false;
         },
@@ -333,6 +342,18 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
         error: (err) =>
           this.feedback.showApiError(err, { fallbackMessage: AI_INTERVIEW_PROFILES_ERRORS_LIST }),
       });
+  }
+
+  private applyDefaultPreviews(
+    items: { gender: AiInterviewProfileGender; imagePreviewUrl: string | null }[],
+  ): void {
+    this.defaultPreviewByGender.clear();
+    for (const item of items ?? []) {
+      const url = item.imagePreviewUrl?.trim();
+      if (url) {
+        this.defaultPreviewByGender.set(item.gender, url);
+      }
+    }
   }
 
   private applyProfiles(items: CompanyAiInterviewProfileItem[]): void {
