@@ -174,7 +174,8 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
       )
       .subscribe({
         next: (items) => {
-          this.applyProfiles(items);
+          this.creatingGender = null;
+          this.applyProfiles(items ?? []);
           this.feedback.showSuccess(AI_INTERVIEW_PROFILES_SUCCESS_CREATE_BOTH);
         },
         error: (err) => {
