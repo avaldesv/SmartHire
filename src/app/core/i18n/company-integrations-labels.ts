@@ -33,12 +33,10 @@ export const COMPANY_EXAM_MODALITY_FIELD_OWNER_ID = $localize`:@@company.examMod
 export const COMPANY_EXAM_MODALITY_FIELD_MODEL = $localize`:@@company.examModality.model:Modelo`;
 export const COMPANY_EXAM_MODALITY_FIELD_SHOW_TRANSCRIPTION = $localize`:@@company.examModality.showTranscription:Mostrar transcripción`;
 export const COMPANY_EXAM_MODALITY_FIELD_INSTRUCTIONS = $localize`:@@company.examModality.instructionsTemplate:Plantilla de instrucciones`;
-export const COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_FEMALE = $localize`:@@company.examModality.interviewerNameFemale:Nombre entrevistador (mujer)`;
-export const COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_MALE = $localize`:@@company.examModality.interviewerNameMale:Nombre entrevistador (hombre)`;
 export const COMPANY_EXAM_MODALITY_VARIABLES_LABEL = $localize`:@@company.examModality.variablesLabel:Variables disponibles`;
 export const COMPANY_EXAM_MODALITY_VARIABLES_HINT = $localize`:@@company.examModality.variablesHint:Haz clic en una variable para insertarla (sustituye la selección, posición del cursor; por defecto al final)`;
 export const COMPANY_EXAM_MODALITY_INSERT_VARIABLE = $localize`:@@company.examModality.insertVariable:Insertar variable`;
-export const COMPANY_EXAM_MODALITY_INSTRUCTIONS_HINT = $localize`:@@company.examModality.instructionsHint:{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre según la voz. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.`;
+export const COMPANY_EXAM_MODALITY_INSTRUCTIONS_HINT = $localize`:@@company.examModality.instructionsHint:{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre del entrevistador en la requisición. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.`;
 export const COMPANY_EXAM_MODALITY_SECRET_HINT = $localize`:@@company.examModality.secretHint:Dejar vacío para conservar el valor actual`;
 export const COMPANY_EXAM_MODALITY_FOOTNOTE = $localize`:@@company.examModality.footnote:Habilite modalidades y configure credenciales externas cuando aplique (p. ej. entrevista con IA).`;
 export const COMPANY_COL_SERVICE = $localize`:@@catalogs.company.col.service:Servicio`;

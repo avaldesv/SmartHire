@@ -25,8 +25,25 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { debounceTime, distinctUntilChanged, filter, Subject, takeUntil } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, Subject, take, takeUntil } from 'rxjs';
 import { WizardFieldCatalogService } from '../../../../core/services/wizard-field-catalog.service';
+import { CompanyAiInterviewProfileApiService } from '../../../../core/services/company-ai-interview-profile-api.service';
+import { EXAM_MODALITY_CODE_AI_INTERVIEW } from '../../../../core/services/exam-modality-api.service';
+import {
+  AiInterviewProfileGender,
+  CompanyAiInterviewProfileItem,
+} from '../../../../shared/models/company-ai-interview-profile.model';
+import {
+  AiInterviewPrefillSnapshot,
+  emptyAiInterviewPrefillSnapshot,
+  findAiInterviewProfileByGender,
+  findPrincipalAiInterviewProfile,
+  isAiInterviewPrefillFieldCustom,
+  isAiInterviewPrefillFieldEmpty,
+  normalizeAiInterviewVoiceGender,
+  snapshotFromCompanyProfile,
+  voiceOptionMatchesCode,
+} from '../ai-interview-profile-prefill.util';
 import {
   ResolvedRequisitionFormConfig,
   ResolvedRequisitionFormField,
@@ -56,7 +73,6 @@ import {
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPLOAD,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE,
-  REQUISITION_WIZARD_AI_PROFILE_NAME,
   REQUISITION_WIZARD_AI_VOICE_SELECT_LANGUAGE_FIRST,
   REQUISITION_WIZARD_FIELD_REQUIRED,
 } from '../../../../core/i18n/requisition-wizard-labels';
@@ -127,6 +143,7 @@ const AI_PROFILE_IMAGE_ALLOWED_TYPES = new Set([
 })
 export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy {
   private readonly catalogService = inject(WizardFieldCatalogService);
+  private readonly companyAiProfileApi = inject(CompanyAiInterviewProfileApiService);
   private readonly dynamicWizardService = inject(DynamicRequisitionWizardService);
   private readonly fb = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
@@ -148,11 +165,8 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
   readonly aiProfileImageFallbackLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME;
   readonly aiProfileImageTooltipUpload = REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPLOAD;
   readonly aiProfileImageTooltipUpdate = REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE;
-  readonly aiProfileNameLabel = REQUISITION_WIZARD_AI_PROFILE_NAME;
   readonly aiVoiceSelectLanguageFirstLabel = REQUISITION_WIZARD_AI_VOICE_SELECT_LANGUAGE_FIRST;
   readonly fieldRequiredLabel = REQUISITION_WIZARD_FIELD_REQUIRED;
-  /** UI-only — not persisted until DB/API exist. */
-  readonly aiProfileNameControl = new FormControl<string>('', { nonNullable: true });
 
   @Input({ required: true }) step!: ResolvedRequisitionFormStep;
   @Input({ required: true }) stepForm!: FormGroup;
@@ -192,6 +206,15 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
   private geographySetup = false;
   private readonly catalogFillStop$ = new Subject<void>();
   private readonly aiInterviewVoiceStop$ = new Subject<void>();
+  private readonly aiProfilePrefillStop$ = new Subject<void>();
+  private companyAiInterviewProfiles: CompanyAiInterviewProfileItem[] = [];
+  private companyAiProfilesLoading = false;
+  private lastAppliedAiDefaults: AiInterviewPrefillSnapshot = emptyAiInterviewPrefillSnapshot();
+  private applyingAiProfileDefaults = false;
+  private principalAiPrefillDone = false;
+  private lastSelectedVoiceGender: AiInterviewProfileGender | null = null;
+  private pendingProfileVoiceCode: string | null = null;
+  private pendingProfileVoiceMode: 'initial' | 'gender' | null = null;
   imageUploadBusyByField: Partial<Record<string, boolean>> = {};
   imageUploadErrorByField: Partial<Record<string, string | null>> = {};
   private pendingAiImageFiles: Partial<Record<string, File>> = {};
@@ -233,6 +256,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
       }
       this.catalogFillStop$.next();
       this.setupCatalogFill();
+      this.setupAiInterviewProfilePrefill();
     }
     if (changes['countryId'] && !changes['countryId'].firstChange) {
       this.loadFieldOptions();
@@ -554,6 +578,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
       'examModalityId',
       'questionnaire',
       'aiInterviewProfileImage',
+      'aiInterviewInterviewerName',
       'aiInterviewRole',
       'aiInterviewLanguageId',
       'aiInterviewVoice',
@@ -649,6 +674,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
       });
     }
     this.setupAiInterviewVoiceOptions();
+    this.setupAiInterviewProfilePrefill();
     if (this.step.fields.some((f) => f.uiType === 'document-grid')) {
       this.loadingByField['__documents__'] = true;
       this.catalogService.loadOptions('document-types', { countryId: this.countryId }).subscribe({
@@ -740,6 +766,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
             if (!stillValid) {
               voiceCtrl?.setValue(null);
             }
+            this.tryApplyPendingProfileVoiceFromPrefill();
           },
           error: () => {
             this.optionsByField['aiInterviewVoice'] = [];
@@ -777,6 +804,285 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
           this.loadingByField['aiInterviewVoice'] = false;
         },
       });
+  }
+
+  private setupAiInterviewProfilePrefill(): void {
+    if (this.step?.stepKey !== 'preselection' || !this.stepForm) {
+      return;
+    }
+    this.aiProfilePrefillStop$.next();
+
+    const examModalityCtrl = this.stepForm.get('examModalityId');
+    examModalityCtrl?.valueChanges
+      .pipe(
+        distinctUntilChanged(),
+        takeUntil(this.aiProfilePrefillStop$),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        if (!this.isAiInterviewModalitySelected()) {
+          this.principalAiPrefillDone = false;
+          this.lastSelectedVoiceGender = null;
+          this.pendingProfileVoiceCode = null;
+          this.pendingProfileVoiceMode = null;
+          return;
+        }
+        this.ensurePrincipalAiProfilePrefill();
+      });
+
+    this.rootForm.valueChanges
+      .pipe(
+        debounceTime(0),
+        takeUntil(this.aiProfilePrefillStop$),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        if (this.isAiInterviewModalitySelected()) {
+          this.ensurePrincipalAiProfilePrefill();
+        }
+      });
+
+    const voiceCtrl = this.stepForm.get('aiInterviewVoice');
+    voiceCtrl?.valueChanges
+      .pipe(
+        distinctUntilChanged(),
+        takeUntil(this.aiProfilePrefillStop$),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((voiceValue) => {
+        if (this.applyingAiProfileDefaults) {
+          return;
+        }
+        this.onAiInterviewVoiceChangedByUser(voiceValue);
+      });
+
+    if (this.isAiInterviewModalitySelected()) {
+      this.ensurePrincipalAiProfilePrefill();
+    }
+  }
+
+  private isAiInterviewModalitySelected(): boolean {
+    const raw = this.stepForm?.get('examModalityId')?.value;
+    if (raw == null || raw === '') {
+      return false;
+    }
+    const modalityId = typeof raw === 'number' ? raw : Number(raw);
+    if (!Number.isFinite(modalityId)) {
+      return false;
+    }
+    const code = this.buildModalityCodeById().get(modalityId);
+    return code === EXAM_MODALITY_CODE_AI_INTERVIEW;
+  }
+
+  private loadCompanyAiInterviewProfiles(onLoaded?: () => void): void {
+    if (this.companyAiProfilesLoading) {
+      return;
+    }
+    if (this.companyAiInterviewProfiles.length > 0) {
+      onLoaded?.();
+      return;
+    }
+    this.companyAiProfilesLoading = true;
+    this.companyAiProfileApi
+      .list(0, 10, { isActive: true })
+      .pipe(takeUntil(this.aiProfilePrefillStop$), takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: ({ items }) => {
+          this.companyAiInterviewProfiles = items;
+          this.companyAiProfilesLoading = false;
+          onLoaded?.();
+          this.ensurePrincipalAiProfilePrefill();
+        },
+        error: () => {
+          this.companyAiInterviewProfiles = [];
+          this.companyAiProfilesLoading = false;
+        },
+      });
+  }
+
+  private ensurePrincipalAiProfilePrefill(): void {
+    if (!this.isAiInterviewModalitySelected() || this.principalAiPrefillDone) {
+      return;
+    }
+    if (!this.preselectionAiBlock) {
+      return;
+    }
+    const run = (): void => {
+      const principal = findPrincipalAiInterviewProfile(this.companyAiInterviewProfiles);
+      this.principalAiPrefillDone = true;
+      if (principal) {
+        this.applyCompanyAiProfileDefaults(principal, 'initial');
+      }
+    };
+    if (this.companyAiInterviewProfiles.length === 0) {
+      this.loadCompanyAiInterviewProfiles(() => this.withAiInterviewLanguageOptions(run));
+      return;
+    }
+    this.withAiInterviewLanguageOptions(run);
+  }
+
+  private withAiInterviewLanguageOptions(run: () => void): void {
+    const existing = this.optionsByField['aiInterviewLanguageId'];
+    if (existing?.length) {
+      run();
+      return;
+    }
+    this.catalogService
+      .loadOptions('languages', {})
+      .pipe(take(1), takeUntil(this.aiProfilePrefillStop$), takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (opts) => {
+          this.optionsByField['aiInterviewLanguageId'] = opts;
+          run();
+        },
+        error: () => run(),
+      });
+  }
+
+  private onAiInterviewVoiceChangedByUser(voiceValue: unknown): void {
+    if (!this.isAiInterviewModalitySelected()) {
+      return;
+    }
+    const voiceCode =
+      voiceValue == null || voiceValue === '' ? null : String(voiceValue).trim() || null;
+    const voiceOptions = this.optionsByField['aiInterviewVoice'] ?? [];
+    const option = voiceOptionMatchesCode(voiceOptions, voiceCode);
+    const gender = normalizeAiInterviewVoiceGender(option?.gender);
+    if (!gender) {
+      return;
+    }
+    const previousGender = this.lastSelectedVoiceGender;
+    this.lastSelectedVoiceGender = gender;
+    if (previousGender == null || previousGender === gender) {
+      return;
+    }
+    if (this.companyAiInterviewProfiles.length === 0) {
+      this.loadCompanyAiInterviewProfiles(() => this.applyGenderProfileOnVoiceChange(gender));
+      return;
+    }
+    this.applyGenderProfileOnVoiceChange(gender);
+  }
+
+  private applyGenderProfileOnVoiceChange(gender: AiInterviewProfileGender): void {
+    const profile = findAiInterviewProfileByGender(this.companyAiInterviewProfiles, gender);
+    if (!profile) {
+      return;
+    }
+    this.withAiInterviewLanguageOptions(() => this.applyCompanyAiProfileDefaults(profile, 'gender'));
+  }
+
+  private applyCompanyAiProfileDefaults(
+    profile: CompanyAiInterviewProfileItem,
+    mode: 'initial' | 'gender',
+  ): void {
+    const languageOptions = this.optionsByField['aiInterviewLanguageId'] ?? [];
+    const snapshot = snapshotFromCompanyProfile(profile, languageOptions);
+    this.applyingAiProfileDefaults = true;
+    let languageChanged = false;
+    try {
+      const interviewerCtrl = this.stepForm.get('aiInterviewInterviewerName');
+      if (interviewerCtrl && snapshot.aiInterviewInterviewerName) {
+        const shouldApply =
+          mode === 'initial'
+            ? isAiInterviewPrefillFieldEmpty('aiInterviewInterviewerName', interviewerCtrl.value)
+            : !isAiInterviewPrefillFieldCustom(
+                'aiInterviewInterviewerName',
+                interviewerCtrl.value,
+                this.lastAppliedAiDefaults,
+              );
+        if (shouldApply) {
+          interviewerCtrl.setValue(snapshot.aiInterviewInterviewerName, { emitEvent: false });
+          this.lastAppliedAiDefaults.aiInterviewInterviewerName = snapshot.aiInterviewInterviewerName;
+        }
+      }
+
+      const imageFieldKey = 'aiInterviewProfileImage';
+      const imageCtrl = this.stepForm.get(imageFieldKey);
+      if (imageCtrl && snapshot.aiInterviewProfileImage) {
+        const shouldApplyImage =
+          mode === 'initial'
+            ? isAiInterviewPrefillFieldEmpty(imageFieldKey, imageCtrl.value)
+            : !isAiInterviewPrefillFieldCustom(
+                'aiInterviewProfileImage',
+                imageCtrl.value,
+                this.lastAppliedAiDefaults,
+              );
+        if (shouldApplyImage) {
+          this.revokePendingAiImageBlob(imageFieldKey);
+          delete this.pendingAiImageFiles[imageFieldKey];
+          imageCtrl.setValue(snapshot.aiInterviewProfileImage, { emitEvent: false });
+          this.lastAppliedAiDefaults.aiInterviewProfileImage = snapshot.aiInterviewProfileImage;
+        }
+      }
+
+      const languageCtrl = this.stepForm.get('aiInterviewLanguageId');
+      if (languageCtrl && snapshot.aiInterviewLanguageId != null) {
+        const shouldApplyLanguage =
+          mode === 'initial'
+            ? isAiInterviewPrefillFieldEmpty('aiInterviewLanguageId', languageCtrl.value)
+            : !isAiInterviewPrefillFieldCustom(
+                'aiInterviewLanguageId',
+                languageCtrl.value,
+                this.lastAppliedAiDefaults,
+              );
+        if (shouldApplyLanguage) {
+          const previousLanguage = languageCtrl.value;
+          languageCtrl.setValue(snapshot.aiInterviewLanguageId, { emitEvent: true });
+          languageChanged = previousLanguage !== snapshot.aiInterviewLanguageId;
+          this.lastAppliedAiDefaults.aiInterviewLanguageId = snapshot.aiInterviewLanguageId;
+        }
+      }
+
+      if (snapshot.aiInterviewVoice) {
+        if (languageChanged) {
+          this.pendingProfileVoiceCode = snapshot.aiInterviewVoice;
+          this.pendingProfileVoiceMode = mode;
+        } else {
+          this.setAiInterviewVoiceFromProfile(snapshot.aiInterviewVoice, mode);
+        }
+      }
+
+      this.lastSelectedVoiceGender = profile.gender;
+    } finally {
+      this.applyingAiProfileDefaults = false;
+    }
+  }
+
+  private setAiInterviewVoiceFromProfile(
+    voiceCode: string,
+    mode: 'initial' | 'gender',
+  ): void {
+    const voiceCtrl = this.stepForm.get('aiInterviewVoice');
+    if (!voiceCtrl || !voiceCode.trim()) {
+      return;
+    }
+    const shouldApply =
+      mode === 'initial'
+        ? isAiInterviewPrefillFieldEmpty('aiInterviewVoice', voiceCtrl.value)
+        : !isAiInterviewPrefillFieldCustom(
+            'aiInterviewVoice',
+            voiceCtrl.value,
+            this.lastAppliedAiDefaults,
+          );
+    if (!shouldApply) {
+      return;
+    }
+    const options = this.optionsByField['aiInterviewVoice'] ?? [];
+    const match = voiceOptionMatchesCode(options, voiceCode);
+    const resolved = match?.code?.trim() || voiceCode.trim();
+    voiceCtrl.setValue(resolved, { emitEvent: false });
+    this.lastAppliedAiDefaults.aiInterviewVoice = resolved;
+  }
+
+  private tryApplyPendingProfileVoiceFromPrefill(): void {
+    if (!this.pendingProfileVoiceCode || this.applyingAiProfileDefaults) {
+      return;
+    }
+    const voiceCode = this.pendingProfileVoiceCode;
+    const mode = this.pendingProfileVoiceMode ?? 'initial';
+    this.pendingProfileVoiceCode = null;
+    this.pendingProfileVoiceMode = null;
+    this.setAiInterviewVoiceFromProfile(voiceCode, mode);
   }
 
   private loadExamOptions(): void {
@@ -948,14 +1254,16 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
 
   private static readonly PRESELECTION_AI_BLOCK_KEYS = [
     'aiInterviewProfileImage',
+    'aiInterviewInterviewerName',
     'aiInterviewRole',
     'aiInterviewLanguageId',
     'aiInterviewVoice',
   ] as const;
 
-  /** Image left (rowspan 3) + role / language / voice on the right. */
+  /** Image left + interviewer name / role / language / voice on the right. */
   get preselectionAiBlock(): {
     image: ResolvedRequisitionFormField;
+    interviewerName: ResolvedRequisitionFormField;
     role: ResolvedRequisitionFormField;
     language: ResolvedRequisitionFormField;
     voice: ResolvedRequisitionFormField;
@@ -965,13 +1273,14 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
     }
     const byKey = new Map(this.visibleFields.map((f) => [f.fieldKey, f]));
     const image = byKey.get('aiInterviewProfileImage');
+    const interviewerName = byKey.get('aiInterviewInterviewerName');
     const role = byKey.get('aiInterviewRole');
     const language = byKey.get('aiInterviewLanguageId');
     const voice = byKey.get('aiInterviewVoice');
-    if (!image || !role || !language || !voice) {
+    if (!image || !interviewerName || !role || !language || !voice) {
       return null;
     }
-    return { image, role, language, voice };
+    return { image, interviewerName, role, language, voice };
   }
 
   isPreselectionAiBlockStart(field: ResolvedRequisitionFormField): boolean {

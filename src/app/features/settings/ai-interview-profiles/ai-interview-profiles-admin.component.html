@@ -1,0 +1,109 @@
+<div class="sh-list-page-header">
+  <h3>{{ pageTitle }}</h3>
+</div>
+
+<p class="intro">{{ intro }}</p>
+
+@if (loading) {
+  <div class="loading-wrap"><mat-spinner diameter="36" /></div>
+} @else if (accessDenied) {
+  <div class="sh-card access-denied">
+    <p>{{ errorsAccess }}</p>
+  </div>
+} @else {
+  <div class="profiles-grid">
+    @for (card of genderCards; track card.gender) {
+      <mat-card class="profile-card sh-card">
+        <mat-card-header>
+          <mat-card-title>{{ card.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (!profileFor(card.gender) && !isCreating(card.gender)) {
+            <p class="missing">{{ missingProfile }}</p>
+            @if (canEdit) {
+              <button mat-stroked-button type="button" (click)="startCreate(card.gender)">
+                <mat-icon>add</mat-icon> {{ createButton }}
+              </button>
+            }
+          } @else {
+            <form class="profile-form" [formGroup]="forms[card.gender]" (ngSubmit)="save(card.gender)">
+              <div class="image-row">
+                <div class="image-preview" [class.image-preview--empty]="!previewUrl(card.gender)">
+                  @if (previewUrl(card.gender)) {
+                    <img [src]="previewUrl(card.gender)!" [alt]="fieldImage" />
+                  } @else {
+                    <mat-icon>person</mat-icon>
+                  }
+                </div>
+                @if (canEdit) {
+                  <div class="image-actions">
+                    <input
+                      #imageInput
+                      type="file"
+                      accept="image/*"
+                      class="file-input"
+                      (change)="onImageSelected(card.gender, $event)"
+                    />
+                    <button mat-stroked-button type="button" (click)="imageInput.click()">
+                      <mat-icon>photo_camera</mat-icon>
+                      {{ previewUrl(card.gender) ? changeImageLabel : chooseImageLabel }}
+                    </button>
+                    <span class="image-label">{{ fieldImage }}</span>
+                  </div>
+                }
+              </div>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ fieldInterviewerName }}</mat-label>
+                <input matInput formControlName="interviewerName" autocomplete="off" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ fieldLanguage }}</mat-label>
+                <mat-select formControlName="languageCode">
+                  @for (lang of languageOptions; track lang.code) {
+                    <mat-option [value]="lang.code">{{ lang.label }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ fieldVoice }}</mat-label>
+                <mat-select formControlName="voiceCode">
+                  @for (voice of voicesFor(card.gender); track voice.code) {
+                    <mat-option [value]="voice.code">{{ voice.name }} ({{ voice.code }})</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-slide-toggle formControlName="principalProfile" class="principal-toggle">
+                {{ fieldPrincipal }}
+              </mat-slide-toggle>
+              <p class="hint">{{ principalHint }}</p>
+
+              @if (profileFor(card.gender) && !isCreating(card.gender)) {
+                <mat-slide-toggle formControlName="isActive">{{ fieldActive }}</mat-slide-toggle>
+              }
+
+              @if (canEdit) {
+                <div class="form-actions">
+                  @if (isCreating(card.gender)) {
+                    <button mat-button type="button" (click)="cancelCreate(card.gender)">{{ cancelLabel }}</button>
+                  }
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    type="submit"
+                    [disabled]="savingGender === card.gender || forms[card.gender].invalid"
+                  >
+                    {{ savingGender === card.gender ? savingLabel : saveLabel }}
+                  </button>
+                </div>
+              }
+            </form>
+          }
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+}

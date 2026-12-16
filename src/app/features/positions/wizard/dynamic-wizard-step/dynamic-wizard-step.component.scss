@@ -58,7 +58,7 @@
 /*
  * Image subgrid (must beat .ai-profile-image-field { display:flex }):
  * col1 rowspan 2 = preview | col2 r1 filename | r2 camera
- * height follows Rol+Idioma (rows 1–2); Voz stays alone on the left
+ * height follows Nombre+Rol (rows 1–2); Voz under photo on row 3
  */
 .preselection-ai-block__photo.ai-profile-image-field {
   position: relative;

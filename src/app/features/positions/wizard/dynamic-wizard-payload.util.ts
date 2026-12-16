@@ -366,6 +366,7 @@ export function buildDynamicCreatePayload(
 
 const STANDALONE_QUESTIONNAIRE_FORM_KEYS = [
   'examModalityId',
+  'aiInterviewInterviewerName',
   'aiInterviewRole',
   'aiInterviewDescription',
   'aiInterviewVoice',
@@ -392,7 +393,12 @@ function mergeStandaloneQuestionnaireFields(
     delete payload['examModalityId'];
   }
 
-  for (const key of ['aiInterviewRole', 'aiInterviewDescription', 'aiInterviewVoice'] as const) {
+  for (const key of [
+    'aiInterviewInterviewerName',
+    'aiInterviewRole',
+    'aiInterviewDescription',
+    'aiInterviewVoice',
+  ] as const) {
     if (Object.prototype.hasOwnProperty.call(formValues, key)) {
       const raw = formValues[key];
       merged[key] = raw === '' || raw == null ? null : String(raw);
@@ -431,6 +437,7 @@ function questionnaireHasPayload(item: PositionQuestionnaireItem): boolean {
     item.examId != null ||
     item.questionnaireId != null ||
     item.examModalityId != null ||
+    !!item.aiInterviewInterviewerName?.trim() ||
     !!item.aiInterviewRole?.trim() ||
     !!item.aiInterviewDescription?.trim() ||
     !!item.aiInterviewVoice?.trim() ||
@@ -508,6 +515,7 @@ function assignPayloadField(
           evaluationType: q.evaluationType ?? existing?.evaluationType ?? null,
           acceptancePercentage: q.acceptancePercentage ?? existing?.acceptancePercentage ?? null,
           examModalityId: q.examModalityId ?? existing?.examModalityId ?? null,
+          aiInterviewInterviewerName: existing?.aiInterviewInterviewerName ?? null,
           aiInterviewRole: existing?.aiInterviewRole ?? null,
           aiInterviewDescription: existing?.aiInterviewDescription ?? null,
           aiInterviewVoice: existing?.aiInterviewVoice ?? null,
@@ -707,6 +715,9 @@ function resolveHydratedValue(
     default: {
       if (field.fieldKey === 'examModalityId') {
         return position.questionnaire?.examModalityId ?? null;
+      }
+      if (field.fieldKey === 'aiInterviewInterviewerName') {
+        return position.questionnaire?.aiInterviewInterviewerName ?? '';
       }
       if (field.fieldKey === 'aiInterviewRole') {
         return position.questionnaire?.aiInterviewRole ?? '';

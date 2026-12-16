@@ -89,10 +89,17 @@
       <!-- rendered inside general-requirements-block -->
     } @else if (isPreselectionAiBlockStart(field)) {
       <div class="preselection-ai-block span-2">
-        <mat-form-field class="preselection-ai-block__name" appearance="outline" subscriptSizing="dynamic">
-          <mat-label>{{ aiProfileNameLabel }}</mat-label>
-          <input matInput [formControl]="aiProfileNameControl" autocomplete="off" />
-        </mat-form-field>
+        <div class="preselection-ai-block__name">
+          <sh-dynamic-wizard-field
+            [attr.data-wizard-field]="preselectionAiBlock!.interviewerName.fieldKey"
+            [field]="preselectionAiBlock!.interviewerName"
+            [control]="fieldControl(preselectionAiBlock!.interviewerName.fieldKey)"
+            [options]="optionsByField[preselectionAiBlock!.interviewerName.fieldKey] ?? []"
+            [loadingOptions]="loadingByField[preselectionAiBlock!.interviewerName.fieldKey] ?? false"
+            [disabled]="isReadOnly(preselectionAiBlock!.interviewerName)"
+            [required]="isRequired(preselectionAiBlock!.interviewerName)"
+          />
+        </div>
         <div class="preselection-ai-block__role">
           <sh-dynamic-wizard-field
             [attr.data-wizard-field]="preselectionAiBlock!.role.fieldKey"
