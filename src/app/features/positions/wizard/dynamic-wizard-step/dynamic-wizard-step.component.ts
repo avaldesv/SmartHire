@@ -41,6 +41,8 @@ import {
   isAiInterviewPrefillFieldCustom,
   isAiInterviewPrefillFieldEmpty,
   normalizeAiInterviewVoiceGender,
+  seedLastAppliedFromMatchingProfile,
+  shouldApplyAiInterviewPrefillOnGenderChange,
   snapshotFromCompanyProfile,
   voiceOptionMatchesCode,
 } from '../ai-interview-profile-prefill.util';
@@ -944,6 +946,8 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
         // mode 'initial' only fills empty controls — safe after edit hydrate
         this.applyCompanyAiProfileDefaults(principal, 'initial');
       }
+      this.syncLastSelectedVoiceGenderFromControl();
+      this.seedLastAppliedAiDefaultsFromForm();
       this.principalAiPrefillDone = true;
     };
     if (this.companyAiInterviewProfiles.length === 0) {
@@ -951,6 +955,58 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
       return;
     }
     this.withAiInterviewLanguageOptions(run);
+  }
+
+  /** Prefer the gender of the voice currently selected in the form (edit hydrate). */
+  private syncLastSelectedVoiceGenderFromControl(): void {
+    const voiceCtrl = this.stepForm?.get('aiInterviewVoice');
+    const voiceCode =
+      voiceCtrl?.value == null || voiceCtrl.value === ''
+        ? null
+        : String(voiceCtrl.value).trim() || null;
+    const option = voiceOptionMatchesCode(this.optionsByField['aiInterviewVoice'] ?? [], voiceCode);
+    const gender = normalizeAiInterviewVoiceGender(option?.gender);
+    if (gender) {
+      this.lastSelectedVoiceGender = gender;
+    }
+  }
+
+  /**
+   * Edit hydrate: name/image already filled from BD never went through setValue of
+   * prefill, so lastApplied stayed empty and gender switch treated them as custom.
+   * Seed lastApplied when current values still match a company profile default.
+   */
+  private seedLastAppliedAiDefaultsFromForm(): void {
+    if (!this.stepForm || this.companyAiInterviewProfiles.length === 0) {
+      return;
+    }
+    const languageOptions = this.optionsByField['aiInterviewLanguageId'] ?? [];
+    const current: AiInterviewPrefillSnapshot = {
+      aiInterviewInterviewerName:
+        (this.stepForm.get('aiInterviewInterviewerName')?.value as string | null) ?? null,
+      aiInterviewLanguageId:
+        (this.stepForm.get('aiInterviewLanguageId')?.value as number | null) ?? null,
+      aiInterviewVoice: (this.stepForm.get('aiInterviewVoice')?.value as string | null) ?? null,
+      aiInterviewProfileImage:
+        (this.stepForm.get('aiInterviewProfileImage')?.value as
+          | WizardAiInterviewProfileImageValue
+          | null) ?? null,
+    };
+    const seeded = seedLastAppliedFromMatchingProfile(
+      current,
+      this.companyAiInterviewProfiles,
+      languageOptions,
+      this.lastSelectedVoiceGender,
+    );
+    this.lastAppliedAiDefaults = {
+      aiInterviewInterviewerName:
+        seeded.aiInterviewInterviewerName ?? this.lastAppliedAiDefaults.aiInterviewInterviewerName,
+      aiInterviewLanguageId:
+        seeded.aiInterviewLanguageId ?? this.lastAppliedAiDefaults.aiInterviewLanguageId,
+      aiInterviewVoice: seeded.aiInterviewVoice ?? this.lastAppliedAiDefaults.aiInterviewVoice,
+      aiInterviewProfileImage:
+        seeded.aiInterviewProfileImage ?? this.lastAppliedAiDefaults.aiInterviewProfileImage,
+    };
   }
 
   private withAiInterviewLanguageOptions(run: () => void): void {
@@ -989,26 +1045,41 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
       return;
     }
     if (this.companyAiInterviewProfiles.length === 0) {
-      this.loadCompanyAiInterviewProfiles(() => this.applyGenderProfileOnVoiceChange(gender));
+      this.loadCompanyAiInterviewProfiles(() =>
+        this.applyGenderProfileOnVoiceChange(gender, previousGender),
+      );
       return;
     }
-    this.applyGenderProfileOnVoiceChange(gender);
+    this.applyGenderProfileOnVoiceChange(gender, previousGender);
   }
 
-  private applyGenderProfileOnVoiceChange(gender: AiInterviewProfileGender): void {
+  private applyGenderProfileOnVoiceChange(
+    gender: AiInterviewProfileGender,
+    previousGender: AiInterviewProfileGender,
+  ): void {
     const profile = findAiInterviewProfileByGender(this.companyAiInterviewProfiles, gender);
     if (!profile) {
       return;
     }
-    this.withAiInterviewLanguageOptions(() => this.applyCompanyAiProfileDefaults(profile, 'gender'));
+    this.withAiInterviewLanguageOptions(() =>
+      this.applyCompanyAiProfileDefaults(profile, 'gender', previousGender),
+    );
   }
 
   private applyCompanyAiProfileDefaults(
     profile: CompanyAiInterviewProfileItem,
     mode: 'initial' | 'gender',
+    previousGender: AiInterviewProfileGender | null = null,
   ): void {
     const languageOptions = this.optionsByField['aiInterviewLanguageId'] ?? [];
     const snapshot = snapshotFromCompanyProfile(profile, languageOptions);
+    const previousGenderProfile =
+      mode === 'gender' && previousGender
+        ? findAiInterviewProfileByGender(this.companyAiInterviewProfiles, previousGender)
+        : null;
+    const previousGenderSnapshot = previousGenderProfile
+      ? snapshotFromCompanyProfile(previousGenderProfile, languageOptions)
+      : null;
     this.applyingAiProfileDefaults = true;
     let languageChanged = false;
     try {
@@ -1017,10 +1088,11 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
         const shouldApply =
           mode === 'initial'
             ? isAiInterviewPrefillFieldEmpty('aiInterviewInterviewerName', interviewerCtrl.value)
-            : !isAiInterviewPrefillFieldCustom(
+            : shouldApplyAiInterviewPrefillOnGenderChange(
                 'aiInterviewInterviewerName',
                 interviewerCtrl.value,
                 this.lastAppliedAiDefaults,
+                previousGenderSnapshot,
               );
         if (shouldApply) {
           interviewerCtrl.setValue(snapshot.aiInterviewInterviewerName, { emitEvent: false });
@@ -1034,10 +1106,11 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
         const shouldApplyImage =
           mode === 'initial'
             ? isAiInterviewPrefillFieldEmpty(imageFieldKey, imageCtrl.value)
-            : !isAiInterviewPrefillFieldCustom(
+            : shouldApplyAiInterviewPrefillOnGenderChange(
                 'aiInterviewProfileImage',
                 imageCtrl.value,
                 this.lastAppliedAiDefaults,
+                previousGenderSnapshot,
               );
         if (shouldApplyImage) {
           this.revokePendingAiImageBlob(imageFieldKey);
@@ -1052,10 +1125,11 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
         const shouldApplyLanguage =
           mode === 'initial'
             ? isAiInterviewPrefillFieldEmpty('aiInterviewLanguageId', languageCtrl.value)
-            : !isAiInterviewPrefillFieldCustom(
+            : shouldApplyAiInterviewPrefillOnGenderChange(
                 'aiInterviewLanguageId',
                 languageCtrl.value,
                 this.lastAppliedAiDefaults,
+                previousGenderSnapshot,
               );
         if (shouldApplyLanguage) {
           const previousLanguage = languageCtrl.value;
@@ -1065,7 +1139,18 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
         }
       }
 
-      if (snapshot.aiInterviewVoice) {
+      if (mode === 'gender') {
+        // Voice change is the trigger: keep the voice the user just selected (e.g. Coral)
+        // and only reapply name/image/language from the other gender profile (RF D9).
+        const voiceCtrl = this.stepForm.get('aiInterviewVoice');
+        const selected =
+          voiceCtrl?.value == null || voiceCtrl.value === ''
+            ? null
+            : String(voiceCtrl.value).trim() || null;
+        if (selected) {
+          this.lastAppliedAiDefaults.aiInterviewVoice = selected;
+        }
+      } else if (snapshot.aiInterviewVoice) {
         if (languageChanged) {
           this.pendingProfileVoiceCode = snapshot.aiInterviewVoice;
           this.pendingProfileVoiceMode = mode;
