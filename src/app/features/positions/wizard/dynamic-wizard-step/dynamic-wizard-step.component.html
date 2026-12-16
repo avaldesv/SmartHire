@@ -186,10 +186,15 @@
             type="button"
             class="preselection-ai-block__photo-pick"
             [disabled]="isReadOnly(preselectionAiBlock!.image) || imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]"
+            [matTooltip]="
+              aiProfileImagePreviewUrl(preselectionAiBlock!.image.fieldKey)
+                ? aiProfileImageTooltipUpdate
+                : aiProfileImageTooltipUpload
+            "
             [attr.aria-label]="
               aiProfileImagePreviewUrl(preselectionAiBlock!.image.fieldKey)
-                ? aiProfileImageModifyLabel
-                : aiProfileImageChooseLabel
+                ? aiProfileImageTooltipUpdate
+                : aiProfileImageTooltipUpload
             "
             (click)="triggerAiProfileImagePicker(preselectionAiBlock!.image.fieldKey)"
           >

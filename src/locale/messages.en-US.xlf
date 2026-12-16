@@ -11196,6 +11196,14 @@
         <source>Modificar imagen de perfil (entrevista IA)</source>
         <target>Change profile image (AI interview)</target>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.tooltipUpload" datatype="html">
+        <source>Cargar imagen</source>
+        <target>Upload image</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.tooltipUpdate" datatype="html">
+        <source>Actualizar imagen</source>
+        <target>Update image</target>
+      </trans-unit>
       <trans-unit id="requisition.wizard.aiProfileImage.uploading" datatype="html">
         <source>Subiendo imagen…</source>
         <target>Uploading image…</target>

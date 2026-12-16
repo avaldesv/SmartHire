@@ -24,6 +24,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { debounceTime, distinctUntilChanged, filter, Subject, takeUntil } from 'rxjs';
 import { WizardFieldCatalogService } from '../../../../core/services/wizard-field-catalog.service';
 import {
@@ -53,6 +54,8 @@ import {
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOO_LARGE,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TYPE_NOT_ALLOWED,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPLOAD,
+  REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE,
   REQUISITION_WIZARD_AI_PROFILE_NAME,
 } from '../../../../core/i18n/requisition-wizard-labels';
 import { WizardAiInterviewProfileImageValue } from '../../../../shared/models/requisition-wizard.model';
@@ -108,6 +111,7 @@ const AI_PROFILE_IMAGE_ALLOWED_TYPES = new Set([
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    MatTooltipModule,
     DynamicWizardFieldComponent,
     DocumentRequirementsEditorComponent,
     PublishedPortalsEditorComponent,
@@ -140,6 +144,8 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
   readonly aiProfileImageEmptyFileLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_EMPTY_FILE;
   readonly aiProfileImageClearLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_CLEAR;
   readonly aiProfileImageFallbackLabel = REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME;
+  readonly aiProfileImageTooltipUpload = REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPLOAD;
+  readonly aiProfileImageTooltipUpdate = REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE;
   readonly aiProfileNameLabel = REQUISITION_WIZARD_AI_PROFILE_NAME;
   /** UI-only — not persisted until DB/API exist. */
   readonly aiProfileNameControl = new FormControl<string>('', { nonNullable: true });
