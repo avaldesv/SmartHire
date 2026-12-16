@@ -1260,7 +1260,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
     'aiInterviewVoice',
   ] as const;
 
-  /** Image left + interviewer name / role / language / voice on the right. */
+  /** Nombre / Rol / Voz left; photo right (rowspan 3); Idioma under the left stack. */
   get preselectionAiBlock(): {
     image: ResolvedRequisitionFormField;
     interviewerName: ResolvedRequisitionFormField;
