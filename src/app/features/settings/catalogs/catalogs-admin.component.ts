@@ -75,8 +75,6 @@ import {
   COMPANY_NAV_ARIA,
   COMPANY_EXAM_MODALITY_FIELD_BASE_URL,
   COMPANY_EXAM_MODALITY_FIELD_INSTRUCTIONS,
-  COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_FEMALE,
-  COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_MALE,
   COMPANY_EXAM_MODALITY_FIELD_LINK_TOKEN,
   COMPANY_EXAM_MODALITY_FIELD_MODEL,
   COMPANY_EXAM_MODALITY_FIELD_OWNER_ID,
@@ -367,8 +365,6 @@ export class CatalogsAdminComponent implements OnInit {
   readonly companySectionExamModalities = COMPANY_SECTION_EXAM_MODALITIES;
   readonly companySectionDocServices = COMPANY_SECTION_DOC_SERVICES;
   readonly companyNavAria = COMPANY_NAV_ARIA;
-  readonly companyExamModalityInterviewerFemale = COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_FEMALE;
-  readonly companyExamModalityInterviewerMale = COMPANY_EXAM_MODALITY_FIELD_INTERVIEWER_MALE;
   readonly companyExamModalityVariablesLabel = COMPANY_EXAM_MODALITY_VARIABLES_LABEL;
   readonly companyExamModalityVariablesHint = COMPANY_EXAM_MODALITY_VARIABLES_HINT;
   readonly companyExamModalityInsertVariable = COMPANY_EXAM_MODALITY_INSERT_VARIABLE;
@@ -5205,8 +5201,6 @@ export class CatalogsAdminComponent implements OnInit {
           model: [item.model ?? ''],
           showTranscription: [item.showTranscription ?? false],
           instructionsTemplate: [item.instructionsTemplate ?? ''],
-          interviewerNameFemale: [item.interviewerNameFemale ?? ''],
-          interviewerNameMale: [item.interviewerNameMale ?? ''],
         }),
       );
       this.examModalityProfileTokenVisible.push(false);
@@ -5230,8 +5224,6 @@ export class CatalogsAdminComponent implements OnInit {
         model: string;
         showTranscription: boolean;
         instructionsTemplate: string;
-        interviewerNameFemale: string;
-        interviewerNameMale: string;
       };
       const item: UpsertCompanyExamModalityItemRequest = {
         examModalityId: row.examModalityId,
@@ -5241,8 +5233,6 @@ export class CatalogsAdminComponent implements OnInit {
         model: row.model.trim() || null,
         showTranscription: row.showTranscription,
         instructionsTemplate: row.instructionsTemplate.trim() || null,
-        interviewerNameFemale: row.interviewerNameFemale.trim() || null,
-        interviewerNameMale: row.interviewerNameMale.trim() || null,
       };
       const profileToken = row.createProfileToken.trim();
       const linkToken = row.createLinkToken.trim();

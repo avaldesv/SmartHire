@@ -4549,8 +4549,8 @@
         <target>Insertar variable</target>
       </trans-unit>
       <trans-unit id="company.examModality.instructionsHint" datatype="html">
-        <source>{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre según la voz. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.</source>
-        <target>{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre según la voz. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.</target>
+        <source>{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre del entrevistador en la requisición. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.</source>
+        <target>{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre del entrevistador en la requisición. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.</target>
       </trans-unit>
       <trans-unit id="company.examModality.secretHint" datatype="html">
         <source>Dejar vacío para conservar el valor actual</source>

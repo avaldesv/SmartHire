@@ -390,6 +390,15 @@ export const routes: Routes = [
             loadComponent: () => import('./features/settings/prompts/prompts-admin.component').then((m) => m.PromptsAdminComponent),
           },
           {
+            path: 'ai-interview-profiles',
+            canActivate: [permissionGuard],
+            data: { authorities: [AppPermissions.SETTINGS_AI_INTERVIEW_PROFILES_READ] },
+            loadComponent: () =>
+              import('./features/settings/ai-interview-profiles/ai-interview-profiles-admin.component').then(
+                (m) => m.AiInterviewProfilesAdminComponent,
+              ),
+          },
+          {
             path: 'publication-templates',
             canActivate: [permissionGuard],
             data: { authorities: [AppPermissions.SETTINGS_PUBLICATION_READ] },
