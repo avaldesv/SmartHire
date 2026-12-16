@@ -47,14 +47,9 @@
         <target>Crear perfil</target>
       </trans-unit>
       <trans-unit id="aiInterviewProfiles.createBoth" datatype="html">
-        <source>Crear</source>
-        <target>Crear</target>
-      </trans-unit>
-      <trans-unit id="aiInterviewProfiles.updateBoth" datatype="html">
-        <source>Actualizar</source>
-        <target>Actualizar</target>
-      </trans-unit>
-      <trans-unit id="aiInterviewProfiles.submit.create" datatype="html">
+        <source>Crear Perfiles</source>
+        <target>Crear perfiles</target>
+      </trans-unit>      <trans-unit id="aiInterviewProfiles.submit.create" datatype="html">
         <source>Crear</source>
         <target>Crear</target>
       </trans-unit>

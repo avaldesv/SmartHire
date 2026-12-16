@@ -40,7 +40,6 @@ import {
   AI_INTERVIEW_PROFILES_SUBMIT_UPDATING,
   AI_INTERVIEW_PROFILES_SUCCESS_CREATE_BOTH,
   AI_INTERVIEW_PROFILES_SUCCESS_SAVED,
-  AI_INTERVIEW_PROFILES_UPDATE_BOTH,
 } from '../../../core/i18n/ai-interview-profiles-i18n-labels';
 import { AiInterviewVoiceApiService, AiInterviewVoiceItem } from '../../../core/services/ai-interview-voice-api.service';
 import { CompanyAiInterviewProfileApiService } from '../../../core/services/company-ai-interview-profile-api.service';
@@ -105,7 +104,6 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   readonly changeImageLabel = AI_INTERVIEW_PROFILES_CHANGE_IMAGE;
   readonly createButton = AI_INTERVIEW_PROFILES_CREATE_BUTTON;
   readonly createBothLabel = AI_INTERVIEW_PROFILES_CREATE_BOTH;
-  readonly updateBothLabel = AI_INTERVIEW_PROFILES_UPDATE_BOTH;
   readonly creatingBothLabel = AI_INTERVIEW_PROFILES_CREATING_BOTH;
   readonly submitCreateLabel = AI_INTERVIEW_PROFILES_SUBMIT_CREATE;
   readonly submitUpdateLabel = AI_INTERVIEW_PROFILES_SUBMIT_UPDATE;
@@ -172,13 +170,6 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
       return saving ? this.submitCreatingLabel : this.submitCreateLabel;
     }
     return saving ? this.submitUpdatingLabel : this.submitUpdateLabel;
-  }
-
-  headerCreateBothLabel(): string {
-    if (this.creatingBoth) {
-      return this.creatingBothLabel;
-    }
-    return this.bothProfilesExist ? this.updateBothLabel : this.createBothLabel;
   }
 
   createBoth(): void {
