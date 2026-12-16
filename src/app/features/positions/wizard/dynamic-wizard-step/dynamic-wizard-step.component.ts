@@ -58,6 +58,7 @@ import {
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE,
   REQUISITION_WIZARD_AI_PROFILE_NAME,
   REQUISITION_WIZARD_AI_VOICE_SELECT_LANGUAGE_FIRST,
+  REQUISITION_WIZARD_FIELD_REQUIRED,
 } from '../../../../core/i18n/requisition-wizard-labels';
 import { WizardAiInterviewProfileImageValue } from '../../../../shared/models/requisition-wizard.model';
 import { RequisitionFormFieldRules } from '../../../../shared/models/requisition-form.model';
@@ -149,6 +150,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
   readonly aiProfileImageTooltipUpdate = REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE;
   readonly aiProfileNameLabel = REQUISITION_WIZARD_AI_PROFILE_NAME;
   readonly aiVoiceSelectLanguageFirstLabel = REQUISITION_WIZARD_AI_VOICE_SELECT_LANGUAGE_FIRST;
+  readonly fieldRequiredLabel = REQUISITION_WIZARD_FIELD_REQUIRED;
   /** UI-only — not persisted until DB/API exist. */
   readonly aiProfileNameControl = new FormControl<string>('', { nonNullable: true });
 
@@ -348,6 +350,8 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
       previewUrl: blobUrl,
       pendingLocal: true,
     } satisfies WizardAiInterviewProfileImageValue);
+    this.fieldControl(fieldKey).markAsDirty();
+    this.fieldControl(fieldKey).updateValueAndValidity();
     input.value = '';
   }
 

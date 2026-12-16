@@ -131,7 +131,15 @@
             [required]="isRequired(preselectionAiBlock!.voice)"
           />
         </div>
-        <div class="preselection-ai-block__photo ai-profile-image-field">
+        <div
+          class="preselection-ai-block__photo ai-profile-image-field"
+          [attr.data-wizard-field]="preselectionAiBlock!.image.fieldKey"
+          [class.preselection-ai-block__photo--invalid]="
+            isRequired(preselectionAiBlock!.image) &&
+            fieldControl(preselectionAiBlock!.image.fieldKey).invalid &&
+            fieldControl(preselectionAiBlock!.image.fieldKey).touched
+          "
+        >
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
@@ -212,6 +220,14 @@
           @if (imageUploadErrorByField[preselectionAiBlock!.image.fieldKey]) {
             <p class="ai-profile-image-field__error preselection-ai-block__photo-error">
               {{ imageUploadErrorByField[preselectionAiBlock!.image.fieldKey] }}
+            </p>
+          } @else if (
+            isRequired(preselectionAiBlock!.image) &&
+            fieldControl(preselectionAiBlock!.image.fieldKey).invalid &&
+            fieldControl(preselectionAiBlock!.image.fieldKey).touched
+          ) {
+            <p class="ai-profile-image-field__error preselection-ai-block__photo-error">
+              {{ fieldRequiredLabel }}
             </p>
           }
         </div>
