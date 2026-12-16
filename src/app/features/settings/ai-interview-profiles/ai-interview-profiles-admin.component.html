@@ -2,8 +2,6 @@
   <h3>{{ pageTitle }}</h3>
 </div>
 
-<p class="intro">{{ intro }}</p>
-
 @if (loading) {
   <div class="loading-wrap"><mat-spinner diameter="36" /></div>
 } @else if (accessDenied) {
