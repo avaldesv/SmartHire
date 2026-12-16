@@ -57,6 +57,7 @@ import {
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPLOAD,
   REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE,
   REQUISITION_WIZARD_AI_PROFILE_NAME,
+  REQUISITION_WIZARD_AI_VOICE_SELECT_LANGUAGE_FIRST,
 } from '../../../../core/i18n/requisition-wizard-labels';
 import { WizardAiInterviewProfileImageValue } from '../../../../shared/models/requisition-wizard.model';
 import { RequisitionFormFieldRules } from '../../../../shared/models/requisition-form.model';
@@ -147,6 +148,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
   readonly aiProfileImageTooltipUpload = REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPLOAD;
   readonly aiProfileImageTooltipUpdate = REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE;
   readonly aiProfileNameLabel = REQUISITION_WIZARD_AI_PROFILE_NAME;
+  readonly aiVoiceSelectLanguageFirstLabel = REQUISITION_WIZARD_AI_VOICE_SELECT_LANGUAGE_FIRST;
   /** UI-only — not persisted until DB/API exist. */
   readonly aiProfileNameControl = new FormControl<string>('', { nonNullable: true });
 
@@ -258,14 +260,16 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
   }
 
   isReadOnly(field: ResolvedRequisitionFormField): boolean {
-    if (field.fieldKey === 'aiInterviewVoice') {
-      const languageId = this.stepForm?.get('aiInterviewLanguageId')?.value;
-      const hasLanguage = languageId != null && languageId !== '';
-      if (!hasLanguage) {
-        return true;
-      }
+    if (field.fieldKey === 'aiInterviewVoice' && !this.hasAiInterviewLanguageSelected()) {
+      return true;
     }
     return isFieldReadOnly(field, this.flatValues, this.fieldRulesContext());
+  }
+
+  /** Voice options depend on interview language — keep selector locked until language is set. */
+  hasAiInterviewLanguageSelected(): boolean {
+    const languageId = this.stepForm?.get('aiInterviewLanguageId')?.value;
+    return languageId != null && languageId !== '';
   }
 
   isRequired(field: ResolvedRequisitionFormField): boolean {

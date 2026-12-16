@@ -115,7 +115,12 @@
             [required]="isRequired(preselectionAiBlock!.language)"
           />
         </div>
-        <div class="preselection-ai-block__voice">
+        <div
+          class="preselection-ai-block__voice"
+          [matTooltip]="
+            hasAiInterviewLanguageSelected() ? '' : aiVoiceSelectLanguageFirstLabel
+          "
+        >
           <sh-dynamic-wizard-field
             [attr.data-wizard-field]="preselectionAiBlock!.voice.fieldKey"
             [field]="preselectionAiBlock!.voice"
