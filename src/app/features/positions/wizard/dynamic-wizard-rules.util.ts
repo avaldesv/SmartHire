@@ -148,9 +148,9 @@ export function isFieldRequired(
   return evaluateFieldCondition(requiredWhen, formValues, context);
 }
 
-function isAiInterviewModalitySelected(
+export function isAiInterviewModalitySelected(
   formValues: Record<string, unknown>,
-  context: FieldRulesContext,
+  context: FieldRulesContext = {},
 ): boolean {
   const raw = formValues[EXAM_MODALITY_ID_FIELD_KEY];
   const modalityId = typeof raw === 'number' ? raw : Number(raw);

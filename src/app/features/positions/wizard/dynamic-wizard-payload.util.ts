@@ -24,7 +24,12 @@ import {
   WizardQuestionnaireValue,
 } from '../../../shared/models/requisition-wizard.model';
 import { WizardPublishedPortalRow } from '../../../shared/models/job-portal-credentials.model';
-import { isFieldRequired, isFieldVisible, isFieldReadOnly } from './dynamic-wizard-rules.util';
+import {
+  isAiInterviewModalitySelected,
+  isFieldRequired,
+  isFieldVisible,
+  isFieldReadOnly,
+} from './dynamic-wizard-rules.util';
 import { isClientCatalogFillTarget } from '../../../shared/constants/requisition-client-catalog-fill';
 import {
   parseWorkDaysToIds,
@@ -408,37 +413,56 @@ function mergeStandaloneQuestionnaireFields(
     delete payload['examModalityId'];
   }
 
-  for (const key of [
-    'aiInterviewInterviewerName',
-    'aiInterviewRole',
-    'aiInterviewDescription',
-    'aiInterviewVoice',
-  ] as const) {
-    if (Object.prototype.hasOwnProperty.call(formValues, key)) {
-      const raw = formValues[key];
-      merged[key] = raw === '' || raw == null ? null : String(raw);
-      delete payload[key];
+  const aiModality = isAiInterviewModalitySelected(formValues);
+  if (aiModality) {
+    for (const key of [
+      'aiInterviewInterviewerName',
+      'aiInterviewRole',
+      'aiInterviewDescription',
+      'aiInterviewVoice',
+    ] as const) {
+      if (Object.prototype.hasOwnProperty.call(formValues, key)) {
+        const raw = formValues[key];
+        merged[key] = raw === '' || raw == null ? null : String(raw);
+        delete payload[key];
+      }
     }
-  }
 
-  if (Object.prototype.hasOwnProperty.call(formValues, 'aiInterviewLanguageId')) {
-    const raw = formValues['aiInterviewLanguageId'];
-    merged.aiInterviewLanguageId =
-      raw === '' || raw == null ? null : Number(raw);
+    if (Object.prototype.hasOwnProperty.call(formValues, 'aiInterviewLanguageId')) {
+      const raw = formValues['aiInterviewLanguageId'];
+      merged.aiInterviewLanguageId =
+        raw === '' || raw == null ? null : Number(raw);
+      delete payload['aiInterviewLanguageId'];
+    }
+
+    if (Object.prototype.hasOwnProperty.call(formValues, 'aiInterviewProfileImage')) {
+      const image = formValues['aiInterviewProfileImage'] as WizardAiInterviewProfileImageValue | null;
+      if (image?.pendingLocal) {
+        // Preserve existing S3 pointers until post-save upload replaces them.
+        merged.aiProfileImageStorageKey = image.storageKey?.trim() || null;
+        merged.aiProfileImageExtension = image.extension?.trim() || null;
+      } else {
+        merged.aiProfileImageStorageKey = image?.storageKey?.trim() || null;
+        merged.aiProfileImageExtension = image?.extension?.trim() || null;
+        merged.aiProfileImageFileName = image?.fileName?.trim() || null;
+      }
+      delete payload['aiInterviewProfileImage'];
+    }
+  } else {
+    // Switching away from Entrevista IA: clear AI fields so BE does not see "read-only" changes.
+    merged.aiInterviewInterviewerName = null;
+    merged.aiInterviewRole = null;
+    merged.aiInterviewDescription = null;
+    merged.aiInterviewVoice = null;
+    merged.aiInterviewLanguageId = null;
+    merged.aiProfileImageStorageKey = null;
+    merged.aiProfileImageExtension = null;
+    merged.aiProfileImageFileName = null;
+    delete payload['aiInterviewInterviewerName'];
+    delete payload['aiInterviewRole'];
+    delete payload['aiInterviewDescription'];
+    delete payload['aiInterviewVoice'];
     delete payload['aiInterviewLanguageId'];
-  }
-
-  if (Object.prototype.hasOwnProperty.call(formValues, 'aiInterviewProfileImage')) {
-    const image = formValues['aiInterviewProfileImage'] as WizardAiInterviewProfileImageValue | null;
-    if (image?.pendingLocal) {
-      // Preserve existing S3 pointers until post-save upload replaces them.
-      merged.aiProfileImageStorageKey = image.storageKey?.trim() || null;
-      merged.aiProfileImageExtension = image.extension?.trim() || null;
-    } else {
-      merged.aiProfileImageStorageKey = image?.storageKey?.trim() || null;
-      merged.aiProfileImageExtension = image?.extension?.trim() || null;
-      merged.aiProfileImageFileName = image?.fileName?.trim() || null;
-    }
     delete payload['aiInterviewProfileImage'];
   }
 
