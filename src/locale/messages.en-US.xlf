@@ -4550,7 +4550,7 @@
       </trans-unit>
       <trans-unit id="company.examModality.instructionsHint" datatype="html">
         <source>{{puesto}} = puesto. {{idioma}} = idioma de la entrevista en la requisición. {{nombreEntrevistador}} = nombre del entrevistador en la requisición. {{nombreEmpresa}} = nombre comercial del cliente o nombre del tenant.</source>
-        <target>{{puesto}} = position. {{idioma}} = interview language from the requisition. {{nombreEntrevistador}} = name by voice gender. {{nombreEmpresa}} = client trade name or tenant name.</target>
+        <target>{{puesto}} = position. {{idioma}} = interview language from the requisition. {{nombreEntrevistador}} = interviewer name from the requisition. {{nombreEmpresa}} = client trade name or tenant name.</target>
       </trans-unit>
       <trans-unit id="company.examModality.secretHint" datatype="html">
         <source>Dejar vacío para conservar el valor actual</source>
@@ -10811,6 +10811,10 @@
       <trans-unit id="requisition.field.examModalityId" datatype="html">
         <source>Modalidad de examen</source>
         <target>Exam modality</target>
+      </trans-unit>
+      <trans-unit id="requisition.field.aiInterviewInterviewerName" datatype="html">
+        <source>Nombre del entrevistador</source>
+        <target>Interviewer name</target>
       </trans-unit>
       <trans-unit id="requisition.field.aiInterviewRole" datatype="html">
         <source>Rol del entrevistador IA</source>
