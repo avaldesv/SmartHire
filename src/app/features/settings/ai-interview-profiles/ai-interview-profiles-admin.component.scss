@@ -38,6 +38,7 @@
 }
 
 .image-preview {
+  position: relative;
   width: 7.5rem;
   height: 7.5rem;
   border-radius: 0.5rem;
@@ -52,6 +53,18 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+
+    &.image-preview__img--ready {
+      opacity: 1;
+    }
+  }
+
+  &__spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
   }
 
   mat-icon {

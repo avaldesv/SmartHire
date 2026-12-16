@@ -132,8 +132,11 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   private allVoices: AiInterviewVoiceItem[] = [];
   private pendingImageByGender = new Map<AiInterviewProfileGender, File>();
   private previewUrlByGender = new Map<AiInterviewProfileGender, string>();
-  /** Shared S3 plantilla preview (signed/public) per gender — used before create and as fallback. */
+  /** Shared S3 plantilla preview (signed/public) per gender — only when no saved profile yet. */
   private defaultPreviewByGender = new Map<AiInterviewProfileGender, string>();
+  /** Hide img until browser finishes loading the current preview src (avoids plantilla flash). */
+  private previewImageReadyByGender = new Map<AiInterviewProfileGender, boolean>();
+  private previewRefreshingByGender = new Set<AiInterviewProfileGender>();
 
   readonly forms = {
     MALE: this.buildProfileForm(),
@@ -219,12 +222,31 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   }
 
   previewUrl(gender: AiInterviewProfileGender): string | null {
-    return (
+    const localOrProfile =
       this.previewUrlByGender.get(gender) ??
-      this.profilesByGender.get(gender)?.imagePreviewUrl ??
-      this.defaultPreviewByGender.get(gender) ??
-      null
-    );
+      this.profilesByGender.get(gender)?.imagePreviewUrl?.trim() ??
+      null;
+    if (localOrProfile) {
+      return localOrProfile;
+    }
+    // Plantilla only when there is no saved profile yet (create empty card).
+    if (!this.profilesByGender.get(gender)) {
+      return this.defaultPreviewByGender.get(gender) ?? null;
+    }
+    return null;
+  }
+
+  isPreviewImageReady(gender: AiInterviewProfileGender): boolean {
+    return this.previewImageReadyByGender.get(gender) === true;
+  }
+
+  isPreviewRefreshing(gender: AiInterviewProfileGender): boolean {
+    return this.previewRefreshingByGender.has(gender);
+  }
+
+  onPreviewImageLoad(gender: AiInterviewProfileGender): void {
+    this.previewImageReadyByGender.set(gender, true);
+    this.previewRefreshingByGender.delete(gender);
   }
 
   /** Hide broken S3/signed URLs (e.g. legacy plantilla key) so the empty state shows. */
@@ -234,6 +256,8 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
       URL.revokeObjectURL(blob);
     }
     this.previewUrlByGender.delete(gender);
+    this.previewImageReadyByGender.delete(gender);
+    this.previewRefreshingByGender.delete(gender);
     this.defaultPreviewByGender.delete(gender);
     const profile = this.profilesByGender.get(gender);
     if (profile?.imagePreviewUrl) {
@@ -284,6 +308,7 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
       URL.revokeObjectURL(previous);
     }
     this.pendingImageByGender.set(gender, file);
+    this.previewImageReadyByGender.set(gender, false);
     this.previewUrlByGender.set(gender, URL.createObjectURL(file));
   }
 
@@ -334,21 +359,80 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: () => {
+        next: (saved) => {
           this.creatingGender = null;
           this.pendingImageByGender.delete(gender);
-          const blobPreview = this.previewUrlByGender.get(gender);
-          if (blobPreview?.startsWith('blob:')) {
-            URL.revokeObjectURL(blobPreview);
-          }
-          this.previewUrlByGender.delete(gender);
           this.feedback.showSuccess(AI_INTERVIEW_PROFILES_SUCCESS_SAVED);
-          this.loadProfiles();
+          // Keep local blob until the new signed URL is fully loaded (no plantilla flash).
+          this.finishSavePreview(gender, saved);
         },
         error: (err) => {
+          this.previewRefreshingByGender.delete(gender);
           this.feedback.showApiError(err, { fallbackMessage: AI_INTERVIEW_PROFILES_ERRORS_SAVE });
         },
       });
+  }
+
+  /**
+   * Applies the saved profile and only drops the blob preview after the remote image
+   * has loaded (or immediately when there is no remote preview URL).
+   */
+  private finishSavePreview(
+    gender: AiInterviewProfileGender,
+    saved: CompanyAiInterviewProfileItem,
+  ): void {
+    const remoteUrl = saved.imagePreviewUrl?.trim() || null;
+    const hadLocalBlob = !!this.previewUrlByGender.get(gender)?.startsWith('blob:');
+
+    this.profilesByGender.set(gender, saved);
+    this.patchFormFromProfile(gender, saved);
+    this.syncVoiceSelections();
+
+    if (!remoteUrl) {
+      this.clearLocalPreview(gender);
+      this.loadProfiles();
+      return;
+    }
+
+    if (hadLocalBlob) {
+      this.previewRefreshingByGender.add(gender);
+      this.preloadImage(remoteUrl)
+        .then(() => {
+          this.clearLocalPreview(gender);
+          this.profilesByGender.set(gender, {
+            ...saved,
+            imagePreviewUrl: remoteUrl,
+          });
+          this.previewImageReadyByGender.set(gender, false);
+          this.loadProfiles();
+        })
+        .catch(() => {
+          this.clearLocalPreview(gender);
+          this.loadProfiles();
+        });
+      return;
+    }
+
+    this.previewImageReadyByGender.set(gender, false);
+    this.loadProfiles();
+  }
+
+  private preloadImage(url: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('preview preload failed'));
+      img.src = url;
+    });
+  }
+
+  private clearLocalPreview(gender: AiInterviewProfileGender): void {
+    const blobPreview = this.previewUrlByGender.get(gender);
+    if (blobPreview?.startsWith('blob:')) {
+      URL.revokeObjectURL(blobPreview);
+    }
+    this.previewUrlByGender.delete(gender);
+    this.previewRefreshingByGender.delete(gender);
   }
 
   private loadPage(): void {
@@ -424,17 +508,29 @@ export class AiInterviewProfilesAdminComponent implements OnInit {
   }
 
   private applyProfiles(items: CompanyAiInterviewProfileItem[]): void {
+    const previousPreview = new Map<AiInterviewProfileGender, string | null>();
+    for (const gender of GENDERS) {
+      previousPreview.set(gender, this.previewUrl(gender));
+    }
+
     this.profilesByGender.clear();
     for (const gender of GENDERS) {
       const profile = items.find((item) => item.gender === gender);
       if (profile) {
         this.profilesByGender.set(gender, profile);
         this.patchFormFromProfile(gender, profile);
+        const nextUrl =
+          this.previewUrlByGender.get(gender) ?? profile.imagePreviewUrl?.trim() ?? null;
+        // Only reset readiness when the visible URL actually changes (avoids dual-card flash).
+        if (!this.previewUrlByGender.get(gender) && nextUrl !== previousPreview.get(gender)) {
+          this.previewImageReadyByGender.set(gender, false);
+        }
         if (this.creatingGender === gender) {
           this.creatingGender = null;
         }
       } else if (this.creatingGender !== gender) {
         this.forms[gender].reset();
+        this.previewImageReadyByGender.delete(gender);
       }
     }
     this.syncVoiceSelections();
