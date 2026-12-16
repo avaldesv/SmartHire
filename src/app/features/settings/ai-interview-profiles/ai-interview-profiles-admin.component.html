@@ -125,7 +125,7 @@
                     mat-flat-button
                     color="primary"
                     type="submit"
-                    [disabled]="savingGender === card.gender || forms[card.gender].invalid"
+                    [disabled]="!canSubmit(card.gender)"
                   >
                     {{ submitLabel(card.gender) }}
                   </button>
