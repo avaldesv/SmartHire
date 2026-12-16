@@ -138,6 +138,7 @@ export const PEOPLE_IN_CHARGE_COUNT_FIELD_KEY = 'peopleInChargeCount';
 
 export const EXAM_MODALITY_ID_FIELD_KEY = 'examModalityId';
 export const AI_INTERVIEW_PROFILE_FIELD_KEYS = [
+  'aiInterviewInterviewerName',
   'aiInterviewRole',
   'aiInterviewDescription',
   'aiInterviewLanguageId',

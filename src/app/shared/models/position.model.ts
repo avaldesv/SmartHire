@@ -21,6 +21,7 @@ export interface PositionQuestionnaireItem {
   acceptancePercentage?: number | null;
   examModalityId?: number | null;
   aiProfileSlug?: string | null;
+  aiInterviewInterviewerName?: string | null;
   aiInterviewRole?: string | null;
   aiInterviewDescription?: string | null;
   aiInterviewVoice?: string | null;

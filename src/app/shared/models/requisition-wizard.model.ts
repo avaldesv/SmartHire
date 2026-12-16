@@ -61,6 +61,7 @@ export interface WizardQuestionnaireValue {
   evaluationType?: string | null;
   acceptancePercentage?: number | null;
   examModalityId?: number | null;
+  aiInterviewInterviewerName?: string | null;
   aiInterviewRole?: string | null;
   aiInterviewDescription?: string | null;
   aiInterviewVoice?: string | null;

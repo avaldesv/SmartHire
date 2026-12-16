@@ -28,7 +28,7 @@
 
 /*
  * Image subgrid (must beat .ai-profile-image-field { display:flex }):
- * col1 rowspan 3 = preview | col2 r1 empty | r2 filename | r3 button
+ * col1 rowspan 4 = preview | col2 r1 empty | r2 filename | r3 button
  * height:0 + min-height:100% → row size comes from fields, not from image intrinsic size
  */
 .preselection-ai-block__photo.ai-profile-image-field {
@@ -54,7 +54,7 @@
 
 .preselection-ai-block__photo-box {
   grid-column: 1;
-  grid-row: 1 / 4; /* rowspan 3 */
+  grid-row: 1 / 5; /* rowspan 4 — matches interviewer / role / language / voice */
   position: relative;
   width: 100%;
   height: 100%;

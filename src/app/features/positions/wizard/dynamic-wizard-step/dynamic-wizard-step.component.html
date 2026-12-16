@@ -169,6 +169,15 @@
         </div>
         <div class="preselection-ai-block__fields">
           <sh-dynamic-wizard-field
+            [attr.data-wizard-field]="preselectionAiBlock!.interviewerName.fieldKey"
+            [field]="preselectionAiBlock!.interviewerName"
+            [control]="fieldControl(preselectionAiBlock!.interviewerName.fieldKey)"
+            [options]="optionsByField[preselectionAiBlock!.interviewerName.fieldKey] ?? []"
+            [loadingOptions]="loadingByField[preselectionAiBlock!.interviewerName.fieldKey] ?? false"
+            [disabled]="isReadOnly(preselectionAiBlock!.interviewerName)"
+            [required]="isRequired(preselectionAiBlock!.interviewerName)"
+          />
+          <sh-dynamic-wizard-field
             [attr.data-wizard-field]="preselectionAiBlock!.role.fieldKey"
             [field]="preselectionAiBlock!.role"
             [control]="fieldControl(preselectionAiBlock!.role.fieldKey)"

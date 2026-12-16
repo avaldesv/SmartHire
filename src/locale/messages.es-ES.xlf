@@ -10812,6 +10812,10 @@
         <source>Modalidad de examen</source>
         <target>Modalidad de examen</target>
       </trans-unit>
+      <trans-unit id="requisition.field.aiInterviewInterviewerName" datatype="html">
+        <source>Nombre del entrevistador</source>
+        <target>Nombre del entrevistador</target>
+      </trans-unit>
       <trans-unit id="requisition.field.aiInterviewRole" datatype="html">
         <source>Rol del entrevistador IA</source>
         <target>Rol del entrevistador IA</target>
