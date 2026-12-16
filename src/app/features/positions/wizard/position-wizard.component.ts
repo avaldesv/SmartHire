@@ -684,14 +684,18 @@ export class PositionWizardComponent implements OnInit {
       const preferred = firstKey
         ? (root.querySelector(
             [
+              `[data-wizard-field="${firstKey}"] .preselection-ai-block__photo-box`,
+              `[data-wizard-field="${firstKey}"] .preselection-ai-block__photo-pick`,
               `[data-wizard-field="${firstKey}"] .mat-mdc-select-trigger`,
               `[data-wizard-field="${firstKey}"] input:not([disabled])`,
               `[data-wizard-field="${firstKey}"] textarea:not([disabled])`,
+              `[data-wizard-field="${firstKey}"]`,
             ].join(', '),
           ) as HTMLElement | null)
         : null;
       const fallback = root.querySelector(
         [
+          '.preselection-ai-block__photo--invalid .preselection-ai-block__photo-box',
           'mat-form-field.mat-form-field-invalid .mat-mdc-select-trigger',
           'mat-form-field.mat-form-field-invalid input:not([disabled])',
           'mat-form-field.ng-invalid input:not([disabled])',
@@ -702,6 +706,7 @@ export class PositionWizardComponent implements OnInit {
       if (!target) {
         return;
       }
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       target.focus();
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
         target.select();

@@ -11200,6 +11200,14 @@
         <source>Modificar imagen de perfil (entrevista IA)</source>
         <target>Modificar imagen de perfil (entrevista IA)</target>
       </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.tooltipUpload" datatype="html">
+        <source>Cargar imagen</source>
+        <target>Cargar imagen</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileImage.tooltipUpdate" datatype="html">
+        <source>Actualizar imagen</source>
+        <target>Actualizar imagen</target>
+      </trans-unit>
       <trans-unit id="requisition.wizard.aiProfileImage.uploading" datatype="html">
         <source>Subiendo imagen…</source>
         <target>Subiendo imagen…</target>
@@ -11227,6 +11235,10 @@
       <trans-unit id="requisition.wizard.aiProfileImage.fallbackName" datatype="html">
         <source>Imagen de perfil</source>
         <target>Imagen de perfil</target>
+      </trans-unit>
+      <trans-unit id="requisition.wizard.aiProfileName" datatype="html">
+        <source>Nombre</source>
+        <target>Nombre</target>
       </trans-unit>
       <trans-unit id="requisition.wizard.aiVoice.playSample" datatype="html">
         <source>Reproducir muestra de voz</source>

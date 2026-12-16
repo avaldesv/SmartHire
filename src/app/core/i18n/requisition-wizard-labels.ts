@@ -280,6 +280,8 @@ export const REQUISITION_WIZARD_NO_DOCUMENTS = $localize`:@@requisition.wizard.n
 export const REQUISITION_WIZARD_NO_EXAMS = $localize`:@@requisition.wizard.noExams:No hay exámenes publicados. Publíquelos en Cuestionarios → Exámenes.`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_CHOOSE = $localize`:@@requisition.wizard.aiProfileImage.choose:Cargar imagen de perfil (entrevista IA)`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_MODIFY = $localize`:@@requisition.wizard.aiProfileImage.modify:Modificar imagen de perfil (entrevista IA)`;
+export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPLOAD = $localize`:@@requisition.wizard.aiProfileImage.tooltipUpload:Cargar imagen`;
+export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOOLTIP_UPDATE = $localize`:@@requisition.wizard.aiProfileImage.tooltipUpdate:Actualizar imagen`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOADING = $localize`:@@requisition.wizard.aiProfileImage.uploading:Subiendo imagen…`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_UPLOAD_ERROR = $localize`:@@requisition.wizard.aiProfileImage.uploadError:No se pudo subir la imagen. Intente de nuevo.`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_EMPTY_FILE = $localize`:@@requisition.wizard.aiProfileImage.emptyFile:Sin archivo seleccionado`;
@@ -287,6 +289,8 @@ export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_CLEAR = $localize`:@@requisitio
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_TOO_LARGE = $localize`:@@requisition.wizard.aiProfileImage.tooLarge:La imagen no debe superar 10 MB.`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_TYPE_NOT_ALLOWED = $localize`:@@requisition.wizard.aiProfileImage.typeNotAllowed:Formato no permitido. Use PNG, JPG o WEBP.`;
 export const REQUISITION_WIZARD_AI_PROFILE_IMAGE_FALLBACK_NAME = $localize`:@@requisition.wizard.aiProfileImage.fallbackName:Imagen de perfil`;
+/** UI-only label (no DB/API yet) for AI interview profile display name. */
+export const REQUISITION_WIZARD_AI_PROFILE_NAME = $localize`:@@requisition.wizard.aiProfileName:Nombre`;
 export const REQUISITION_WIZARD_AI_VOICE_PLAY_SAMPLE = $localize`:@@requisition.wizard.aiVoice.playSample:Reproducir muestra de voz`;
 export const REQUISITION_WIZARD_AI_VOICE_STOP_SAMPLE = $localize`:@@requisition.wizard.aiVoice.stopSample:Detener muestra de voz`;
 export const REQUISITION_WIZARD_AI_VOICE_SELECT_LANGUAGE_FIRST = $localize`:@@requisition.wizard.aiVoice.selectLanguageFirst:Seleccione primero el idioma de la entrevista`;

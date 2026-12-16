@@ -217,7 +217,14 @@ function requiredCompositeValidator(field: ResolvedRequisitionFormField): Valida
     }
     if (field.uiType === 'image-upload') {
       const value = control.value as WizardAiInterviewProfileImageValue | null;
-      return value?.storageKey?.trim() && value.extension?.trim() ? null : { required: true };
+      if (!value) {
+        return { required: true };
+      }
+      // Local file held until save counts as filled (upload runs after create/update).
+      if (value.pendingLocal && (value.previewUrl?.trim() || value.fileName?.trim())) {
+        return null;
+      }
+      return value.storageKey?.trim() && value.extension?.trim() ? null : { required: true };
     }
     return control.value != null && control.value !== '' ? null : { required: true };
   };
