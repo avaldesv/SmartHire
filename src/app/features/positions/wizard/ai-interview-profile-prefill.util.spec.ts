@@ -1,6 +1,7 @@
 import {
   aiInterviewPrefillValuesEqual,
   emptyAiInterviewPrefillSnapshot,
+  inferGenderFromMatchingProfileDefaults,
   isAiInterviewPrefillFieldCustom,
   isAiInterviewPrefillFieldEmpty,
   normalizeDefaultAiProfileImageStorageKey,
@@ -186,5 +187,47 @@ describe('ai-interview-profile-prefill.util', () => {
     expect(seeded.aiInterviewInterviewerName).toBe('Guillermo');
     expect(seeded.aiInterviewProfileImage?.storageKey).toContain('defaul-recruiter-man');
     expect(seeded.aiInterviewVoice).toBe('alloy');
+  });
+
+  /**
+   * Round-trip: saved as Susana/woman, reopen edit, pick Ballad (hombre). Principal prefill
+   * may leave lastSelectedVoiceGender=MALE; infer FEMALE from name/image so switch still runs.
+   */
+  it('infers FEMALE from Susana + woman image defaults', () => {
+    const gender = inferGenderFromMatchingProfileDefaults(
+      {
+        aiInterviewInterviewerName: 'Susana',
+        aiInterviewVoice: 'coral',
+        aiInterviewProfileImage: {
+          storageKey: 'company/ai-interview-default-profiles/default-recruiter-woman.jpeg',
+          extension: 'jpeg',
+          fileName: 'default-recruiter-woman.jpeg',
+          previewUrl: 'https://cdn/woman',
+          pendingLocal: false,
+        },
+      },
+      [maleProfile, femaleProfile],
+      languageOptions,
+    );
+    expect(gender).toBe('FEMALE');
+  });
+
+  it('infers MALE from Guillermo + man image defaults', () => {
+    const gender = inferGenderFromMatchingProfileDefaults(
+      {
+        aiInterviewInterviewerName: 'Guillermo',
+        aiInterviewVoice: 'ballad',
+        aiInterviewProfileImage: {
+          storageKey: 'company/ai-interview-default-profiles/defaul-recruiter-man.jpeg',
+          extension: 'jpeg',
+          fileName: 'defaul-recruiter-man.jpeg',
+          previewUrl: 'https://cdn/man',
+          pendingLocal: false,
+        },
+      },
+      [maleProfile, femaleProfile],
+      languageOptions,
+    );
+    expect(gender).toBe('MALE');
   });
 });
