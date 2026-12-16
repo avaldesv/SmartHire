@@ -1,5 +1,4 @@
 export const AI_INTERVIEW_PROFILES_PAGE_TITLE = $localize`:@@aiInterviewProfiles.pageTitle:Perfiles Entrevista IA`;
-export const AI_INTERVIEW_PROFILES_INTRO = $localize`:@@aiInterviewProfiles.intro:Configure voz, idioma e imagen del entrevistador virtual para cada género. El perfil principal se usa por defecto al crear requisiciones.`;
 export const AI_INTERVIEW_PROFILES_CARD_MALE = $localize`:@@aiInterviewProfiles.card.male:Perfil masculino`;
 export const AI_INTERVIEW_PROFILES_CARD_FEMALE = $localize`:@@aiInterviewProfiles.card.female:Perfil femenino`;
 export const AI_INTERVIEW_PROFILES_FIELD_INTERVIEWER_NAME = $localize`:@@aiInterviewProfiles.field.interviewerName:Nombre del entrevistador`;
