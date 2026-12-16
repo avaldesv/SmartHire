@@ -46,7 +46,11 @@ import { CatalogCompanyService } from '../../../core/services/catalog-company.se
 import { TenantContextService } from '../../../core/services/tenant-context.service';
 import { SecurityRecruiterGroupService } from '../../../core/services/security-recruiter-group.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
-import { CreatePositionRequest, PositionDetail } from '../../../shared/models/position.model';
+import {
+  CreatePositionRequest,
+  PositionDetail,
+  PositionQuestionnaireItem,
+} from '../../../shared/models/position.model';
 import { ResolvedRequisitionFormConfig } from '../../../shared/models/requisition-wizard.model';
 import {
   buildDynamicCreatePayload,
@@ -202,6 +206,11 @@ export class PositionWizardComponent implements OnInit {
   creating = false;
   loadingPosition = false;
   editPositionId: number | null = null;
+  /** Preserves AI profile ids/urls across update so replaceQuestionnaire does not wipe them. */
+  private loadedQuestionnaireMeta: Pick<
+    PositionQuestionnaireItem,
+    'aiProfileId' | 'aiProfileSlug' | 'aiPublicUrl' | 'questionnaireId'
+  > | null = null;
   requisitionNo: string | null = null;
   dynamicSelectedIndex = 0;
   private suppressCountryCascade = false;
@@ -1390,6 +1399,14 @@ export class PositionWizardComponent implements OnInit {
       next: (position) => {
         this.editPositionId = id;
         this.requisitionNo = position.requisitionNo;
+        this.loadedQuestionnaireMeta = position.questionnaire
+          ? {
+              aiProfileId: position.questionnaire.aiProfileId ?? null,
+              aiProfileSlug: position.questionnaire.aiProfileSlug ?? null,
+              aiPublicUrl: position.questionnaire.aiPublicUrl ?? null,
+              questionnaireId: position.questionnaire.questionnaireId ?? null,
+            }
+          : null;
         this.dynamicWizardService.resolve(position.countryId, position.coverageTypeId).subscribe({
           next: (config) => {
             this.activeScopeKey = `${position.countryId}:${position.coverageTypeId}`;
@@ -1425,6 +1442,10 @@ export class PositionWizardComponent implements OnInit {
     patchDynamicForm(this.dynamicForm, values, config);
     this.suppressCountryCascade = false;
     this.loadingPosition = false;
+    // Hydrate may leave AI fields empty; re-apply company profile defaults into empties only.
+    queueMicrotask(() => {
+      this.dynamicStepCmps?.forEach((cmp) => cmp.refreshAiInterviewPrefillFromProfile());
+    });
   }
 
   private hydrateForms(position: PositionDetail): void {
@@ -1550,6 +1571,21 @@ export class PositionWizardComponent implements OnInit {
       this.resolvedConfig,
       this.isEditMode,
     );
+    if (payload.questionnaire && this.loadedQuestionnaireMeta) {
+      payload.questionnaire = {
+        ...payload.questionnaire,
+        aiProfileId:
+          payload.questionnaire.aiProfileId ?? this.loadedQuestionnaireMeta.aiProfileId ?? null,
+        aiProfileSlug:
+          payload.questionnaire.aiProfileSlug ?? this.loadedQuestionnaireMeta.aiProfileSlug ?? null,
+        aiPublicUrl:
+          payload.questionnaire.aiPublicUrl ?? this.loadedQuestionnaireMeta.aiPublicUrl ?? null,
+        questionnaireId:
+          payload.questionnaire.questionnaireId ??
+          this.loadedQuestionnaireMeta.questionnaireId ??
+          null,
+      };
+    }
     if (
       !this.isEditMode &&
       !this.isRecruiterGroupReadOnly() &&

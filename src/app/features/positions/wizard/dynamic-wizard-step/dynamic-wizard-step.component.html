@@ -111,22 +111,6 @@
             [required]="isRequired(preselectionAiBlock!.role)"
           />
         </div>
-        <div
-          class="preselection-ai-block__voice"
-          [matTooltip]="
-            hasAiInterviewLanguageSelected() ? '' : aiVoiceSelectLanguageFirstLabel
-          "
-        >
-          <sh-dynamic-wizard-field
-            [attr.data-wizard-field]="preselectionAiBlock!.voice.fieldKey"
-            [field]="preselectionAiBlock!.voice"
-            [control]="fieldControl(preselectionAiBlock!.voice.fieldKey)"
-            [options]="optionsByField[preselectionAiBlock!.voice.fieldKey] ?? []"
-            [loadingOptions]="loadingByField[preselectionAiBlock!.voice.fieldKey] ?? false"
-            [disabled]="isReadOnly(preselectionAiBlock!.voice)"
-            [required]="isRequired(preselectionAiBlock!.voice)"
-          />
-        </div>
         <div class="preselection-ai-block__language">
           <sh-dynamic-wizard-field
             [attr.data-wizard-field]="preselectionAiBlock!.language.fieldKey"
@@ -155,7 +139,7 @@
             [disabled]="isReadOnly(preselectionAiBlock!.image) || imageUploadBusyByField[preselectionAiBlock!.image.fieldKey]"
             (change)="onAiProfileImageSelected(preselectionAiBlock!.image.fieldKey, $event)"
           />
-          <!-- Col1 rowspan 2: preview | Col2 r1 filename | r2 camera icon -->
+          <!-- Col1 preview | Col2 cámara | Col3 nombre archivo (bottom) -->
           <button
             type="button"
             class="ai-profile-image-field__photo preselection-ai-block__photo-box"
@@ -183,24 +167,6 @@
               }
             }
           </button>
-          @if (aiProfileImageFileLabel(preselectionAiBlock!.image.fieldKey); as fileLabel) {
-            <div class="preselection-ai-block__photo-name">
-              <span class="preselection-ai-block__photo-filename" [title]="fileLabel">{{ fileLabel }}</span>
-              @if (aiProfileImageValue(preselectionAiBlock!.image.fieldKey) && !isReadOnly(preselectionAiBlock!.image)) {
-                <button
-                  mat-icon-button
-                  type="button"
-                  class="preselection-ai-block__photo-clear"
-                  [attr.aria-label]="aiProfileImageClearLabel"
-                  (click)="clearAiProfileImage(preselectionAiBlock!.image.fieldKey)"
-                >
-                  <mat-icon>close</mat-icon>
-                </button>
-              }
-            </div>
-          } @else {
-            <div class="preselection-ai-block__photo-name preselection-ai-block__photo-name--empty" aria-hidden="true"></div>
-          }
           <button
             mat-icon-button
             type="button"
@@ -224,6 +190,13 @@
               <mat-icon>photo_camera</mat-icon>
             }
           </button>
+          @if (aiProfileImageFileLabel(preselectionAiBlock!.image.fieldKey); as fileLabel) {
+            <div class="preselection-ai-block__photo-name">
+              <span class="preselection-ai-block__photo-filename" [title]="fileLabel">{{ fileLabel }}</span>
+            </div>
+          } @else {
+            <div class="preselection-ai-block__photo-name preselection-ai-block__photo-name--empty" aria-hidden="true"></div>
+          }
           @if (imageUploadErrorByField[preselectionAiBlock!.image.fieldKey]) {
             <p class="ai-profile-image-field__error preselection-ai-block__photo-error">
               {{ imageUploadErrorByField[preselectionAiBlock!.image.fieldKey] }}
@@ -237,6 +210,22 @@
               {{ fieldRequiredLabel }}
             </p>
           }
+        </div>
+        <div
+          class="preselection-ai-block__voice"
+          [matTooltip]="
+            hasAiInterviewLanguageSelected() ? '' : aiVoiceSelectLanguageFirstLabel
+          "
+        >
+          <sh-dynamic-wizard-field
+            [attr.data-wizard-field]="preselectionAiBlock!.voice.fieldKey"
+            [field]="preselectionAiBlock!.voice"
+            [control]="fieldControl(preselectionAiBlock!.voice.fieldKey)"
+            [options]="optionsByField[preselectionAiBlock!.voice.fieldKey] ?? []"
+            [loadingOptions]="loadingByField[preselectionAiBlock!.voice.fieldKey] ?? false"
+            [disabled]="isReadOnly(preselectionAiBlock!.voice)"
+            [required]="isRequired(preselectionAiBlock!.voice)"
+          />
         </div>
       </div>
     } @else if (isConsumedByPreselectionAiBlock(field.fieldKey)) {

@@ -20,7 +20,9 @@ export interface PositionQuestionnaireItem {
   evaluationType?: string | null;
   acceptancePercentage?: number | null;
   examModalityId?: number | null;
+  aiProfileId?: string | null;
   aiProfileSlug?: string | null;
+  aiPublicUrl?: string | null;
   aiInterviewInterviewerName?: string | null;
   aiInterviewRole?: string | null;
   aiInterviewDescription?: string | null;

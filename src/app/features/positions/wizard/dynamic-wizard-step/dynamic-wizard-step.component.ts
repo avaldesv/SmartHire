@@ -735,13 +735,21 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
     };
 
     const reload = (languageId: unknown): void => {
+      const languageIdNum =
+        typeof languageId === 'number' ? languageId : Number(languageId);
+      const hasLanguageId = Number.isFinite(languageIdNum) && languageIdNum > 0;
+      const languageOptions = this.optionsByField['aiInterviewLanguageId'] ?? [];
+      // Language catalog still loading: keep hydrated voice; do not clear it.
+      if (hasLanguageId && languageOptions.length === 0) {
+        return;
+      }
       const languageCode = resolveLanguageCode(languageId);
       if (!languageCode) {
         this.optionsByField['aiInterviewVoice'] = [];
         this.loadingByField['aiInterviewVoice'] = false;
         const voiceCtrl = this.stepForm.get('aiInterviewVoice');
         if (voiceCtrl && voiceCtrl.value != null && voiceCtrl.value !== '') {
-          voiceCtrl.setValue(null);
+          voiceCtrl.setValue(null, { emitEvent: false });
         }
         return;
       }
@@ -764,7 +772,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
               (opt) => (opt.code ?? String(opt.id)).trim().toLowerCase() === currentCode,
             );
             if (!stillValid) {
-              voiceCtrl?.setValue(null);
+              voiceCtrl?.setValue(null, { emitEvent: false });
             }
             this.tryApplyPendingProfileVoiceFromPrefill();
           },
@@ -827,6 +835,7 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
           this.pendingProfileVoiceMode = null;
           return;
         }
+        // Create + edit: fill empty fields from company principal profile.
         this.ensurePrincipalAiProfilePrefill();
       });
 
@@ -900,19 +909,26 @@ export class DynamicWizardStepComponent implements OnInit, OnChanges, OnDestroy 
       });
   }
 
+  /**
+   * Public hook for the wizard after hydrate: refill empty AI fields from the
+   * company principal profile (create + edit). Never overwrites non-empty values.
+   */
+  refreshAiInterviewPrefillFromProfile(): void {
+    this.principalAiPrefillDone = false;
+    this.ensurePrincipalAiProfilePrefill();
+  }
+
   private ensurePrincipalAiProfilePrefill(): void {
-    if (!this.isAiInterviewModalitySelected() || this.principalAiPrefillDone) {
-      return;
-    }
-    if (!this.preselectionAiBlock) {
+    if (!this.isAiInterviewModalitySelected() || !this.preselectionAiBlock) {
       return;
     }
     const run = (): void => {
       const principal = findPrincipalAiInterviewProfile(this.companyAiInterviewProfiles);
-      this.principalAiPrefillDone = true;
       if (principal) {
+        // mode 'initial' only fills empty controls — safe after edit hydrate
         this.applyCompanyAiProfileDefaults(principal, 'initial');
       }
+      this.principalAiPrefillDone = true;
     };
     if (this.companyAiInterviewProfiles.length === 0) {
       this.loadCompanyAiInterviewProfiles(() => this.withAiInterviewLanguageOptions(run));

@@ -116,6 +116,7 @@ export function createFieldControl(
     return fb.nonNullable.group(
       {
         examId: [null as number | null, required ? [Validators.required] : []],
+        questionnaireId: [null as number | null],
       },
       { validators: buildFieldValidators(field, formValues) },
     );
@@ -378,15 +379,29 @@ function mergeStandaloneQuestionnaireFields(
   payload: Record<string, unknown>,
   formValues: Record<string, unknown>,
 ): void {
-  const touched = STANDALONE_QUESTIONNAIRE_FORM_KEYS.some((key) =>
-    Object.prototype.hasOwnProperty.call(formValues, key),
-  );
+  const qForm = formValues['questionnaire'] as WizardQuestionnaireValue | undefined;
+  const touched =
+    STANDALONE_QUESTIONNAIRE_FORM_KEYS.some((key) =>
+      Object.prototype.hasOwnProperty.call(formValues, key),
+    ) ||
+    (qForm != null && typeof qForm === 'object' && qForm.examId != null);
   if (!touched) {
     return;
   }
 
   const existing = (payload['questionnaire'] as PositionQuestionnaireItem | undefined) ?? {};
   const merged: PositionQuestionnaireItem = { ...existing };
+
+  // Always pull examId from the questionnaire-picker group (even if that field was
+  // skipped earlier in the loop due to visibility), so BE can resolve questionnaireId.
+  if (qForm != null && typeof qForm === 'object') {
+    if (qForm.examId != null) {
+      merged.examId = qForm.examId;
+    }
+    if (qForm.questionnaireId != null) {
+      merged.questionnaireId = qForm.questionnaireId;
+    }
+  }
 
   if (Object.prototype.hasOwnProperty.call(formValues, 'examModalityId')) {
     merged.examModalityId = (formValues['examModalityId'] as number | null | undefined) ?? null;
@@ -507,14 +522,19 @@ function assignPayloadField(
     }
     case 'questionnaire-picker': {
       const q = raw as WizardQuestionnaireValue;
-      if (q.examId != null) {
+      const examIdNum = Number(q?.examId);
+      const examId = Number.isFinite(examIdNum) && examIdNum > 0 ? examIdNum : null;
+      if (examId != null) {
         const existing = payload['questionnaire'] as PositionQuestionnaireItem | undefined;
         payload['questionnaire'] = {
-          examId: q.examId,
+          examId,
           questionnaireId: q.questionnaireId ?? existing?.questionnaireId ?? null,
           evaluationType: q.evaluationType ?? existing?.evaluationType ?? null,
           acceptancePercentage: q.acceptancePercentage ?? existing?.acceptancePercentage ?? null,
           examModalityId: q.examModalityId ?? existing?.examModalityId ?? null,
+          aiProfileId: existing?.aiProfileId ?? null,
+          aiProfileSlug: existing?.aiProfileSlug ?? null,
+          aiPublicUrl: existing?.aiPublicUrl ?? null,
           aiInterviewInterviewerName: existing?.aiInterviewInterviewerName ?? null,
           aiInterviewRole: existing?.aiInterviewRole ?? null,
           aiInterviewDescription: existing?.aiInterviewDescription ?? null,
@@ -522,6 +542,7 @@ function assignPayloadField(
           aiInterviewLanguageId: existing?.aiInterviewLanguageId ?? null,
           aiProfileImageStorageKey: existing?.aiProfileImageStorageKey ?? null,
           aiProfileImageExtension: existing?.aiProfileImageExtension ?? null,
+          aiProfileImageFileName: existing?.aiProfileImageFileName ?? null,
         } satisfies PositionQuestionnaireItem;
       }
       break;
@@ -678,6 +699,7 @@ function resolveHydratedValue(
       if (position.questionnaire) {
         return {
           examId: position.questionnaire.examId ?? null,
+          questionnaireId: position.questionnaire.questionnaireId ?? null,
           examModalityId: position.questionnaire.examModalityId ?? null,
         };
       }
@@ -685,12 +707,16 @@ function resolveHydratedValue(
     case 'image-upload':
       if (field.fieldKey === 'aiInterviewProfileImage' && position.questionnaire) {
         const storageKey = position.questionnaire.aiProfileImageStorageKey?.trim();
-        const extension = position.questionnaire.aiProfileImageExtension?.trim();
-        if (storageKey && extension) {
+        if (storageKey) {
+          const fileName = position.questionnaire.aiProfileImageFileName?.trim() || null;
+          const extension =
+            position.questionnaire.aiProfileImageExtension?.trim() ||
+            extensionFromFileName(fileName) ||
+            null;
           return {
             storageKey,
             extension,
-            fileName: position.questionnaire.aiProfileImageFileName?.trim() || null,
+            fileName,
             previewUrl: position.questionnaire.aiProfileImagePreviewUrl?.trim() || null,
             pendingLocal: false,
           } satisfies WizardAiInterviewProfileImageValue;
@@ -800,4 +826,17 @@ export function patchDynamicForm(
     }
   }
   refreshDynamicValidators(form, config);
+}
+
+function extensionFromFileName(fileName: string | null | undefined): string | null {
+  const name = fileName?.trim();
+  if (!name) {
+    return null;
+  }
+  const dot = name.lastIndexOf('.');
+  if (dot < 0 || dot === name.length - 1) {
+    return null;
+  }
+  const ext = name.slice(dot + 1).trim().toLowerCase();
+  return ext || null;
 }
