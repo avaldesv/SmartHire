@@ -1,4 +1,5 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -116,6 +117,7 @@ export class QuestionnaireFormDialogComponent implements OnInit {
   private readonly permissions = inject(PermissionService);
   private readonly feedback = inject(FeedbackDialogService);
   private readonly fb = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly isGlobalAdmin = computed(() => this.permissions.isGlobalAdmin());
 
@@ -174,6 +176,12 @@ export class QuestionnaireFormDialogComponent implements OnInit {
       this.readOnly = true;
     }
 
+    this.form.controls.knowledgeCategoryId.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.selectedQuestionId = null;
+      });
+
     forkJoin({
       categories: this.categoryApi.list({ isActive: true }, 0, 500),
       questions: this.questionApi.list({ isActive: true }, 0, 500),
@@ -217,7 +225,16 @@ export class QuestionnaireFormDialogComponent implements OnInit {
 
   get unassignedQuestions(): QuestionItem[] {
     const assignedIds = new Set(this.assignedQuestions.map((q) => q.questionId));
-    return this.availableQuestions.filter((q) => !assignedIds.has(q.id));
+    const categoryId = this.form.controls.knowledgeCategoryId.value;
+    return this.availableQuestions.filter((q) => {
+      if (assignedIds.has(q.id)) {
+        return false;
+      }
+      if (categoryId == null) {
+        return true;
+      }
+      return q.knowledgeCategoryId === categoryId;
+    });
   }
 
   get lockedHintLabel(): string {
