@@ -2,7 +2,9 @@ export function catalogImportTitle(catalogLabel: string): string {
   return $localize`:@@catalogImport.title:Importar ${catalogLabel}:catalogLabel:`;
 }
 
-export const CATALOG_IMPORT_HINT = $localize`:@@catalogImport.hint:Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; Importar escribe solo las filas válidas.`;
+export const CATALOG_IMPORT_HINT = $localize`:@@catalogImport.hint:Descargue la plantilla, complete los datos y suba el archivo CSV. Un archivo, máx. 10 MB y 1.000 filas. Al seleccionar el archivo se valida automáticamente; Importar escribe solo las filas válidas.`;
+export const CATALOG_IMPORT_FILE_TOO_LARGE = $localize`:@@catalogImport.fileTooLarge:El archivo supera 10 MB.`;
+export const CATALOG_CSV_MAX_FILE_BYTES = 10 * 1024 * 1024;
 export const CATALOG_IMPORT_DOWNLOAD_TEMPLATE = $localize`:@@catalogImport.downloadTemplate:Descargar plantilla`;
 export const CATALOG_IMPORT_PICK_FILE = $localize`:@@catalogImport.pickFile:Seleccionar archivo`;
 export const CATALOG_IMPORT_DOWNLOAD_ERRORS = $localize`:@@catalogImport.downloadErrors:Descargar reporte de errores`;
@@ -54,7 +56,7 @@ export function localizeCatalogCsvStructureErrors(errors: string[]): string {
   return errors.map(localizeCatalogCsvStructureError).filter(Boolean).join(' ');
 }
 
-export const CATALOG_IMPORT_GENDER_HINT = $localize`:@@catalogImport.gender.hint:Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.`;
+export const CATALOG_IMPORT_GENDER_HINT = $localize`:@@catalogImport.gender.hint:Descargue la plantilla, complete los datos y suba el archivo CSV. Un archivo, máx. 10 MB y 1.000 filas. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.`;
 export const CATALOG_IMPORT_GENDER_SUMMARY_VALIDATION = $localize`:@@catalogImport.gender.summaryValidation:Resumen global de validaciones`;
 export const CATALOG_IMPORT_GENDER_SUMMARY_BY_ROWS = $localize`:@@catalogImport.gender.summaryByRows:Resumen de validaciones`;
 export const CATALOG_IMPORT_GENDER_SUMMARY_IMPORT = $localize`:@@catalogImport.gender.summaryImport:Resumen de importaciones`;
@@ -88,6 +90,8 @@ const GENDER_ISSUE_LABELS: Record<string, string> = {
   'bad-separator': $localize`:@@catalogImport.gender.issue.badSeparator:El separador debe ser punto y coma.`,
   'unclosed-quote': $localize`:@@catalogImport.gender.issue.unclosedQuote:Hay comillas sin cerrar.`,
   'invalid-encoding': $localize`:@@catalogImport.gender.issue.invalidEncoding:El fichero debe estar en UTF-8.`,
+  'file-too-large': $localize`:@@catalogImport.gender.issue.fileTooLarge:El archivo supera 10 MB.`,
+  'too-many-rows': $localize`:@@catalogImport.gender.issue.tooManyRows:El archivo supera 1.000 filas de datos.`,
   'code-required': $localize`:@@catalogImport.gender.issue.codeRequired:El código es obligatorio.`,
   'name-required': $localize`:@@catalogImport.gender.issue.nameRequired:El nombre es obligatorio.`,
   'legacy-id-invalid': $localize`:@@catalogImport.gender.issue.legacyIdInvalid:El legacyId debe ser un número entero.`,

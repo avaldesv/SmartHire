@@ -6659,7 +6659,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogImport.hint" datatype="html">
-        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; Importar escribe solo las filas válidas.</source>
+        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Un archivo, máx. 10 MB y 1.000 filas. Al seleccionar el archivo se valida automáticamente; Importar escribe solo las filas válidas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/catalog-import-labels.ts</context>
           <context context-type="linenumber">5</context>
@@ -6848,7 +6848,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogImport.gender.hint" datatype="html">
-        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</source>
+        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Un archivo, máx. 10 MB y 1.000 filas. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/catalog-import-labels.ts</context>
           <context context-type="linenumber">57</context>
@@ -7070,6 +7070,15 @@
           <context context-type="sourcefile">src/app/core/i18n/catalog-import-labels.ts</context>
           <context context-type="linenumber">90</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="catalogImport.fileTooLarge" datatype="html">
+        <source>El archivo supera 10 MB.</source>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.fileTooLarge" datatype="html">
+        <source>El archivo supera 10 MB.</source>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.tooManyRows" datatype="html">
+        <source>El archivo supera 1.000 filas de datos.</source>
       </trans-unit>
       <trans-unit id="catalogImport.gender.issue.codeRequired" datatype="html">
         <source>El código es obligatorio.</source>

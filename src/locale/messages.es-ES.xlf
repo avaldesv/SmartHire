@@ -3506,8 +3506,8 @@
         </target>
       </trans-unit>
       <trans-unit id="catalogImport.hint" datatype="html">
-        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; Importar escribe solo las filas válidas.</source>
-        <target>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; Importar escribe solo las filas válidas.</target>
+        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Un archivo, máx. 10 MB y 1.000 filas. Al seleccionar el archivo se valida automáticamente; Importar escribe solo las filas válidas.</source>
+        <target>Descargue la plantilla, complete los datos y suba el archivo CSV. Un archivo, máx. 10 MB y 1.000 filas. Al seleccionar el archivo se valida automáticamente; Importar escribe solo las filas válidas.</target>
       </trans-unit>
       <trans-unit id="catalogImport.downloadTemplate" datatype="html">
         <source>Descargar plantilla</source>
@@ -3614,8 +3614,8 @@
         <target>Faltan columnas requeridas:</target>
       </trans-unit>
       <trans-unit id="catalogImport.gender.hint" datatype="html">
-        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</source>
-        <target>Descargue la plantilla, complete los datos y suba el archivo CSV. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</target>
+        <source>Descargue la plantilla, complete los datos y suba el archivo CSV. Un archivo, máx. 10 MB y 1.000 filas. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</source>
+        <target>Descargue la plantilla, complete los datos y suba el archivo CSV. Un archivo, máx. 10 MB y 1.000 filas. Al seleccionar el archivo se valida automáticamente; se importarán solo las filas válidas.</target>
       </trans-unit>
       <trans-unit id="catalogImport.gender.summaryValidation" datatype="html">
         <source>Resumen global de validaciones</source>
@@ -3740,6 +3740,18 @@
       <trans-unit id="catalogImport.gender.issue.invalidEncoding" datatype="html">
         <source>El fichero debe estar en UTF-8.</source>
         <target>El fichero debe estar en UTF-8.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.fileTooLarge" datatype="html">
+        <source>El archivo supera 10 MB.</source>
+        <target>El archivo supera 10 MB.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.fileTooLarge" datatype="html">
+        <source>El archivo supera 10 MB.</source>
+        <target>El archivo supera 10 MB.</target>
+      </trans-unit>
+      <trans-unit id="catalogImport.gender.issue.tooManyRows" datatype="html">
+        <source>El archivo supera 1.000 filas de datos.</source>
+        <target>El archivo supera 1.000 filas de datos.</target>
       </trans-unit>
       <trans-unit id="catalogImport.gender.issue.codeRequired" datatype="html">
         <source>El código es obligatorio.</source>

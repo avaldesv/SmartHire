@@ -125,6 +125,7 @@ describe('shared CSV dialog membership', () => {
     expect(localizeSharedCsvIssue('missing-column', 'marital-statuses', 'Estados civiles')).toContain(
       'columnas obligatorias',
     );
+    expect(localizeSharedCsvIssue('too-many-rows', 'neighborhoods', 'Colonias')).toContain('1.000 filas');
   });
 });
 
@@ -213,6 +214,29 @@ describe('CatalogCsvImportDialogComponent first wave', () => {
     const { fixture } = setup('position-statuses');
     expect(fixture.nativeElement.querySelector('.gender-summary')).toBeNull();
     expect(fixture.nativeElement.querySelector('.preview-summary-table')).not.toBeNull();
+  });
+
+  it('does not validate a file larger than 10 MB', () => {
+    const validateImport = jasmine.createSpy('validateImport');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [CatalogCsvImportDialogComponent],
+      providers: [
+        provideNoopAnimations(),
+        { provide: MatDialogRef, useValue: { updateSize: () => undefined, close: () => undefined } },
+        { provide: MAT_DIALOG_DATA, useValue: { catalogKey: 'neighborhoods', catalogLabel: 'Colonias' } },
+        { provide: CatalogImportExportService, useValue: { validateImport } },
+      ],
+    });
+    const fixture = TestBed.createComponent(CatalogCsvImportDialogComponent);
+    fixture.detectChanges();
+    const component = fixture.componentInstance;
+    const file = new File(['x'], 'neighborhoods.csv', { type: 'text/csv' });
+    Object.defineProperty(file, 'size', { value: 10 * 1024 * 1024 + 1 });
+    component.onFileSelected({ target: { files: [file], value: '' } } as unknown as Event);
+    expect(validateImport).not.toHaveBeenCalled();
+    expect(component.selectedFile).toBeNull();
+    expect(component.errorMessage).toContain('10 MB');
   });
 
   it('does not call import/rows when there are no valid rows', () => {
