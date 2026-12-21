@@ -19,7 +19,10 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { catchError, debounceTime, distinctUntilChanged, filter, forkJoin, map, of, switchMap } from 'rxjs';
 import { AppPermissions } from '../../../../core/auth/app-permissions';
-import { catalogDialogConfig } from '../../../../core/dialog/catalog-dialog.constants';
+import {
+  CATALOG_FORM_DIALOG_PANEL_CLASS,
+  catalogDialogConfig,
+} from '../../../../core/dialog/catalog-dialog.constants';
 import { FeedbackDialogService } from '../../../../core/feedback/feedback-dialog.service';
 import {
   FEEDBACK_GENERIC_INFO_TITLE,
@@ -1589,11 +1592,11 @@ export class PositionsTableComponent implements OnInit {
     positionName?: string | null,
   ): void {
     this.dialog.open(PublicationGenerateDialogComponent, {
-      ...catalogDialogConfig('1176px', {
-        maxWidth: '98vw',
-        maxHeight: '95vh',
-        height: '95vh',
+      ...catalogDialogConfig('720px', {
+        maxWidth: '96vw',
+        maxHeight: '92vh',
         autoFocus: 'first-heading',
+        panelClass: [CATALOG_FORM_DIALOG_PANEL_CLASS, 'sh-publication-generate-dialog-panel'],
       }),
       data: { positionId, contactEmail, contactPhone, positionName } as PublicationGenerateDialogData,
     });

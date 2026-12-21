@@ -1,14 +1,16 @@
-<sh-modal-form [title]="currentTitle" contentClass="dialog-body">
+<sh-modal-form [title]="currentTitle" [subtitle]="currentSubtitle" contentClass="dialog-body">
   @if (step === 'channels') {
-    <p class="channels-subtitle">{{ channelsSubtitle }}</p>
     @if (loadingChannels) {
       <div class="loading-wrap"><mat-spinner diameter="36" /></div>
     } @else {
       <div class="channel-cards">
         @for (channel of channels; track channel.platformId) {
           <button type="button" class="channel-card" (click)="selectChannel(channel)">
-            <mat-icon>{{ channel.code === 'EMAIL' ? 'email' : channel.code === 'WHATSAPP' ? 'chat' : 'public' }}</mat-icon>
+            <span class="channel-icon" [attr.data-code]="channel.code">
+              <mat-icon>{{ channelIcon(channel.code) }}</mat-icon>
+            </span>
             <strong>{{ channel.name }}</strong>
+            <small>{{ channelHint(channel.code) }}</small>
           </button>
         }
       </div>
@@ -17,20 +19,27 @@
     @if (loadingPages) {
       <div class="loading-wrap"><mat-spinner diameter="36" /></div>
     } @else if (!facebookPages.length) {
-      <p class="preview-empty">{{ facebookPagesEmpty }}</p>
+      <p class="pages-empty">{{ facebookPagesEmpty }}</p>
     } @else {
+      <div class="pages-toolbar">
+        <button type="button" class="pages-select-all" (click)="toggleAllPages()">
+          {{ allPagesSelected ? facebookDeselectAllLabel : facebookSelectAllLabel }}
+        </button>
+      </div>
       <div class="facebook-pages">
-        @for (page of facebookPages; track page.profileId + '-' + page.pageId) {
-          <label class="facebook-page-row">
-            <mat-checkbox
-              [checked]="isPageSelected(page)"
-              (change)="togglePage(page, $event.checked)"
-            />
-            <span>
-              <strong>{{ page.pageName }}</strong>
-              <small>{{ page.profileName }}</small>
-            </span>
-          </label>
+        @for (group of pageGroups; track group.profileId) {
+          <section class="page-group">
+            <h4>{{ group.profileName }}</h4>
+            @for (page of group.pages; track page.profileId + '-' + page.pageId) {
+              <label class="facebook-page-row">
+                <mat-checkbox
+                  [checked]="isPageSelected(page)"
+                  (change)="togglePage(page, $event.checked)"
+                />
+                <span>{{ page.pageName }}</span>
+              </label>
+            }
+          </section>
         }
       </div>
     }
@@ -41,12 +50,12 @@
           <div class="section-block">
             <div class="section-title">{{ contactSectionLabel }}</div>
 
-            <mat-form-field appearance="outline" class="full-field contact-email-readonly">
+            <mat-form-field appearance="outline" class="full-field contact-email-readonly" subscriptSizing="dynamic">
               <mat-label>{{ fieldEmail }}</mat-label>
               <input matInput type="email" formControlName="contactEmail" readonly tabindex="-1" />
             </mat-form-field>
 
-            <mat-form-field appearance="outline" class="full-field">
+            <mat-form-field appearance="outline" class="full-field" subscriptSizing="dynamic">
               <mat-label>{{ fieldPhone }}</mat-label>
               <input matInput formControlName="contactPhone" />
             </mat-form-field>
@@ -60,7 +69,7 @@
               />
 
               @if (selectedChannel?.code === 'EMAIL') {
-                <mat-form-field appearance="outline" class="half-field" [formGroup]="formatForm">
+                <mat-form-field appearance="outline" class="half-field" subscriptSizing="dynamic" [formGroup]="formatForm">
                   <mat-label>{{ fieldFormat }}</mat-label>
                   <mat-select formControlName="format" (selectionChange)="onFormatChange()">
                     @for (option of formatOptions; track option.value) {
@@ -100,7 +109,7 @@
           @if (selectedChannel?.code === 'EMAIL') {
             <div class="section-block section-block--separated">
               <div class="section-title">{{ emailSectionLabel }}</div>
-              <mat-form-field appearance="outline" class="full-field">
+              <mat-form-field appearance="outline" class="full-field" subscriptSizing="dynamic">
                 <mat-label>{{ fieldShareEmail }}</mat-label>
                 <input matInput type="email" formControlName="email" />
               </mat-form-field>
@@ -118,7 +127,7 @@
           @if (selectedChannel?.code === 'FACEBOOK') {
             <div class="section-block section-block--separated">
               <div class="section-title">{{ facebookSectionLabel }}</div>
-              <mat-form-field appearance="outline" class="full-field" [formGroup]="configForm">
+              <mat-form-field appearance="outline" class="full-field" subscriptSizing="dynamic" [formGroup]="configForm">
                 <mat-label>{{ fieldCaption }}</mat-label>
                 <textarea matInput rows="4" formControlName="caption"></textarea>
               </mat-form-field>
@@ -189,7 +198,7 @@
     @if (step === 'pages') {
       <button mat-stroked-button type="button" (click)="backToCompose()">{{ backLabel }}</button>
       <button mat-flat-button color="primary" type="button" [disabled]="!canPublishFacebook" (click)="publishFacebook()">
-        {{ publishingFacebook ? facebookLoadingLabel : facebookPublishLabel }}
+        {{ facebookPublishLabel }}
       </button>
     }
     <button mat-stroked-button type="button" (click)="close()">{{ closeLabel }}</button>
