@@ -1,0 +1,34 @@
+<sh-modal-form [title]="title" contentClass="dialog-body">
+  @if (loading) {
+    <div class="loading-wrap"><mat-spinner diameter="36" /></div>
+  } @else {
+    <form [formGroup]="form" class="profile-form">
+      <sh-filterable-select
+        [label]="fieldPlatform"
+        [options]="platformOptions"
+        formControlName="platformId"
+      />
+      <mat-form-field appearance="outline">
+        <mat-label>{{ fieldName }}</mat-label>
+        <input matInput formControlName="name" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ fieldToken }}</mat-label>
+        <input matInput type="password" formControlName="accessToken" autocomplete="new-password" />
+        @if (editingId) {
+          <mat-hint>{{ fieldTokenHint }}</mat-hint>
+        }
+      </mat-form-field>
+      @if (editingId) {
+        <mat-checkbox formControlName="isActive">{{ fieldActive }}</mat-checkbox>
+      }
+    </form>
+  }
+
+  <div shModalActions>
+    <button mat-stroked-button type="button" (click)="cancel()">{{ cancelLabel }}</button>
+    <button mat-flat-button color="primary" type="button" [disabled]="saving || loading" (click)="save()">
+      {{ saving ? savingLabel : saveLabel }}
+    </button>
+  </div>
+</sh-modal-form>

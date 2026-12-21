@@ -50,5 +50,26 @@ export const PUBGEN_PREVIEW_LOADING = $localize`:@@publicationGenerate.preview.l
 
 export const PUBGEN_ERROR_LOAD_CONTACT = $localize`:@@publicationGenerate.errors.loadContact:No se pudo obtener la información de contacto de la posición`;
 export const PUBGEN_ERROR_GENERATE = $localize`:@@publicationGenerate.errors.generate:No se pudo generar el anuncio`;
+export const PUBGEN_CHANNELS_TITLE = $localize`:@@publicationGenerate.channels.title:Elige dónde publicar`;
+export const PUBGEN_CHANNELS_SUBTITLE = $localize`:@@publicationGenerate.channels.subtitle:Email y WhatsApp siempre están disponibles. Facebook aparece si la red está habilitada y hay un perfil activo.`;
+export const PUBGEN_CHANNELS_ERROR = $localize`:@@publicationGenerate.channels.error:No se pudieron cargar las plataformas`;
+export const PUBGEN_FIELD_TEMPLATE = $localize`:@@publicationGenerate.field.template:Plantilla`;
+export const PUBGEN_BACK = $localize`:@@publicationGenerate.back:Volver`;
+export const PUBGEN_FACEBOOK_SECTION = $localize`:@@publicationGenerate.facebook.section:Facebook`;
+export const PUBGEN_FIELD_CAPTION = $localize`:@@publicationGenerate.field.caption:Texto de la publicación`;
+export const PUBGEN_SHARE_FACEBOOK = $localize`:@@publicationGenerate.share.facebook:Compartir`;
+export const PUBGEN_FACEBOOK_PAGES_TITLE = $localize`:@@publicationGenerate.facebook.pagesTitle:Páginas de Facebook`;
+export const PUBGEN_FACEBOOK_PAGES_EMPTY = $localize`:@@publicationGenerate.facebook.pagesEmpty:No se encontraron páginas para los perfiles configurados`;
+export const PUBGEN_FACEBOOK_PAGES_ERROR = $localize`:@@publicationGenerate.facebook.pagesError:No se pudieron listar las páginas de Facebook`;
+export const PUBGEN_FACEBOOK_PUBLISH = $localize`:@@publicationGenerate.facebook.publish:Publicar selección`;
+export const PUBGEN_FACEBOOK_SUCCESS = $localize`:@@publicationGenerate.facebook.success:Publicación enviada a Facebook`;
+export const PUBGEN_FACEBOOK_PARTIAL = $localize`:@@publicationGenerate.facebook.partial:Algunas páginas se publicaron y otras fallaron`;
+export const PUBGEN_FACEBOOK_ERROR = $localize`:@@publicationGenerate.facebook.error:No se pudo publicar en Facebook`;
+export const PUBGEN_FACEBOOK_LOADING = $localize`:@@publicationGenerate.facebook.loading:Publicando en Facebook…`;
+export const PUBGEN_NO_TEMPLATE_PLATFORM = $localize`:@@publicationGenerate.errors.noTemplatePlatform:No hay plantillas activas para esta plataforma`;
+
+export function pubgenFacebookCaptionDefault(positionName: string): string {
+  return $localize`:@@publicationGenerate.facebook.captionDefault:Estamos buscando ${positionName}:positionName:. Postúlate.`;
+}
 
 export const PUBGEN_SNACK_CLOSE = $localize`:@@common.close:Cerrar`;

@@ -1,128 +1,197 @@
-<sh-modal-form [title]="dialogTitle" contentClass="dialog-body">
-  <div class="generate-layout">
-    <section class="form-column" [attr.aria-label]="dialogTitle">
-      <form [formGroup]="configForm" class="column-form">
-        <div class="section-block">
-          <div class="section-title">{{ contactSectionLabel }}</div>
-
-          <mat-form-field appearance="outline" class="full-field contact-email-readonly">
-            <mat-label>{{ fieldEmail }}</mat-label>
-            <input matInput type="email" formControlName="contactEmail" readonly tabindex="-1" />
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="full-field">
-            <mat-label>{{ fieldPhone }}</mat-label>
-            <input matInput formControlName="contactPhone" />
-          </mat-form-field>
-
-          <div class="field-row">
-            <sh-filterable-select
-              class="half-field"
-              [label]="fieldLocale"
-              [options]="localeOptions"
-              formControlName="locale"
-            />
-
-            <mat-form-field appearance="outline" class="half-field" [formGroup]="formatForm">
-              <mat-label>{{ fieldFormat }}</mat-label>
-              <mat-select formControlName="format" (selectionChange)="onFormatChange()">
-                @for (option of formatOptions; track option.value) {
-                  <mat-option [value]="option.value">{{ option.label }}</mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-          </div>
-        </div>
-      </form>
-
-      <form [formGroup]="shareForm" class="column-form share-form">
-        <div class="section-block section-block--separated">
-          <div class="section-title">{{ whatsappSectionLabel }}</div>
-
-          <sh-phone-fields
-            [form]="shareForm"
-            prefixControl="countryPrefix"
-            phoneControl="phoneNumber"
-          />
-
-          <button
-            mat-flat-button
-            color="primary"
-            type="button"
-            class="action-btn"
-            [disabled]="!canShareWhatsApp"
-            [matTooltip]="formatForm.controls.format.value !== 'JPG' ? shareJpgHint : ''"
-            (click)="shareWhatsApp()"
-          >
-            @if (sharing) {
-              <mat-spinner diameter="18" />
-            } @else {
-              <mat-icon>share</mat-icon>
-            }
-            {{ sharing ? shareLoadingLabel : shareWhatsAppLabel }}
+<sh-modal-form [title]="currentTitle" contentClass="dialog-body">
+  @if (step === 'channels') {
+    <p class="channels-subtitle">{{ channelsSubtitle }}</p>
+    @if (loadingChannels) {
+      <div class="loading-wrap"><mat-spinner diameter="36" /></div>
+    } @else {
+      <div class="channel-cards">
+        @for (channel of channels; track channel.platformId) {
+          <button type="button" class="channel-card" (click)="selectChannel(channel)">
+            <mat-icon>{{ channel.code === 'EMAIL' ? 'email' : channel.code === 'WHATSAPP' ? 'chat' : 'public' }}</mat-icon>
+            <strong>{{ channel.name }}</strong>
           </button>
-        </div>
-
-        <div class="section-block section-block--separated">
-          <div class="section-title">{{ emailSectionLabel }}</div>
-
-          <mat-form-field appearance="outline" class="full-field">
-            <mat-label>{{ fieldShareEmail }}</mat-label>
-            <input matInput type="email" formControlName="email" />
-          </mat-form-field>
-
-          <button mat-stroked-button type="button" class="action-btn" [disabled]="!canSendEmail" (click)="sendEmail()">
-            @if (sendingEmail) {
-              <mat-spinner diameter="18" />
-            } @else {
-              <mat-icon>email</mat-icon>
-            }
-            {{ sendingEmail ? emailLoadingLabel : sendEmailLabel }}
-          </button>
-        </div>
-
-        <div class="section-block section-block--separated">
-          <div class="section-title">{{ downloadLabel }}</div>
-          <button
-            mat-stroked-button
-            type="button"
-            class="download-btn"
-            [disabled]="generating || (!previewImageSrc && !previewPdfUrl)"
-            (click)="download()"
-          >
-            <mat-icon>download</mat-icon>
-            {{ downloadLabel }}
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <aside class="preview-panel" aria-live="polite">
-      <div class="preview-header">
-        <h4>{{ previewTitle }}</h4>
-        @if (generating) {
-          <span class="preview-status">
-            <mat-spinner diameter="16" />
-            {{ previewLoadingLabel }}
-          </span>
         }
       </div>
-
-      @if (previewImageSrc || previewPdfUrl) {
-        @if (isPdf && previewPdfUrl) {
-          <iframe class="preview-frame" [src]="previewPdfUrl" [title]="previewPdfAria"></iframe>
-        } @else if (previewImageSrc) {
-          <div class="preview-image-wrap">
-            <img class="preview-image" [src]="previewImageSrc" alt="" />
-          </div>
+    }
+  } @else if (step === 'pages') {
+    @if (loadingPages) {
+      <div class="loading-wrap"><mat-spinner diameter="36" /></div>
+    } @else if (!facebookPages.length) {
+      <p class="preview-empty">{{ facebookPagesEmpty }}</p>
+    } @else {
+      <div class="facebook-pages">
+        @for (page of facebookPages; track page.profileId + '-' + page.pageId) {
+          <label class="facebook-page-row">
+            <mat-checkbox
+              [checked]="isPageSelected(page)"
+              (change)="togglePage(page, $event.checked)"
+            />
+            <span>
+              <strong>{{ page.pageName }}</strong>
+              <small>{{ page.profileName }}</small>
+            </span>
+          </label>
         }
-      } @else {
-        <p class="preview-empty">{{ previewEmptyMessage }}</p>
-      }
-    </aside>
-  </div>
+      </div>
+    }
+  } @else {
+    <div class="generate-layout">
+      <section class="form-column" [attr.aria-label]="dialogTitle">
+        <form [formGroup]="configForm" class="column-form">
+          <div class="section-block">
+            <div class="section-title">{{ contactSectionLabel }}</div>
+
+            <mat-form-field appearance="outline" class="full-field contact-email-readonly">
+              <mat-label>{{ fieldEmail }}</mat-label>
+              <input matInput type="email" formControlName="contactEmail" readonly tabindex="-1" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-field">
+              <mat-label>{{ fieldPhone }}</mat-label>
+              <input matInput formControlName="contactPhone" />
+            </mat-form-field>
+
+            <div class="field-row">
+              <sh-filterable-select
+                class="half-field"
+                [label]="fieldTemplate"
+                [options]="templateOptions"
+                formControlName="templateId"
+              />
+
+              @if (selectedChannel?.code === 'EMAIL') {
+                <mat-form-field appearance="outline" class="half-field" [formGroup]="formatForm">
+                  <mat-label>{{ fieldFormat }}</mat-label>
+                  <mat-select formControlName="format" (selectionChange)="onFormatChange()">
+                    @for (option of formatOptions; track option.value) {
+                      <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              }
+            </div>
+          </div>
+        </form>
+
+        <form [formGroup]="shareForm" class="column-form share-form">
+          @if (selectedChannel?.code === 'WHATSAPP') {
+            <div class="section-block section-block--separated">
+              <div class="section-title">{{ whatsappSectionLabel }}</div>
+              <sh-phone-fields [form]="shareForm" prefixControl="countryPrefix" phoneControl="phoneNumber" />
+              <button
+                mat-flat-button
+                color="primary"
+                type="button"
+                class="action-btn"
+                [disabled]="!canShareWhatsApp"
+                [matTooltip]="formatForm.controls.format.value !== 'JPG' ? shareJpgHint : ''"
+                (click)="shareWhatsApp()"
+              >
+                @if (sharing) {
+                  <mat-spinner diameter="18" />
+                } @else {
+                  <mat-icon>share</mat-icon>
+                }
+                {{ sharing ? shareLoadingLabel : shareWhatsAppLabel }}
+              </button>
+            </div>
+          }
+
+          @if (selectedChannel?.code === 'EMAIL') {
+            <div class="section-block section-block--separated">
+              <div class="section-title">{{ emailSectionLabel }}</div>
+              <mat-form-field appearance="outline" class="full-field">
+                <mat-label>{{ fieldShareEmail }}</mat-label>
+                <input matInput type="email" formControlName="email" />
+              </mat-form-field>
+              <button mat-stroked-button type="button" class="action-btn" [disabled]="!canSendEmail" (click)="sendEmail()">
+                @if (sendingEmail) {
+                  <mat-spinner diameter="18" />
+                } @else {
+                  <mat-icon>email</mat-icon>
+                }
+                {{ sendingEmail ? emailLoadingLabel : sendEmailLabel }}
+              </button>
+            </div>
+          }
+
+          @if (selectedChannel?.code === 'FACEBOOK') {
+            <div class="section-block section-block--separated">
+              <div class="section-title">{{ facebookSectionLabel }}</div>
+              <mat-form-field appearance="outline" class="full-field" [formGroup]="configForm">
+                <mat-label>{{ fieldCaption }}</mat-label>
+                <textarea matInput rows="4" formControlName="caption"></textarea>
+              </mat-form-field>
+              <button
+                mat-flat-button
+                color="primary"
+                type="button"
+                class="action-btn"
+                [disabled]="!canOpenFacebookPages || loadingPages"
+                (click)="openFacebookPages()"
+              >
+                @if (loadingPages) {
+                  <mat-spinner diameter="18" />
+                } @else {
+                  <mat-icon>public</mat-icon>
+                }
+                {{ shareFacebookLabel }}
+              </button>
+            </div>
+          }
+
+          <div class="section-block section-block--separated">
+            <div class="section-title">{{ downloadLabel }}</div>
+            <button
+              mat-stroked-button
+              type="button"
+              class="download-btn"
+              [disabled]="generating || (!previewImageSrc && !previewPdfUrl)"
+              (click)="download()"
+            >
+              <mat-icon>download</mat-icon>
+              {{ downloadLabel }}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="preview-panel" aria-live="polite">
+        <div class="preview-header">
+          <h4>{{ previewTitle }}</h4>
+          @if (generating) {
+            <span class="preview-status">
+              <mat-spinner diameter="16" />
+              {{ previewLoadingLabel }}
+            </span>
+          }
+        </div>
+
+        @if (previewImageSrc || previewPdfUrl) {
+          @if (isPdf && previewPdfUrl) {
+            <iframe class="preview-frame" [src]="previewPdfUrl" [title]="previewPdfAria"></iframe>
+          } @else if (previewImageSrc) {
+            <div class="preview-image-wrap">
+              <img class="preview-image" [src]="previewImageSrc" alt="" />
+            </div>
+          }
+        } @else {
+          <p class="preview-empty">{{ previewEmptyMessage }}</p>
+        }
+      </aside>
+    </div>
+  }
 
   <div shModalActions>
+    @if (step === 'compose') {
+      <button mat-stroked-button type="button" (click)="backToChannels()">{{ backLabel }}</button>
+    }
+    @if (step === 'pages') {
+      <button mat-stroked-button type="button" (click)="backToCompose()">{{ backLabel }}</button>
+      <button mat-flat-button color="primary" type="button" [disabled]="!canPublishFacebook" (click)="publishFacebook()">
+        {{ publishingFacebook ? facebookLoadingLabel : facebookPublishLabel }}
+      </button>
+    }
     <button mat-stroked-button type="button" (click)="close()">{{ closeLabel }}</button>
   </div>
 </sh-modal-form>

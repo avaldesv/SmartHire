@@ -12,13 +12,10 @@
 
           <sh-filterable-select
             class="locale-field"
-            [label]="fieldLocale"
-            [options]="localeOptions"
-            formControlName="locale"
+            [label]="fieldPlatform"
+            [options]="platformOptions"
+            formControlName="platformId"
           />
-          @if (localeHint) {
-            <p class="locale-hint">{{ localeHint }}</p>
-          }
         </div>
 
         <mat-form-field appearance="outline" class="html-field">

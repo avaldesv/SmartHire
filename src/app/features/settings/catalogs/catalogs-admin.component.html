@@ -432,6 +432,7 @@
           <form [formGroup]="companyForm" class="company-integrations-form company-integrations-form--split" (ngSubmit)="saveCompany()">
             <nav class="company-nav" [attr.aria-label]="companyNavAria">
               @for (item of companyNavItems; track item.id) {
+                @if (item.id !== 'socialNetworks' || isGlobalAdmin()) {
                 <button
                   type="button"
                   class="company-nav__item"
@@ -441,6 +442,7 @@
                   <mat-icon>{{ item.icon }}</mat-icon>
                   <span>{{ item.label }}</span>
                 </button>
+                }
               }
             </nav>
             <div class="company-nav-content">
@@ -828,6 +830,23 @@
                 }
               </div>
               <p class="company-channel__footnote">{{ companyExamModalityFootnote }}</p>
+            </section>
+            }
+
+            @if (companyActiveSection === 'socialNetworks' && isGlobalAdmin()) {
+            <section class="company-section">
+              <h3 class="company-section__title">{{ companySectionSocial }}</h3>
+              <p class="company-channel__footnote">{{ companySocialHint }}</p>
+              <div class="company-social-list">
+                @for (platform of companySocialPlatforms; track platform.platformId) {
+                  <mat-checkbox
+                    [checked]="platform.enabled"
+                    (change)="toggleCompanySocialPlatform(platform.platformId, $event.checked)"
+                  >
+                    {{ platform.name }}
+                  </mat-checkbox>
+                }
+              </div>
             </section>
             }
 

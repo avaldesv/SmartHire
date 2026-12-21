@@ -16,8 +16,18 @@ export class PublicationTemplateApiService {
   private readonly http = inject(HttpClient);
   private readonly api = inject(ApiClientService);
 
-  list(page = 0, size = 10): Observable<{ items: PublicationTemplateItem[]; total: number }> {
-    const body = { isActive: null, filters: [], ordersBy: ['name:asc'] as string[] };
+  list(
+    page = 0,
+    size = 10,
+    platformId?: number | null,
+    isActive: boolean | null = null,
+  ): Observable<{ items: PublicationTemplateItem[]; total: number }> {
+    const body = {
+      platformId: platformId ?? null,
+      isActive,
+      filters: [],
+      ordersBy: ['name:asc'] as string[],
+    };
     return this.http
       .post<PublicationTemplateListResponse>(this.api.apiUrl('/api/v1/publication-templates/list'), body, {
         headers: this.api.buildHeaders(page, size),

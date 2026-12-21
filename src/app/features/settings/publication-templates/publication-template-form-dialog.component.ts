@@ -8,7 +8,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FeedbackDialogService } from '../../../core/feedback/feedback-dialog.service';
 import { FEEDBACK_GENERIC_WARNING_TITLE } from '../../../core/i18n/feedback-labels';
-import { CATALOG_MSG_LOAD_PORTAL_LANGUAGES } from '../../../core/i18n/catalog-messages-labels';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import {
   Subscription,
@@ -24,25 +23,22 @@ import {
   PUBTEMPLATES_DIALOG_EDIT,
   PUBTEMPLATES_DIALOG_NEW,
   PUBTEMPLATES_ERRORS_LOAD,
-  PUBTEMPLATES_ERRORS_NO_LOCALES,
+  PUBTEMPLATES_ERRORS_NO_PLATFORMS,
   PUBTEMPLATES_ERRORS_PREVIEW,
   PUBTEMPLATES_ERRORS_SAVE,
   PUBTEMPLATES_FIELD_ACTIVE,
   PUBTEMPLATES_FIELD_DEFAULT,
   PUBTEMPLATES_FIELD_HTML_BODY,
-  PUBTEMPLATES_FIELD_LOCALE,
+  PUBTEMPLATES_FIELD_PLATFORM,
   PUBTEMPLATES_FIELD_NAME,
-  PUBTEMPLATES_LOCALE_HINT_CREATE,
-  PUBTEMPLATES_LOCALE_HINT_EDIT,
   PUBTEMPLATES_PREVIEW_EMPTY,
   PUBTEMPLATES_PREVIEW_LOADING,
   PUBTEMPLATES_PREVIEW_TITLE,
   PUBTEMPLATES_SAVE,
   PUBTEMPLATES_SAVING,
 } from '../../../core/i18n/publication-templates-labels';
-import { PortalLanguageCatalogService } from '../../../core/services/portal-language-catalog.service';
 import { PublicationTemplateApiService } from '../../../core/services/publication-template-api.service';
-import { PortalLanguage } from '../../../shared/models/portal-language.model';
+import { SocialPlatformApiService } from '../../../core/services/social-platform-api.service';
 import { PublicationTemplateItem } from '../../../shared/models/publication-template.model';
 import {
   ShModalActionsDirective,
@@ -53,8 +49,6 @@ import { ShFilterableSelectComponent } from '../../../shared/components/filterab
 
 export interface PublicationTemplateFormDialogData {
   templateId?: number;
-  /** Locales that already have a template (exact catalog form, e.g. es-MX). */
-  usedLocales?: string[];
 }
 
 @Component({
@@ -82,10 +76,9 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
   private readonly feedback = inject(FeedbackDialogService);
   private readonly fb = inject(FormBuilder);
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly portalLanguagesCatalog = inject(PortalLanguageCatalogService);
+  private readonly socialPlatformApi = inject(SocialPlatformApiService);
 
-  localeOptions: { value: string; label: string }[] = [];
-  localeHint = '';
+  platformOptions: { value: number; label: string }[] = [];
 
   loading = true;
   saving = false;
@@ -96,7 +89,7 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
   readonly dialogNew = PUBTEMPLATES_DIALOG_NEW;
   readonly dialogEdit = PUBTEMPLATES_DIALOG_EDIT;
   readonly fieldName = PUBTEMPLATES_FIELD_NAME;
-  readonly fieldLocale = PUBTEMPLATES_FIELD_LOCALE;
+  readonly fieldPlatform = PUBTEMPLATES_FIELD_PLATFORM;
   readonly fieldHtmlBody = PUBTEMPLATES_FIELD_HTML_BODY;
   readonly fieldDefault = PUBTEMPLATES_FIELD_DEFAULT;
   readonly fieldActive = PUBTEMPLATES_FIELD_ACTIVE;
@@ -109,7 +102,7 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
 
   readonly form = this.fb.nonNullable.group({
     name: ['', Validators.required],
-    locale: ['es-MX', Validators.required],
+    platformId: [0, Validators.required],
     htmlBody: ['', Validators.required],
     isDefault: [false],
     isActive: [true],
@@ -117,25 +110,30 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
 
   private previewSub: Subscription | null = null;
   private livePreviewEnabled = false;
-  private portalLanguages: PortalLanguage[] = [];
 
   get title(): string {
     return this.editingId ? this.dialogEdit : this.dialogNew;
   }
 
   ngOnInit(): void {
-    this.portalLanguagesCatalog.load().subscribe({
-      next: (languages) => {
-        this.portalLanguages = languages;
-        if (!this.editingId) {
-          this.setupCreateLocales();
+    this.socialPlatformApi.list({ isActive: true }).subscribe({
+      next: (platforms) => {
+        this.platformOptions = platforms.map((item) => ({ value: item.id, label: item.name }));
+        if (!this.platformOptions.length) {
+          this.loading = false;
+          this.feedback.showWarning(FEEDBACK_GENERIC_WARNING_TITLE, PUBTEMPLATES_ERRORS_NO_PLATFORMS);
+          this.dialogRef.close(false);
           return;
         }
-        this.localeHint = PUBTEMPLATES_LOCALE_HINT_EDIT;
+        if (!this.editingId) {
+          this.form.controls.platformId.setValue(this.platformOptions[0].value, { emitEvent: false });
+          this.loading = false;
+          this.enableLivePreview();
+          return;
+        }
         this.api.getById(this.editingId).subscribe({
           next: (template) => {
             this.patchForm(template);
-            this.setupEditLocales(template.locale);
             this.loading = false;
             this.enableLivePreview();
           },
@@ -148,58 +146,10 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
       },
       error: (err) => {
         this.loading = false;
-        this.feedback.showApiError(err, { fallbackMessage: CATALOG_MSG_LOAD_PORTAL_LANGUAGES });
+        this.feedback.showApiError(err, { fallbackMessage: PUBTEMPLATES_ERRORS_LOAD });
         this.dialogRef.close(false);
       },
     });
-  }
-
-  private setupCreateLocales(): void {
-    this.localeHint = PUBTEMPLATES_LOCALE_HINT_CREATE;
-    const available = this.availableLocaleOptions(null);
-    this.localeOptions = available;
-    if (available.length === 0) {
-      this.loading = false;
-      this.feedback.showWarning(FEEDBACK_GENERIC_WARNING_TITLE, PUBTEMPLATES_ERRORS_NO_LOCALES);
-      this.dialogRef.close(false);
-      return;
-    }
-    this.form.controls.locale.setValue(available[0].value, { emitEvent: false });
-    this.loading = false;
-    this.enableLivePreview();
-  }
-
-  private setupEditLocales(currentLocale: string): void {
-    const current = currentLocale?.trim() || '';
-    this.localeOptions = this.availableLocaleOptions(current);
-    if (current && !this.localeOptions.some((opt) => opt.value === current)) {
-      this.localeOptions = [
-        { value: current, label: this.labelForLocale(current) },
-        ...this.localeOptions,
-      ];
-    }
-  }
-
-  /**
-   * Create: catalog locales without a template.
-   * Edit: current locale + catalog locales without a template.
-   */
-  private availableLocaleOptions(currentLocale: string | null): { value: string; label: string }[] {
-    const used = new Set((this.data.usedLocales ?? []).map((l) => l.trim()).filter(Boolean));
-    if (currentLocale) {
-      used.delete(currentLocale.trim());
-    }
-    return this.portalLanguages
-      .filter((lang) => !!lang.locale?.trim() && !used.has(lang.locale.trim()))
-      .map((lang) => ({
-        value: lang.locale.trim(),
-        label: lang.name?.trim() || lang.locale.trim(),
-      }));
-  }
-
-  private labelForLocale(locale: string): string {
-    const match = this.portalLanguages.find((lang) => lang.locale?.trim() === locale);
-    return match?.name?.trim() || locale;
   }
 
   ngOnDestroy(): void {
@@ -213,11 +163,11 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
     this.livePreviewEnabled = true;
     this.previewSub = combineLatest([
       this.form.controls.htmlBody.valueChanges.pipe(startWith(this.form.controls.htmlBody.value)),
-      this.form.controls.locale.valueChanges.pipe(startWith(this.form.controls.locale.value)),
+      this.form.controls.platformId.valueChanges.pipe(startWith(this.form.controls.platformId.value)),
     ])
       .pipe(
         debounceTime(450),
-        switchMap(([htmlBody, locale]) => {
+        switchMap(([htmlBody]) => {
           const trimmed = (htmlBody ?? '').trim();
           if (!trimmed) {
             this.previewHtml = null;
@@ -225,7 +175,7 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
             return of(null);
           }
           this.previewing = true;
-          return this.api.preview({ htmlBody: trimmed, locale }).pipe(
+          return this.api.preview({ htmlBody: trimmed }).pipe(
             catchError((err) => {
               this.feedback.showApiError(err, { fallbackMessage: PUBTEMPLATES_ERRORS_PREVIEW });
               return of(null);
@@ -246,7 +196,7 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
   private patchForm(template: PublicationTemplateItem): void {
     this.form.patchValue({
       name: template.name,
-      locale: template.locale,
+      platformId: template.platformId ?? this.platformOptions[0]?.value ?? 0,
       htmlBody: template.htmlBody,
       isDefault: template.isDefault,
       isActive: template.isActive,
@@ -264,14 +214,14 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
 
     const request$ = this.editingId
       ? this.api.update(this.editingId, {
-          locale: value.locale.trim(),
+          platformId: value.platformId,
           name: value.name.trim(),
           htmlBody: value.htmlBody,
           isDefault: value.isDefault,
           isActive: value.isActive,
         })
       : this.api.create({
-          locale: value.locale.trim(),
+          platformId: value.platformId,
           name: value.name.trim(),
           htmlBody: value.htmlBody,
           isDefault: value.isDefault,

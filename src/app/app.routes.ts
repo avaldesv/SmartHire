@@ -408,6 +408,15 @@ export const routes: Routes = [
               ),
           },
           {
+            path: 'social-profiles',
+            canActivate: [permissionGuard],
+            data: { authorities: [AppPermissions.SETTINGS_SOCIAL_PROFILE_READ] },
+            loadComponent: () =>
+              import('./features/settings/social-profiles/social-profiles-admin.component').then(
+                (m) => m.SocialProfilesAdminComponent,
+              ),
+          },
+          {
             path: 'document-templates',
             canActivate: [permissionGuard],
             data: { authorities: [AppPermissions.SETTINGS_CATALOGS_READ] },

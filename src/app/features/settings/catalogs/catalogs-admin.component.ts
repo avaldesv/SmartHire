@@ -27,6 +27,8 @@ import { CatalogBrandService } from '../../../core/services/catalog-brand.servic
 import { CatalogClientService } from '../../../core/services/catalog-client.service';
 import { CatalogCompanyService } from '../../../core/services/catalog-company.service';
 import { CompanyIntegrationsService } from '../../../core/services/company-integrations.service';
+import { SocialPlatformApiService } from '../../../core/services/social-platform-api.service';
+import { CompanySocialPlatformItem } from '../../../shared/models/social-platform.model';
 import { EvaluatestApiService, EvaluatestCredentials } from '../../../core/services/evaluatest-api.service';
 import {
   CompanyExamModalityItem,
@@ -69,6 +71,8 @@ import {
   COMPANY_FIELD_WA_INSTANCE_TOKEN,
   COMPANY_SECTION_CHANNELS,
   COMPANY_SECTION_DOC_SERVICES,
+  COMPANY_SECTION_SOCIAL,
+  COMPANY_SOCIAL_HINT,
   COMPANY_SECTION_EVALUATEST,
   COMPANY_SECTION_EXAM_MODALITIES,
   COMPANY_SECTION_GENERAL,
@@ -375,9 +379,10 @@ export class CatalogsAdminComponent implements OnInit {
     | 'channels'
     | 'evaluatest'
     | 'examModalities'
-    | 'docServices' = 'general';
+    | 'docServices'
+    | 'socialNetworks' = 'general';
   readonly companyNavItems: ReadonlyArray<{
-    id: 'general' | 'candidateBlock' | 'channels' | 'evaluatest' | 'examModalities' | 'docServices';
+    id: 'general' | 'candidateBlock' | 'channels' | 'evaluatest' | 'examModalities' | 'docServices' | 'socialNetworks';
     label: string;
     icon: string;
   }> = [
@@ -387,7 +392,11 @@ export class CatalogsAdminComponent implements OnInit {
     { id: 'evaluatest', label: COMPANY_SECTION_EVALUATEST, icon: 'psychology' },
     { id: 'examModalities', label: COMPANY_SECTION_EXAM_MODALITIES, icon: 'quiz' },
     { id: 'docServices', label: COMPANY_SECTION_DOC_SERVICES, icon: 'description' },
+    { id: 'socialNetworks', label: COMPANY_SECTION_SOCIAL, icon: 'share' },
   ];
+  companySocialPlatforms: CompanySocialPlatformItem[] = [];
+  readonly companySectionSocial = COMPANY_SECTION_SOCIAL;
+  readonly companySocialHint = COMPANY_SOCIAL_HINT;
   readonly companyChannelEmail = COMPANY_CHANNEL_EMAIL;
   readonly companyChannelWhatsapp = COMPANY_CHANNEL_WHATSAPP;
   readonly companyFieldEnabled = COMPANY_FIELD_ENABLED;
@@ -517,6 +526,7 @@ export class CatalogsAdminComponent implements OnInit {
   private readonly positionStatusService = inject(CatalogPositionStatusService);
   private readonly companyService = inject(CatalogCompanyService);
   private readonly companyIntegrationsService = inject(CompanyIntegrationsService);
+  private readonly socialPlatformApi = inject(SocialPlatformApiService);
   private readonly evaluatestApi = inject(EvaluatestApiService);
   private readonly examModalityApi = inject(ExamModalityApiService);
   private readonly currencyService = inject(CatalogCurrencyService);
@@ -5021,13 +5031,24 @@ export class CatalogsAdminComponent implements OnInit {
       },
     });
     this.documentServices.clear();
+    this.companySocialPlatforms = [];
     forkJoin({
       integrations: this.companyIntegrationsService.template(),
       examModalities: this.examModalityApi.getCompanyFormTemplate(),
+      socialPlatforms: this.isGlobalAdmin()
+        ? this.socialPlatformApi.list({ requiresCredentials: true, isActive: true })
+        : of([]),
     }).subscribe({
-      next: ({ integrations, examModalities }) => {
+      next: ({ integrations, examModalities, socialPlatforms }) => {
         this.applyIntegrationsToForm(integrations);
         this.applyExamModalitiesToForm(examModalities.items ?? []);
+        this.companySocialPlatforms = (socialPlatforms ?? []).map((item) => ({
+          platformId: item.id,
+          code: item.code,
+          name: item.name,
+          enabled: false,
+          publishEnabled: item.publishEnabled,
+        }));
         this.loadingCompanyDetail = false;
       },
       error: (err) => {
@@ -5055,8 +5076,11 @@ export class CatalogsAdminComponent implements OnInit {
       integrations: this.companyIntegrationsService.get(row.id),
       evaluatest: this.evaluatestApi.getCredentials(row.id),
       examModalities: this.examModalityApi.getByCompany(row.id),
+      socialPlatforms: this.isGlobalAdmin()
+        ? this.socialPlatformApi.getCompanyPlatforms(row.id)
+        : of({ companyId: row.id, platforms: [] }),
     }).subscribe({
-      next: ({ company, integrations, evaluatest, examModalities }) => {
+      next: ({ company, integrations, evaluatest, examModalities, socialPlatforms }) => {
         this.loadingCompanyDetail = false;
         const existingSlug = company.portalSlug?.trim() ?? '';
         this.portalSlugManual = existingSlug.length > 0;
@@ -5090,6 +5114,7 @@ export class CatalogsAdminComponent implements OnInit {
         this.applyIntegrationsToForm(integrations);
         this.applyEvaluatestToForm(evaluatest);
         this.applyExamModalitiesToForm(examModalities.items ?? []);
+        this.companySocialPlatforms = socialPlatforms.platforms ?? [];
         if (!existingSlug) {
           this.syncPortalSlugFromName(company.name);
         }
@@ -5452,6 +5477,14 @@ export class CatalogsAdminComponent implements OnInit {
                 ? this.examModalityApi.upsertByCompany(id, examModalitiesPayload)
                 : of(null),
             ),
+            switchMap(() =>
+              this.isGlobalAdmin()
+                ? this.socialPlatformApi.upsertCompanyPlatforms(
+                    id,
+                    this.companySocialPlatforms.filter((item) => item.enabled).map((item) => item.platformId),
+                  )
+                : of(null),
+            ),
             switchMap(() => of(company)),
           );
         }),
@@ -5468,6 +5501,12 @@ export class CatalogsAdminComponent implements OnInit {
           this.catalogSaveErrorFeedback(err, getCatalogEntryLabel('company'));
         },
       });
+  }
+
+  toggleCompanySocialPlatform(platformId: number, enabled: boolean): void {
+    this.companySocialPlatforms = this.companySocialPlatforms.map((item) =>
+      item.platformId === platformId ? { ...item, enabled } : item,
+    );
   }
 
   openCreateCurrency(): void {
