@@ -3455,7 +3455,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">75</context>
+          <context context-type="linenumber">84</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
@@ -17162,109 +17162,172 @@
           <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="publicationGenerate.channels.emailHint" datatype="html">
+        <source>Plantillas de correo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.whatsappHint" datatype="html">
+        <source>Plantillas de WhatsApp</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.facebookHint" datatype="html">
+        <source>Publicar en páginas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.compose.subtitle" datatype="html">
+        <source>Revisa el anuncio y completa los datos de envío</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="publicationGenerate.field.template" datatype="html">
         <source>Plantilla</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.back" datatype="html">
         <source>Volver</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.section" datatype="html">
         <source>Facebook</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.field.caption" datatype="html">
         <source>Texto de la publicación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.share.facebook" datatype="html">
         <source>Compartir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.pagesTitle" datatype="html">
         <source>Páginas de Facebook</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.pagesSubtitle" datatype="html">
+        <source>Selecciona una o varias páginas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.pagesEmpty" datatype="html">
         <source>No se encontraron páginas para los perfiles configurados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.pagesError" datatype="html">
         <source>No se pudieron listar las páginas de Facebook</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.selectAll" datatype="html">
+        <source>Seleccionar todas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.deselectAll" datatype="html">
+        <source>Quitar selección</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.publish" datatype="html">
         <source>Publicar selección</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.sent" datatype="html">
+        <source>La publicación se envió a Facebook. Te avisaremos cuando quede realizada.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.success" datatype="html">
-        <source>Publicación enviada a Facebook</source>
+        <source>La publicación quedó realizada</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="linenumber">73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.partial" datatype="html">
         <source>Algunas páginas se publicaron y otras fallaron</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.error" datatype="html">
         <source>No se pudo publicar en Facebook</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.loading" datatype="html">
         <source>Publicando en Facebook…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.inProgress" datatype="html">
+        <source>Ya hay una publicación en Facebook en curso para esta posición</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
+          <context context-type="linenumber">77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.errors.noTemplatePlatform" datatype="html">
         <source>No hay plantillas activas para esta plataforma</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">69</context>
+          <context context-type="linenumber">78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.captionDefault" datatype="html">
         <source>Estamos buscando <x id="positionName" equiv-text="positionName"/>. Postúlate.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-generate-labels.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationTemplates.pageTitle" datatype="html">

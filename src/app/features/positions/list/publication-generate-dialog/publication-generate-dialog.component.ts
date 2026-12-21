@@ -15,10 +15,14 @@ import { FeedbackDialogService } from '../../../../core/feedback/feedback-dialog
 import { FEEDBACK_GENERIC_INFO_TITLE } from '../../../../core/i18n/feedback-labels';
 import {
   PUBGEN_BACK,
+  PUBGEN_CHANNEL_EMAIL_HINT,
+  PUBGEN_CHANNEL_FACEBOOK_HINT,
+  PUBGEN_CHANNEL_WHATSAPP_HINT,
   PUBGEN_CHANNELS_ERROR,
   PUBGEN_CHANNELS_SUBTITLE,
   PUBGEN_CHANNELS_TITLE,
   PUBGEN_CLOSE,
+  PUBGEN_COMPOSE_SUBTITLE,
   PUBGEN_CONTACT_SECTION,
   PUBGEN_DIALOG_TITLE,
   PUBGEN_DIAL_CODES_ERROR,
@@ -28,15 +32,14 @@ import {
   PUBGEN_EMAIL_SECTION,
   PUBGEN_EMAIL_SUCCESS,
   PUBGEN_ERROR_GENERATE,
-  PUBGEN_FACEBOOK_ERROR,
-  PUBGEN_FACEBOOK_LOADING,
+  PUBGEN_FACEBOOK_DESELECT_ALL,
   PUBGEN_FACEBOOK_PAGES_EMPTY,
   PUBGEN_FACEBOOK_PAGES_ERROR,
+  PUBGEN_FACEBOOK_PAGES_SUBTITLE,
   PUBGEN_FACEBOOK_PAGES_TITLE,
-  PUBGEN_FACEBOOK_PARTIAL,
   PUBGEN_FACEBOOK_PUBLISH,
   PUBGEN_FACEBOOK_SECTION,
-  PUBGEN_FACEBOOK_SUCCESS,
+  PUBGEN_FACEBOOK_SELECT_ALL,
   PUBGEN_FIELD_CAPTION,
   PUBGEN_FIELD_EMAIL,
   PUBGEN_FIELD_FORMAT,
@@ -62,6 +65,7 @@ import {
   PUBGEN_TEMPLATES_CHECK_ERROR,
   PUBGEN_WHATSAPP_SECTION,
 } from '../../../../core/i18n/publication-generate-labels';
+import { PublicationFacebookPublishService } from '../../../../core/services/publication-facebook-publish.service';
 import {
   FacebookPageItem,
   PublicationChannelItem,
@@ -119,12 +123,12 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
   private readonly referenceData = inject(ReferenceDataService);
   private readonly dialog = inject(MatDialog);
   private readonly feedback = inject(FeedbackDialogService);
+  private readonly facebookPublish = inject(PublicationFacebookPublishService);
   private readonly fb = inject(FormBuilder);
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly dialogTitle = PUBGEN_DIALOG_TITLE;
   readonly channelsTitle = PUBGEN_CHANNELS_TITLE;
-  readonly channelsSubtitle = PUBGEN_CHANNELS_SUBTITLE;
   readonly contactSectionLabel = PUBGEN_CONTACT_SECTION;
   readonly fieldEmail = PUBGEN_FIELD_EMAIL;
   readonly fieldPhone = PUBGEN_FIELD_PHONE;
@@ -151,8 +155,9 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
   readonly emailLoadingLabel = PUBGEN_EMAIL_LOADING;
   readonly facebookPagesTitle = PUBGEN_FACEBOOK_PAGES_TITLE;
   readonly facebookPagesEmpty = PUBGEN_FACEBOOK_PAGES_EMPTY;
+  readonly facebookSelectAllLabel = PUBGEN_FACEBOOK_SELECT_ALL;
+  readonly facebookDeselectAllLabel = PUBGEN_FACEBOOK_DESELECT_ALL;
   readonly facebookPublishLabel = PUBGEN_FACEBOOK_PUBLISH;
-  readonly facebookLoadingLabel = PUBGEN_FACEBOOK_LOADING;
 
   readonly formatOptions: { value: PublicationDocumentFormat; label: string }[] = [
     { value: 'JPG', label: PUBGEN_FORMAT_JPG },
@@ -171,7 +176,6 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
   sharing = false;
   sendingEmail = false;
   loadingPages = false;
-  publishingFacebook = false;
   facebookPages: FacebookPageItem[] = [];
   selectedPageKeys = new Set<string>();
   previewImageSrc: string | null = null;
@@ -211,6 +215,37 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
       return this.facebookPagesTitle;
     }
     return this.selectedChannel ? `${this.dialogTitle} · ${this.selectedChannel.name}` : this.dialogTitle;
+  }
+
+  get currentSubtitle(): string {
+    if (this.step === 'channels') {
+      return PUBGEN_CHANNELS_SUBTITLE;
+    }
+    if (this.step === 'pages') {
+      return PUBGEN_FACEBOOK_PAGES_SUBTITLE;
+    }
+    return PUBGEN_COMPOSE_SUBTITLE;
+  }
+
+  get pageGroups(): { profileId: number; profileName: string; pages: FacebookPageItem[] }[] {
+    const groups = new Map<number, { profileId: number; profileName: string; pages: FacebookPageItem[] }>();
+    for (const page of this.facebookPages) {
+      const current = groups.get(page.profileId);
+      if (current) {
+        current.pages.push(page);
+        continue;
+      }
+      groups.set(page.profileId, {
+        profileId: page.profileId,
+        profileName: page.profileName,
+        pages: [page],
+      });
+    }
+    return [...groups.values()];
+  }
+
+  get allPagesSelected(): boolean {
+    return this.facebookPages.length > 0 && this.selectedPageKeys.size === this.facebookPages.length;
   }
 
   ngOnInit(): void {
@@ -288,7 +323,30 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
   }
 
   get canPublishFacebook(): boolean {
-    return this.selectedPageKeys.size > 0 && !this.publishingFacebook && !this.loadingPages;
+    return this.selectedPageKeys.size > 0 && !this.loadingPages;
+  }
+
+  channelHint(code: string): string {
+    if (code === 'EMAIL') {
+      return PUBGEN_CHANNEL_EMAIL_HINT;
+    }
+    if (code === 'WHATSAPP') {
+      return PUBGEN_CHANNEL_WHATSAPP_HINT;
+    }
+    if (code === 'FACEBOOK') {
+      return PUBGEN_CHANNEL_FACEBOOK_HINT;
+    }
+    return '';
+  }
+
+  channelIcon(code: string): string {
+    if (code === 'EMAIL') {
+      return 'email';
+    }
+    if (code === 'WHATSAPP') {
+      return 'chat';
+    }
+    return 'public';
   }
 
   selectChannel(channel: PublicationChannelItem): void {
@@ -321,6 +379,7 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
           this.configForm.controls.caption.setValue(pubgenFacebookCaptionDefault(positionName));
         }
         this.step = 'compose';
+        this.syncDialogSize();
         this.tryGenerate();
       },
       error: (err) => {
@@ -333,6 +392,7 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
     this.step = 'channels';
     this.selectedChannel = null;
     this.clearPreview();
+    this.syncDialogSize();
   }
 
   onFormatChange(): void {
@@ -429,6 +489,7 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
         );
         this.loadingPages = false;
         this.step = 'pages';
+        this.syncDialogSize();
       },
       error: (err) => {
         this.loadingPages = false;
@@ -439,6 +500,15 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
 
   backToCompose(): void {
     this.step = 'compose';
+    this.syncDialogSize();
+  }
+
+  toggleAllPages(): void {
+    if (this.allPagesSelected) {
+      this.selectedPageKeys = new Set();
+      return;
+    }
+    this.selectedPageKeys = new Set(this.facebookPages.map((page) => this.pageKey(page)));
   }
 
   togglePage(page: FacebookPageItem, checked: boolean): void {
@@ -463,32 +533,21 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
     const targets = this.facebookPages
       .filter((page) => this.selectedPageKeys.has(this.pageKey(page)))
       .map((page) => ({ profileId: page.profileId, pageId: page.pageId }));
-    this.publishingFacebook = true;
-    this.api
-      .shareFacebook(this.data.positionId, {
-        templateId: this.configForm.controls.templateId.value,
-        caption: this.configForm.controls.caption.value.trim(),
-        contactEmail: this.configForm.controls.contactEmail.value,
-        contactPhone: this.configForm.controls.contactPhone.value,
-        targets,
-      })
-      .subscribe({
-        next: (res) => {
-          this.publishingFacebook = false;
-          const failed = (res.results ?? []).filter((item) => !item.success).length;
-          if (failed === 0) {
-            this.feedback.showSuccess(PUBGEN_FACEBOOK_SUCCESS);
-          } else if (res.success) {
-            this.feedback.showInfo(FEEDBACK_GENERIC_INFO_TITLE, PUBGEN_FACEBOOK_PARTIAL);
-          } else {
-            this.feedback.showApiError(null, { fallbackMessage: PUBGEN_FACEBOOK_ERROR });
-          }
-        },
-        error: (err) => {
-          this.publishingFacebook = false;
-          this.feedback.showApiError(err, { fallbackMessage: PUBGEN_FACEBOOK_ERROR });
-        },
-      });
+    const started = this.facebookPublish.publish(this.data.positionId, {
+      templateId: this.configForm.controls.templateId.value,
+      caption: this.configForm.controls.caption.value.trim(),
+      contactEmail: this.configForm.controls.contactEmail.value,
+      contactPhone: this.configForm.controls.contactPhone.value,
+      targets,
+    });
+    if (started) {
+      this.dialogRef.close();
+    }
+  }
+
+  private syncDialogSize(): void {
+    const width = this.step === 'compose' ? '1080px' : this.step === 'pages' ? '560px' : '720px';
+    this.dialogRef.updateSize(width);
   }
 
   close(): void {

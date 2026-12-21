@@ -8248,6 +8248,22 @@
         <source>No se pudieron cargar las plataformas</source>
         <target>Could not load platforms</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.channels.emailHint" datatype="html">
+        <source>Plantillas de correo</source>
+        <target>Email templates</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.whatsappHint" datatype="html">
+        <source>Plantillas de WhatsApp</source>
+        <target>WhatsApp templates</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.facebookHint" datatype="html">
+        <source>Publicar en páginas</source>
+        <target>Publish to pages</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.compose.subtitle" datatype="html">
+        <source>Revisa el anuncio y completa los datos de envío</source>
+        <target>Review the ad and complete the delivery details</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.field.template" datatype="html">
         <source>Plantilla</source>
         <target>Template</target>
@@ -8272,6 +8288,10 @@
         <source>Páginas de Facebook</source>
         <target>Facebook pages</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.pagesSubtitle" datatype="html">
+        <source>Selecciona una o varias páginas</source>
+        <target>Select one or more pages</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.facebook.pagesEmpty" datatype="html">
         <source>No se encontraron páginas para los perfiles configurados</source>
         <target>No pages found for the configured profiles</target>
@@ -8280,13 +8300,25 @@
         <source>No se pudieron listar las páginas de Facebook</source>
         <target>Could not list Facebook pages</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.selectAll" datatype="html">
+        <source>Seleccionar todas</source>
+        <target>Select all</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.deselectAll" datatype="html">
+        <source>Quitar selección</source>
+        <target>Clear selection</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.facebook.publish" datatype="html">
         <source>Publicar selección</source>
         <target>Publish selection</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.sent" datatype="html">
+        <source>La publicación se envió a Facebook. Te avisaremos cuando quede realizada.</source>
+        <target>The publication was sent to Facebook. We will let you know when it is done.</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.facebook.success" datatype="html">
-        <source>Publicación enviada a Facebook</source>
-        <target>Publication sent to Facebook</target>
+        <source>La publicación quedó realizada</source>
+        <target>The publication was completed</target>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.partial" datatype="html">
         <source>Algunas páginas se publicaron y otras fallaron</source>
@@ -8299,6 +8331,10 @@
       <trans-unit id="publicationGenerate.facebook.loading" datatype="html">
         <source>Publicando en Facebook…</source>
         <target>Publishing to Facebook…</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.inProgress" datatype="html">
+        <source>Ya hay una publicación en Facebook en curso para esta posición</source>
+        <target>A Facebook publication is already in progress for this position</target>
       </trans-unit>
       <trans-unit id="publicationGenerate.errors.noTemplatePlatform" datatype="html">
         <source>No hay plantillas activas para esta plataforma</source>
