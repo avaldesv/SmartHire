@@ -66,7 +66,7 @@ describe('CatalogCsvImportDialogComponent gender summary', () => {
           errors: [{ code: 'code-required', message: 'code is required' }],
         },
       ],
-      invalidRowsCsvBase64: btoa(`${HEADER};errors\n;M;;;;code-required`),
+      invalidRowsCsvBase64: btoa(`${HEADER};errors\n;M;;;;code is required`),
     };
     fixture.detectChanges();
 
