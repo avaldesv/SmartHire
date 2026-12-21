@@ -17,6 +17,8 @@ import {
   CATALOG_IMPORT_DOWNLOAD_ERRORS,
   CATALOG_IMPORT_DOWNLOAD_PREVIEW_ERRORS,
   CATALOG_IMPORT_DOWNLOAD_TEMPLATE,
+  CATALOG_IMPORT_FILE_TOO_LARGE,
+  CATALOG_CSV_MAX_FILE_BYTES,
   CATALOG_IMPORT_GENDER_DOWNLOAD_ITEMS,
   CATALOG_IMPORT_GENDER_HINT,
   CATALOG_IMPORT_GENDER_IMPORTED_ROWS,
@@ -232,6 +234,11 @@ export class CatalogCsvImportDialogComponent {
       }
       return;
     }
+    if (this.selectedFile.size > CATALOG_CSV_MAX_FILE_BYTES) {
+      this.selectedFile = null;
+      this.errorMessage = CATALOG_IMPORT_FILE_TOO_LARGE;
+      return;
+    }
     if (this.isGender) {
       void this.prepareGenderFile(this.selectedFile);
       return;
@@ -336,7 +343,7 @@ export class CatalogCsvImportDialogComponent {
       if (body && typeof body === 'object') {
         const record = body as { code?: string; errorCode?: string; message?: string; detail?: string };
         const code = record.code || record.errorCode;
-        if (this.isGender && code) {
+        if (code && (this.isGender || code === 'file-too-large' || code === 'too-many-rows')) {
           const label = localizeSharedCsvIssue(code, this.data.catalogKey, this.data.catalogLabel);
           if (label !== code) {
             this.validation = {
