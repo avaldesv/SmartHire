@@ -13043,6 +13043,366 @@
         <source>Candidato #</source>
         <target>Candidato #</target>
       </trans-unit>
+      <trans-unit id="candidates.notes.title" datatype="html">
+        <source>Notas del candidato</source>
+        <target>Notas do candidato</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.tooltip.has" datatype="html">
+        <source>Ver notas del candidato</source>
+        <target>Ver notas do candidato</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.tooltip.none" datatype="html">
+        <source>Agregar nota al candidato</source>
+        <target>Adicionar nota ao candidato</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.tooltip.position" datatype="html">
+        <source>Ver notas de esta requisición</source>
+        <target>Ver notas desta requisição</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.col.date" datatype="html">
+        <source>Fecha y hora</source>
+        <target>Data e hora</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.col.user" datatype="html">
+        <source>Usuario</source>
+        <target>Usuário</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.col.scope" datatype="html">
+        <source>Alcance</source>
+        <target>Alcance</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.col.text" datatype="html">
+        <source>Nota</source>
+        <target>Nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.scope.global" datatype="html">
+        <source>GLOBAL</source>
+        <target>GLOBAL</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.showMore" datatype="html">
+        <source>Mostrar más</source>
+        <target>Mostrar mais</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.show" datatype="html">
+        <source>Mostrar</source>
+        <target>Mostrar</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.showLess" datatype="html">
+        <source>Mostrar menos</source>
+        <target>Mostrar menos</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.add" datatype="html">
+        <source>Agregar nota</source>
+        <target>Adicionar nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.edit" datatype="html">
+        <source>Editar nota</source>
+        <target>Editar nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.field.text" datatype="html">
+        <source>Texto de la nota</source>
+        <target>Texto da nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.empty" datatype="html">
+        <source>Este candidato no tiene notas registradas.</source>
+        <target>Este candidato não tem notas registradas.</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.loadError" datatype="html">
+        <source>No se pudo cargar las notas del candidato</source>
+        <target>Não foi possível carregar as notas do candidato</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.createError" datatype="html">
+        <source>No se pudo guardar la nota</source>
+        <target>Não foi possível salvar a nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.updateError" datatype="html">
+        <source>No se pudo actualizar la nota</source>
+        <target>Não foi possível atualizar a nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.deleteError" datatype="html">
+        <source>No se pudo eliminar la nota</source>
+        <target>Não foi possível excluir a nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.createSuccess" datatype="html">
+        <source>Nota guardada</source>
+        <target>Nota salva</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.updateSuccess" datatype="html">
+        <source>Nota actualizada</source>
+        <target>Nota atualizada</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.deleteSuccess" datatype="html">
+        <source>Nota eliminada</source>
+        <target>Nota excluída</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.deleteConfirmTitle" datatype="html">
+        <source>Eliminar nota</source>
+        <target>Excluir nota</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.deleteConfirm" datatype="html">
+        <source>¿Eliminar esta nota? Esta acción no se puede deshacer.</source>
+        <target>Excluir esta nota? Esta ação não pode ser desfeita.</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.associateRequisition" datatype="html">
+        <source>Asociar a esta requisición</source>
+        <target>Associar a esta requisição</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment" datatype="html">
+        <source>Adjunto</source>
+        <target>Anexo</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.choose" datatype="html">
+        <source>Seleccionar archivo</source>
+        <target>Selecionar arquivo</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.open" datatype="html">
+        <source>Abrir adjunto</source>
+        <target>Abrir anexo</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.download" datatype="html">
+        <source>Descargar adjunto</source>
+        <target>Baixar anexo</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.remove" datatype="html">
+        <source>Quitar adjunto</source>
+        <target>Remover anexo</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.hint" datatype="html">
+        <source>PDF, DOC, DOCX, JPG o JPEG. Máximo 10 MB.</source>
+        <target>PDF, DOC, DOCX, JPG ou JPEG. Máximo 10 MB.</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.typeError" datatype="html">
+        <source>Tipo de archivo no permitido. Use pdf, doc, docx, jpg o jpeg.</source>
+        <target>Tipo de arquivo não permitido. Use pdf, doc, docx, jpg ou jpeg.</target>
+      </trans-unit>
+      <trans-unit id="candidates.notes.attachment.sizeError" datatype="html">
+        <source>El archivo no puede superar 10 MB.</source>
+        <target>O arquivo não pode superar 10 MB.</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.section.social" datatype="html">
+        <source>Redes sociales</source>
+        <target>Redes sociais</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.social.hint" datatype="html">
+        <source>El tenant solo podrá crear perfiles de las redes marcadas. Al deshabilitar una red, sus perfiles quedan inactivos.</source>
+        <target>O tenant só poderá criar perfis das redes marcadas. Ao desabilitar uma rede, seus perfis ficam inativos.</target>
+      </trans-unit>
+      <trans-unit id="nav.settings.userClients" datatype="html">
+        <source>Vínculo usuario-cliente</source>
+        <target>Vínculo usuário-cliente</target>
+      </trans-unit>
+      <trans-unit id="nav.settings.socialProfiles" datatype="html">
+        <source>Perfiles de plataformas</source>
+        <target>Perfis de plataformas</target>
+      </trans-unit>
+      <trans-unit id="preselection.row.viewNotes" datatype="html">
+        <source>Ver notas</source>
+        <target>Ver notas</target>
+      </trans-unit>
+      <trans-unit id="preselection.row.addNote" datatype="html">
+        <source>Agregar nota</source>
+        <target>Adicionar nota</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.title" datatype="html">
+        <source>Elige dónde publicar</source>
+        <target>Escolha onde publicar</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.subtitle" datatype="html">
+        <source>Email y WhatsApp siempre están disponibles. Facebook aparece si la red está habilitada y hay un perfil activo.</source>
+        <target>Email e WhatsApp estão sempre disponíveis. O Facebook aparece se a rede estiver habilitada e houver um perfil ativo.</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.error" datatype="html">
+        <source>No se pudieron cargar las plataformas</source>
+        <target>Não foi possível carregar as plataformas</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.field.template" datatype="html">
+        <source>Plantilla</source>
+        <target>Modelo</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.back" datatype="html">
+        <source>Volver</source>
+        <target>Voltar</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.section" datatype="html">
+        <source>Facebook</source>
+        <target>Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.field.caption" datatype="html">
+        <source>Texto de la publicación</source>
+        <target>Texto da publicação</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.share.facebook" datatype="html">
+        <source>Compartir</source>
+        <target>Compartilhar</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.pagesTitle" datatype="html">
+        <source>Páginas de Facebook</source>
+        <target>Páginas do Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.pagesEmpty" datatype="html">
+        <source>No se encontraron páginas para los perfiles configurados</source>
+        <target>Nenhuma página encontrada para os perfis configurados</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.pagesError" datatype="html">
+        <source>No se pudieron listar las páginas de Facebook</source>
+        <target>Não foi possível listar as páginas do Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.publish" datatype="html">
+        <source>Publicar selección</source>
+        <target>Publicar seleção</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.success" datatype="html">
+        <source>Publicación enviada a Facebook</source>
+        <target>Publicação enviada ao Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.partial" datatype="html">
+        <source>Algunas páginas se publicaron y otras fallaron</source>
+        <target>Algumas páginas foram publicadas e outras falharam</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.error" datatype="html">
+        <source>No se pudo publicar en Facebook</source>
+        <target>Não foi possível publicar no Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.loading" datatype="html">
+        <source>Publicando en Facebook…</source>
+        <target>Publicando no Facebook…</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.errors.noTemplatePlatform" datatype="html">
+        <source>No hay plantillas activas para esta plataforma</source>
+        <target>Não há modelos ativos para esta plataforma</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.captionDefault" datatype="html">
+        <source>Estamos buscando <x id="positionName" equiv-text="positionName"/>. Postúlate.</source>
+        <target>Estamos buscando <x id="positionName" equiv-text="positionName"/>. Candidate-se.</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.col.platform" datatype="html">
+        <source>Plataforma</source>
+        <target>Plataforma</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.field.platform" datatype="html">
+        <source>Plataforma</source>
+        <target>Plataforma</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.errors.noPlatforms" datatype="html">
+        <source>No hay plataformas disponibles para crear una plantilla</source>
+        <target>Não há plataformas disponíveis para criar um modelo</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.pageTitle" datatype="html">
+        <source>Perfiles de plataformas</source>
+        <target>Perfis de plataformas</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.newButton" datatype="html">
+        <source>Nuevo perfil</source>
+        <target>Novo perfil</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.col.name" datatype="html">
+        <source>Nombre</source>
+        <target>Nome</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.col.platform" datatype="html">
+        <source>Plataforma</source>
+        <target>Plataforma</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.col.token" datatype="html">
+        <source>Token</source>
+        <target>Token</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.col.active" datatype="html">
+        <source>Activo</source>
+        <target>Ativo</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.empty" datatype="html">
+        <source>No hay perfiles de plataformas configurados</source>
+        <target>Não há perfis de plataformas configurados</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.list" datatype="html">
+        <source>No se pudieron cargar los perfiles</source>
+        <target>Não foi possível carregar os perfis</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.save" datatype="html">
+        <source>No se pudo guardar el perfil</source>
+        <target>Não foi possível salvar o perfil</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.delete" datatype="html">
+        <source>No se pudo eliminar el perfil</source>
+        <target>Não foi possível excluir o perfil</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.load" datatype="html">
+        <source>No se pudo cargar el perfil</source>
+        <target>Não foi possível carregar o perfil</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.noPlatforms" datatype="html">
+        <source>No hay redes sociales habilitadas para esta empresa</source>
+        <target>Não há redes sociais habilitadas para esta empresa</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.success.saved" datatype="html">
+        <source>Perfil guardado</source>
+        <target>Perfil salvo</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.success.deleted" datatype="html">
+        <source>Perfil eliminado</source>
+        <target>Perfil excluído</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.cancel" datatype="html">
+        <source>Cancelar</source>
+        <target>Cancelar</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.save" datatype="html">
+        <source>Guardar</source>
+        <target>Salvar</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.saving" datatype="html">
+        <source>Guardando...</source>
+        <target>Salvando...</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.name" datatype="html">
+        <source>Nombre</source>
+        <target>Nome</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.platform" datatype="html">
+        <source>Plataforma</source>
+        <target>Plataforma</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.token" datatype="html">
+        <source>Token de acceso</source>
+        <target>Token de acesso</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.tokenHint" datatype="html">
+        <source>Deja el token en blanco para conservar el actual</source>
+        <target>Deixe o token em branco para manter o atual</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.active" datatype="html">
+        <source>Activo</source>
+        <target>Ativo</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.dialog.new" datatype="html">
+        <source>Nuevo perfil de plataforma</source>
+        <target>Novo perfil de plataforma</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.dialog.edit" datatype="html">
+        <source>Editar perfil de plataforma</source>
+        <target>Editar perfil de plataforma</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.search" datatype="html">
+        <source>Buscar perfil</source>
+        <target>Buscar perfil</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.delete.confirm" datatype="html">
+        <source>¿Eliminar el perfil <x id="PH" equiv-text="name"/>?</source>
+        <target>Excluir o perfil <x id="PH" equiv-text="name"/>?</target>
+      </trans-unit>
+      <trans-unit id="users.success.photoUpdated" datatype="html">
+        <source>Foto actualizada</source>
+        <target>Foto atualizada</target>
+      </trans-unit>
+      <trans-unit id="shell.updatePhoto" datatype="html">
+        <source>Actualizar foto</source>
+        <target>Atualizar foto</target>
+      </trans-unit>
+      <trans-unit id="users.table.photo" datatype="html">
+        <source>Foto</source>
+        <target>Foto</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

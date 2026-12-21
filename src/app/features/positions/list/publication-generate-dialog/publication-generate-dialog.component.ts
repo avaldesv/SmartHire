@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -13,45 +14,60 @@ import { Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
 import { FeedbackDialogService } from '../../../../core/feedback/feedback-dialog.service';
 import { FEEDBACK_GENERIC_INFO_TITLE } from '../../../../core/i18n/feedback-labels';
 import {
+  PUBGEN_BACK,
+  PUBGEN_CHANNELS_ERROR,
+  PUBGEN_CHANNELS_SUBTITLE,
+  PUBGEN_CHANNELS_TITLE,
   PUBGEN_CLOSE,
   PUBGEN_CONTACT_SECTION,
   PUBGEN_DIALOG_TITLE,
   PUBGEN_DIAL_CODES_ERROR,
   PUBGEN_DOWNLOAD,
+  PUBGEN_EMAIL_ERROR,
+  PUBGEN_EMAIL_LOADING,
+  PUBGEN_EMAIL_SECTION,
+  PUBGEN_EMAIL_SUCCESS,
   PUBGEN_ERROR_GENERATE,
+  PUBGEN_FACEBOOK_ERROR,
+  PUBGEN_FACEBOOK_LOADING,
+  PUBGEN_FACEBOOK_PAGES_EMPTY,
+  PUBGEN_FACEBOOK_PAGES_ERROR,
+  PUBGEN_FACEBOOK_PAGES_TITLE,
+  PUBGEN_FACEBOOK_PARTIAL,
+  PUBGEN_FACEBOOK_PUBLISH,
+  PUBGEN_FACEBOOK_SECTION,
+  PUBGEN_FACEBOOK_SUCCESS,
+  PUBGEN_FIELD_CAPTION,
   PUBGEN_FIELD_EMAIL,
   PUBGEN_FIELD_FORMAT,
-  PUBGEN_FIELD_LOCALE,
   PUBGEN_FIELD_PHONE,
   PUBGEN_FIELD_SHARE_EMAIL,
-  PUBGEN_FIELD_SHARE_PHONE,
-  PUBGEN_FIELD_SHARE_PREFIX,
+  PUBGEN_FIELD_TEMPLATE,
   PUBGEN_FORMAT_JPG,
   PUBGEN_FORMAT_PDF,
+  PUBGEN_NO_TEMPLATE_PLATFORM,
+  pubgenFacebookCaptionDefault,
   PUBGEN_PREVIEW_EMPTY,
-  PUBGEN_PREVIEW_MISSING_CONTACT,
   PUBGEN_PREVIEW_LOADING,
+  PUBGEN_PREVIEW_MISSING_CONTACT,
   PUBGEN_PREVIEW_PDF_ARIA,
   PUBGEN_PREVIEW_TITLE,
   PUBGEN_SEND_EMAIL,
   PUBGEN_SHARE_ERROR,
+  PUBGEN_SHARE_FACEBOOK,
   PUBGEN_SHARE_JPG_HINT,
   PUBGEN_SHARE_LOADING,
-  PUBGEN_SHARE_SECTION,
-  PUBGEN_WHATSAPP_SECTION,
-  PUBGEN_EMAIL_SECTION,
   PUBGEN_SHARE_SUCCESS,
   PUBGEN_SHARE_WHATSAPP,
-  PUBGEN_EMAIL_ERROR,
-  PUBGEN_EMAIL_LOADING,
-  PUBGEN_EMAIL_SUCCESS,
   PUBGEN_TEMPLATES_CHECK_ERROR,
+  PUBGEN_WHATSAPP_SECTION,
 } from '../../../../core/i18n/publication-generate-labels';
 import {
+  FacebookPageItem,
+  PublicationChannelItem,
   PublicationDocumentFormat,
   PublicationGenerateApiService,
 } from '../../../../core/services/publication-generate-api.service';
-import { PublicationTemplateApiService } from '../../../../core/services/publication-template-api.service';
 import {
   CountryDialCodeOption,
   ReferenceDataService,
@@ -62,20 +78,16 @@ import {
 } from '../../../../shared/components/modal-form/sh-modal-form.component';
 import { ShPhoneFieldsComponent } from '../../../../shared/components/phone-fields/sh-phone-fields.component';
 import { PublicationNoTemplateDialogComponent } from '../publication-no-template-dialog.component';
-
 import { ShFilterableSelectComponent } from '../../../../shared/components/filterable-select/sh-filterable-select.component';
-import { PortalLanguageCatalogService } from '../../../../core/services/portal-language-catalog.service';
-import { CATALOG_MSG_LOAD_PORTAL_LANGUAGES } from '../../../../core/i18n/catalog-messages-labels';
 
 export interface PublicationGenerateDialogData {
   positionId: number;
   contactEmail: string;
   contactPhone: string;
+  positionName?: string | null;
 }
 
 const DEFAULT_DIAL_CODE = '+52';
-
-/** Temporary share default while Resend only delivers to the Resend account mailbox. */
 const DEV_DEFAULT_SHARE_EMAIL = 'smarthirebtech@gmail.com';
 
 @Component({
@@ -86,6 +98,7 @@ const DEV_DEFAULT_SHARE_EMAIL = 'smarthirebtech@gmail.com';
     ReactiveFormsModule,
     MatDialogModule,
     MatButtonModule,
+    MatCheckboxModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
@@ -103,67 +116,81 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
   private readonly dialogRef = inject(MatDialogRef<PublicationGenerateDialogComponent>);
   readonly data = inject<PublicationGenerateDialogData>(MAT_DIALOG_DATA);
   private readonly api = inject(PublicationGenerateApiService);
-  private readonly templateApi = inject(PublicationTemplateApiService);
   private readonly referenceData = inject(ReferenceDataService);
   private readonly dialog = inject(MatDialog);
   private readonly feedback = inject(FeedbackDialogService);
   private readonly fb = inject(FormBuilder);
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly portalLanguagesCatalog = inject(PortalLanguageCatalogService);
 
   readonly dialogTitle = PUBGEN_DIALOG_TITLE;
+  readonly channelsTitle = PUBGEN_CHANNELS_TITLE;
+  readonly channelsSubtitle = PUBGEN_CHANNELS_SUBTITLE;
   readonly contactSectionLabel = PUBGEN_CONTACT_SECTION;
   readonly fieldEmail = PUBGEN_FIELD_EMAIL;
   readonly fieldPhone = PUBGEN_FIELD_PHONE;
-  readonly fieldLocale = PUBGEN_FIELD_LOCALE;
   readonly fieldFormat = PUBGEN_FIELD_FORMAT;
+  readonly fieldTemplate = PUBGEN_FIELD_TEMPLATE;
+  readonly fieldCaption = PUBGEN_FIELD_CAPTION;
   readonly closeLabel = PUBGEN_CLOSE;
+  readonly backLabel = PUBGEN_BACK;
   readonly downloadLabel = PUBGEN_DOWNLOAD;
   readonly previewTitle = PUBGEN_PREVIEW_TITLE;
   readonly previewPdfAria = PUBGEN_PREVIEW_PDF_ARIA;
   readonly previewEmptyLabel = PUBGEN_PREVIEW_EMPTY;
   readonly previewMissingContactLabel = PUBGEN_PREVIEW_MISSING_CONTACT;
   readonly previewLoadingLabel = PUBGEN_PREVIEW_LOADING;
-  readonly shareSectionLabel = PUBGEN_SHARE_SECTION;
   readonly whatsappSectionLabel = PUBGEN_WHATSAPP_SECTION;
   readonly emailSectionLabel = PUBGEN_EMAIL_SECTION;
-  readonly fieldSharePrefix = PUBGEN_FIELD_SHARE_PREFIX;
-  readonly fieldSharePhone = PUBGEN_FIELD_SHARE_PHONE;
+  readonly facebookSectionLabel = PUBGEN_FACEBOOK_SECTION;
   readonly fieldShareEmail = PUBGEN_FIELD_SHARE_EMAIL;
   readonly shareWhatsAppLabel = PUBGEN_SHARE_WHATSAPP;
   readonly sendEmailLabel = PUBGEN_SEND_EMAIL;
+  readonly shareFacebookLabel = PUBGEN_SHARE_FACEBOOK;
   readonly shareJpgHint = PUBGEN_SHARE_JPG_HINT;
   readonly shareLoadingLabel = PUBGEN_SHARE_LOADING;
   readonly emailLoadingLabel = PUBGEN_EMAIL_LOADING;
+  readonly facebookPagesTitle = PUBGEN_FACEBOOK_PAGES_TITLE;
+  readonly facebookPagesEmpty = PUBGEN_FACEBOOK_PAGES_EMPTY;
+  readonly facebookPublishLabel = PUBGEN_FACEBOOK_PUBLISH;
+  readonly facebookLoadingLabel = PUBGEN_FACEBOOK_LOADING;
 
-  localeOptions: { value: string; label: string }[] = [];
   readonly formatOptions: { value: PublicationDocumentFormat; label: string }[] = [
     { value: 'JPG', label: PUBGEN_FORMAT_JPG },
     { value: 'PDF', label: PUBGEN_FORMAT_PDF },
   ];
 
+  step: 'channels' | 'compose' | 'pages' = 'channels';
+  loadingChannels = true;
+  channels: PublicationChannelItem[] = [];
+  selectedChannel: PublicationChannelItem | null = null;
+  templateOptions: { value: number; label: string }[] = [];
+  templates: { id: number; name: string; isDefault: boolean }[] = [];
+
   dialCodeOptions: CountryDialCodeOption[] = [];
   generating = false;
   sharing = false;
   sendingEmail = false;
+  loadingPages = false;
+  publishingFacebook = false;
+  facebookPages: FacebookPageItem[] = [];
+  selectedPageKeys = new Set<string>();
   previewImageSrc: string | null = null;
   previewPdfUrl: SafeResourceUrl | null = null;
   isPdf = false;
 
-  private templateLocales = new Set<string>();
   private currentBlob: Blob | null = null;
   private objectUrl: string | null = null;
   private generateSub: Subscription | null = null;
   private shareSub: Subscription | null = null;
   private emailSub: Subscription | null = null;
   private contactSub: Subscription | null = null;
-  private localeSub: Subscription | null = null;
+  private templateSub: Subscription | null = null;
 
   readonly configForm = this.fb.nonNullable.group({
     contactEmail: [this.data.contactEmail, [Validators.required, Validators.email]],
     contactPhone: [this.data.contactPhone, Validators.required],
-    /** Full portal locale (es-MX); mapped to primary for templates. */
-    locale: ['es-MX', Validators.required],
+    templateId: [0, Validators.required],
+    caption: [''],
   });
 
   readonly formatForm = this.fb.nonNullable.group({
@@ -176,64 +203,34 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
     email: [DEV_DEFAULT_SHARE_EMAIL, [Validators.email]],
   });
 
-  ngOnInit(): void {
-    this.loadDialCodes();
-    this.loadPortalLanguages();
-    this.contactSub = this.configForm.controls.contactPhone.valueChanges
-      .pipe(debounceTime(500), distinctUntilChanged())
-      .subscribe(() => {
-        if (this.configForm.valid) {
-          this.tryGenerate(false);
-        }
-      });
-    this.localeSub = this.configForm.controls.locale.valueChanges
-      .pipe(distinctUntilChanged())
-      .subscribe(() => {
-        if (this.configForm.valid) {
-          this.tryGenerate(true);
-        }
-      });
-
-    this.templateApi.list(0, 100).subscribe({
-      next: ({ items }) => {
-        this.templateLocales = new Set(
-          items.filter((item) => item.isActive).map((item) => item.locale.trim()).filter(Boolean),
-        );
-        if (this.configForm.valid && this.localeOptions.length) {
-          this.tryGenerate(true);
-        } else {
-          this.configForm.markAllAsTouched();
-        }
-      },
-      error: (err) => {
-        this.feedback.showApiError(err, { fallbackMessage: PUBGEN_TEMPLATES_CHECK_ERROR });
-      },
-    });
+  get currentTitle(): string {
+    if (this.step === 'channels') {
+      return this.channelsTitle;
+    }
+    if (this.step === 'pages') {
+      return this.facebookPagesTitle;
+    }
+    return this.selectedChannel ? `${this.dialogTitle} · ${this.selectedChannel.name}` : this.dialogTitle;
   }
 
-  private loadPortalLanguages(): void {
-    this.portalLanguagesCatalog.load().subscribe({
-      next: (languages) => {
-        this.localeOptions = languages.map((lang) => ({
-          value: lang.locale,
-          label: lang.name,
-        }));
-        const preferred = this.portalLanguagesCatalog.resolveDefault(languages);
-        if (preferred?.locale) {
-          this.configForm.controls.locale.setValue(preferred.locale, { emitEvent: false });
-        } else if (this.localeOptions.length) {
-          this.configForm.controls.locale.setValue(this.localeOptions[0].value, {
-            emitEvent: false,
-          });
-        }
-        if (this.configForm.valid && this.templateLocales.size) {
-          this.tryGenerate(true);
-        }
+  ngOnInit(): void {
+    this.loadDialCodes();
+    this.api.listChannels(this.data.positionId).subscribe({
+      next: (res) => {
+        this.channels = res.channels ?? [];
+        this.loadingChannels = false;
       },
       error: (err) => {
-        this.feedback.showApiError(err, { fallbackMessage: CATALOG_MSG_LOAD_PORTAL_LANGUAGES });
+        this.loadingChannels = false;
+        this.feedback.showApiError(err, { fallbackMessage: PUBGEN_CHANNELS_ERROR });
       },
     });
+    this.contactSub = this.configForm.controls.contactPhone.valueChanges
+      .pipe(debounceTime(500), distinctUntilChanged())
+      .subscribe(() => this.tryGenerate());
+    this.templateSub = this.configForm.controls.templateId.valueChanges
+      .pipe(distinctUntilChanged())
+      .subscribe(() => this.tryGenerate());
   }
 
   ngOnDestroy(): void {
@@ -241,11 +238,10 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
     this.shareSub?.unsubscribe();
     this.emailSub?.unsubscribe();
     this.contactSub?.unsubscribe();
-    this.localeSub?.unsubscribe();
+    this.templateSub?.unsubscribe();
     this.revokeObjectUrl();
   }
 
-  /** Contact on the announcement is required before a preview can be generated. */
   get hasAnnouncementContact(): boolean {
     const email = this.configForm.controls.contactEmail.value.trim();
     const phone = this.configForm.controls.contactPhone.value.trim();
@@ -257,14 +253,14 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
   }
 
   get canShareWhatsApp(): boolean {
-    const phone = this.buildSharePhone();
     return (
-      !!phone &&
+      !!this.buildSharePhone() &&
       this.formatForm.controls.format.value === 'JPG' &&
       !this.generating &&
       !this.sharing &&
       !this.sendingEmail &&
-      !!this.previewImageSrc
+      !!this.previewImageSrc &&
+      this.hasTemplate()
     );
   }
 
@@ -276,20 +272,71 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
       !this.generating &&
       !this.sharing &&
       !this.sendingEmail &&
-      (!!this.previewImageSrc || !!this.previewPdfUrl)
+      (!!this.previewImageSrc || !!this.previewPdfUrl) &&
+      this.hasTemplate()
     );
   }
 
-  dialCodeLabel(option: CountryDialCodeOption): string {
-    return `${option.dialCode} — ${option.countryName}`;
+  get canOpenFacebookPages(): boolean {
+    return (
+      !!this.configForm.controls.caption.value.trim() &&
+      this.formatForm.controls.format.value === 'JPG' &&
+      !this.generating &&
+      !!this.previewImageSrc &&
+      this.hasTemplate()
+    );
+  }
+
+  get canPublishFacebook(): boolean {
+    return this.selectedPageKeys.size > 0 && !this.publishingFacebook && !this.loadingPages;
+  }
+
+  selectChannel(channel: PublicationChannelItem): void {
+    this.selectedChannel = channel;
+    this.clearPreview();
+    this.api.listGenerateTemplates(this.data.positionId, channel.platformId).subscribe({
+      next: ({ templates }) => {
+        this.templates = templates ?? [];
+        this.templateOptions = this.templates.map((item) => ({ value: item.id, label: item.name }));
+        if (!this.templateOptions.length) {
+          this.feedback.showInfo(FEEDBACK_GENERIC_INFO_TITLE, PUBGEN_NO_TEMPLATE_PLATFORM);
+          this.dialog
+            .open(PublicationNoTemplateDialogComponent, { width: '480px', maxWidth: '95vw' })
+            .afterClosed()
+            .subscribe((result) => {
+              if (result === 'goto-templates') {
+                this.dialogRef.close();
+              }
+            });
+          return;
+        }
+        const preferred =
+          this.templates.find((item) => item.isDefault)?.id ?? this.templateOptions[0].value;
+        this.configForm.controls.templateId.setValue(preferred, { emitEvent: false });
+        if (channel.code === 'FACEBOOK' || channel.code === 'WHATSAPP') {
+          this.formatForm.controls.format.setValue('JPG', { emitEvent: false });
+        }
+        if (channel.code === 'FACEBOOK' && !this.configForm.controls.caption.value.trim()) {
+          const positionName = (this.data.positionName ?? '').trim() || `#${this.data.positionId}`;
+          this.configForm.controls.caption.setValue(pubgenFacebookCaptionDefault(positionName));
+        }
+        this.step = 'compose';
+        this.tryGenerate();
+      },
+      error: (err) => {
+        this.feedback.showApiError(err, { fallbackMessage: PUBGEN_TEMPLATES_CHECK_ERROR });
+      },
+    });
+  }
+
+  backToChannels(): void {
+    this.step = 'channels';
+    this.selectedChannel = null;
+    this.clearPreview();
   }
 
   onFormatChange(): void {
-    if (this.configForm.invalid) {
-      this.configForm.markAllAsTouched();
-      return;
-    }
-    this.tryGenerate(false);
+    this.tryGenerate();
   }
 
   download(): void {
@@ -312,30 +359,20 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
       }
       return;
     }
-    if (this.configForm.invalid) {
-      this.configForm.markAllAsTouched();
-      return;
-    }
-    if (!this.ensureTemplateForSelectedLocale(true)) {
-      return;
-    }
     const phone = this.buildSharePhone();
-    if (!phone) {
+    if (!phone || !this.hasTemplate()) {
       return;
     }
     this.sharing = true;
     this.shareSub?.unsubscribe();
     this.shareSub = this.api
-      .shareWhatsApp(
-        this.data.positionId,
-        {
-          phone,
-          contactEmail: this.configForm.controls.contactEmail.value,
-          contactPhone: this.configForm.controls.contactPhone.value,
-          descripcion: `publicacion-${this.data.positionId}.jpg`,
-        },
-        this.selectedLocale(),
-      )
+      .shareWhatsApp(this.data.positionId, {
+        templateId: this.configForm.controls.templateId.value,
+        phone,
+        contactEmail: this.configForm.controls.contactEmail.value,
+        contactPhone: this.configForm.controls.contactPhone.value,
+        descripcion: `publicacion-${this.data.positionId}.jpg`,
+      })
       .subscribe({
         next: () => {
           this.sharing = false;
@@ -353,28 +390,20 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
       this.shareForm.controls.email.markAsTouched();
       return;
     }
-    if (this.configForm.invalid) {
-      this.configForm.markAllAsTouched();
+    if (!this.hasTemplate()) {
       return;
     }
-    if (!this.ensureTemplateForSelectedLocale(true)) {
-      return;
-    }
-    const toEmail = this.shareForm.controls.email.value.trim();
     this.sendingEmail = true;
     this.emailSub?.unsubscribe();
     this.emailSub = this.api
-      .sendEmail(
-        this.data.positionId,
-        {
-          toEmail,
-          format: this.formatForm.controls.format.value,
-          contactEmail: this.configForm.controls.contactEmail.value,
-          contactPhone: this.configForm.controls.contactPhone.value,
-          subject: `Publicación posición ${this.data.positionId}`,
-        },
-        this.selectedLocale(),
-      )
+      .sendEmail(this.data.positionId, {
+        templateId: this.configForm.controls.templateId.value,
+        toEmail: this.shareForm.controls.email.value.trim(),
+        format: this.formatForm.controls.format.value,
+        contactEmail: this.configForm.controls.contactEmail.value,
+        contactPhone: this.configForm.controls.contactPhone.value,
+        subject: `Publicación posición ${this.data.positionId}`,
+      })
       .subscribe({
         next: () => {
           this.sendingEmail = false;
@@ -387,13 +416,93 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
       });
   }
 
+  openFacebookPages(): void {
+    if (!this.canOpenFacebookPages) {
+      return;
+    }
+    this.loadingPages = true;
+    this.api.listFacebookPages(this.data.positionId).subscribe({
+      next: (res) => {
+        this.facebookPages = res.pages ?? [];
+        this.selectedPageKeys = new Set(
+          this.facebookPages.map((page) => this.pageKey(page)),
+        );
+        this.loadingPages = false;
+        this.step = 'pages';
+      },
+      error: (err) => {
+        this.loadingPages = false;
+        this.feedback.showApiError(err, { fallbackMessage: PUBGEN_FACEBOOK_PAGES_ERROR });
+      },
+    });
+  }
+
+  backToCompose(): void {
+    this.step = 'compose';
+  }
+
+  togglePage(page: FacebookPageItem, checked: boolean): void {
+    const key = this.pageKey(page);
+    const next = new Set(this.selectedPageKeys);
+    if (checked) {
+      next.add(key);
+    } else {
+      next.delete(key);
+    }
+    this.selectedPageKeys = next;
+  }
+
+  isPageSelected(page: FacebookPageItem): boolean {
+    return this.selectedPageKeys.has(this.pageKey(page));
+  }
+
+  publishFacebook(): void {
+    if (!this.canPublishFacebook || !this.hasTemplate()) {
+      return;
+    }
+    const targets = this.facebookPages
+      .filter((page) => this.selectedPageKeys.has(this.pageKey(page)))
+      .map((page) => ({ profileId: page.profileId, pageId: page.pageId }));
+    this.publishingFacebook = true;
+    this.api
+      .shareFacebook(this.data.positionId, {
+        templateId: this.configForm.controls.templateId.value,
+        caption: this.configForm.controls.caption.value.trim(),
+        contactEmail: this.configForm.controls.contactEmail.value,
+        contactPhone: this.configForm.controls.contactPhone.value,
+        targets,
+      })
+      .subscribe({
+        next: (res) => {
+          this.publishingFacebook = false;
+          const failed = (res.results ?? []).filter((item) => !item.success).length;
+          if (failed === 0) {
+            this.feedback.showSuccess(PUBGEN_FACEBOOK_SUCCESS);
+          } else if (res.success) {
+            this.feedback.showInfo(FEEDBACK_GENERIC_INFO_TITLE, PUBGEN_FACEBOOK_PARTIAL);
+          } else {
+            this.feedback.showApiError(null, { fallbackMessage: PUBGEN_FACEBOOK_ERROR });
+          }
+        },
+        error: (err) => {
+          this.publishingFacebook = false;
+          this.feedback.showApiError(err, { fallbackMessage: PUBGEN_FACEBOOK_ERROR });
+        },
+      });
+  }
+
   close(): void {
     this.dialogRef.close();
   }
 
-  /**
-   * WhatsApp RPA expects digits only (no "+"). UI keeps "+52" for consistency with other forms.
-   */
+  private hasTemplate(): boolean {
+    return (this.configForm.controls.templateId.value ?? 0) > 0;
+  }
+
+  private pageKey(page: FacebookPageItem): string {
+    return `${page.profileId}:${page.pageId}`;
+  }
+
   private buildSharePhone(): string {
     const prefix = (this.shareForm.controls.countryPrefix.value ?? '').replace(/\D+/g, '');
     const number = (this.shareForm.controls.phoneNumber.value ?? '').replace(/\D+/g, '');
@@ -401,63 +510,26 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
     return combined.length >= 8 ? combined : '';
   }
 
-  private selectedLocale(): string {
-    const locale = (this.configForm.controls.locale.value ?? 'es-MX').trim();
-    return locale || 'es-MX';
-  }
-
-  private tryGenerate(promptIfMissing: boolean): void {
-    if (this.configForm.invalid) {
-      return;
-    }
-    if (!this.ensureTemplateForSelectedLocale(promptIfMissing)) {
-      this.clearPreview();
+  private tryGenerate(): void {
+    if (this.step !== 'compose' || this.configForm.invalid || !this.hasTemplate()) {
       return;
     }
     this.generate();
   }
 
-  private ensureTemplateForSelectedLocale(promptIfMissing: boolean): boolean {
-    const locale = this.selectedLocale();
-    if (this.templateLocales.has(locale)) {
-      return true;
-    }
-    if (promptIfMissing) {
-      this.dialog
-        .open(PublicationNoTemplateDialogComponent, {
-          width: '480px',
-          maxWidth: '95vw',
-          data: { locale },
-        })
-        .afterClosed()
-        .subscribe((result) => {
-          if (result === 'goto-templates') {
-            this.dialogRef.close();
-          }
-        });
-    }
-    return false;
-  }
-
   private generate(): void {
-    if (this.configForm.invalid) {
-      return;
-    }
     this.generateSub?.unsubscribe();
     this.generating = true;
     this.previewImageSrc = null;
     this.previewPdfUrl = null;
     const format = this.formatForm.controls.format.value;
     this.generateSub = this.api
-      .generate(
-        this.data.positionId,
-        {
-          format,
-          contactEmail: this.configForm.controls.contactEmail.value,
-          contactPhone: this.configForm.controls.contactPhone.value,
-        },
-        this.selectedLocale(),
-      )
+      .generate(this.data.positionId, {
+        templateId: this.configForm.controls.templateId.value,
+        format,
+        contactEmail: this.configForm.controls.contactEmail.value,
+        contactPhone: this.configForm.controls.contactPhone.value,
+      })
       .subscribe({
         next: (blob) => {
           this.setPreview(blob, format);

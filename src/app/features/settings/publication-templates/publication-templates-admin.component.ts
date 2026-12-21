@@ -17,10 +17,9 @@ import { AppPermissions } from '../../../core/auth/app-permissions';
 import {
   PUBTEMPLATES_COL_ACTIVE,
   PUBTEMPLATES_COL_DEFAULT,
-  PUBTEMPLATES_COL_LOCALE,
+  PUBTEMPLATES_COL_PLATFORM,
   PUBTEMPLATES_COL_NAME,
   PUBTEMPLATES_EMPTY,
-  PUBTEMPLATES_ERRORS_ALL_LOCALES_USED,
   PUBTEMPLATES_ERRORS_DELETE,
   PUBTEMPLATES_ERRORS_LIST,
   PUBTEMPLATES_NEW_BUTTON,
@@ -29,10 +28,9 @@ import {
   PUBTEMPLATES_SUCCESS_SAVED,
   publicationTemplatesDeleteConfirm,
 } from '../../../core/i18n/publication-templates-labels';
-import { CATALOG_MSG_LOAD_PORTAL_LANGUAGES } from '../../../core/i18n/catalog-messages-labels';
 import { PermissionService } from '../../../core/services/permission.service';
-import { PortalLanguageCatalogService } from '../../../core/services/portal-language-catalog.service';
 import { PublicationTemplateApiService } from '../../../core/services/publication-template-api.service';
+import { SocialPlatformApiService } from '../../../core/services/social-platform-api.service';
 import { TableRowActionsComponent } from '../../../shared/components/table-row-actions/table-row-actions.component';
 import { PublicationTemplateItem } from '../../../shared/models/publication-template.model';
 import {
@@ -64,7 +62,7 @@ export class PublicationTemplatesAdminComponent implements OnInit {
   private readonly feedback = inject(FeedbackDialogService);
   private readonly dialog = inject(MatDialog);
   private readonly fb = inject(FormBuilder);
-  private readonly portalLanguagesCatalog = inject(PortalLanguageCatalogService);
+  private readonly socialPlatformApi = inject(SocialPlatformApiService);
 
   loading = true;
   deletingId: number | null = null;
@@ -74,12 +72,13 @@ export class PublicationTemplatesAdminComponent implements OnInit {
   pageIndex = 0;
   pageSize = 10;
 
-  readonly columns = ['name', 'locale', 'isDefault', 'isActive', 'actions'];
+  readonly columns = ['name', 'platform', 'isDefault', 'isActive', 'actions'];
+  private platformNames = new Map<number, string>();
 
   readonly pageTitle = PUBTEMPLATES_PAGE_TITLE;
   readonly newButton = PUBTEMPLATES_NEW_BUTTON;
   readonly columnName = PUBTEMPLATES_COL_NAME;
-  readonly columnLocale = PUBTEMPLATES_COL_LOCALE;
+  readonly columnPlatform = PUBTEMPLATES_COL_PLATFORM;
   readonly columnDefault = PUBTEMPLATES_COL_DEFAULT;
   readonly columnActive = PUBTEMPLATES_COL_ACTIVE;
   readonly emptyLabel = PUBTEMPLATES_EMPTY;
@@ -110,9 +109,13 @@ export class PublicationTemplatesAdminComponent implements OnInit {
 
   load(): void {
     this.loading = true;
-    this.api.list(0, 100).subscribe({
-      next: ({ items }) => {
-        this.allItems = items;
+    forkJoin({
+      templates: this.api.list(0, 100),
+      platforms: this.socialPlatformApi.list({ isActive: true }),
+    }).subscribe({
+      next: ({ templates, platforms }) => {
+        this.platformNames = new Map(platforms.map((item) => [item.id, item.name]));
+        this.allItems = templates.items;
         this.applyFilter();
         this.loading = false;
       },
@@ -130,7 +133,7 @@ export class PublicationTemplatesAdminComponent implements OnInit {
       : this.allItems.filter(
           (r) =>
             r.name?.toLowerCase().includes(q) ||
-            (r.locale ?? '').toLowerCase().includes(q),
+            this.platformName(r.platformId).toLowerCase().includes(q),
         );
     this.total = filtered.length;
     const start = this.pageIndex * this.pageSize;
@@ -149,49 +152,25 @@ export class PublicationTemplatesAdminComponent implements OnInit {
     this.applyFilter();
   }
 
+  platformName(platformId: number | null): string {
+    if (platformId == null) {
+      return '—';
+    }
+    return this.platformNames.get(platformId) ?? String(platformId);
+  }
+
   openCreate(): void {
     if (!this.canCreate()) {
       return;
     }
-    forkJoin({
-      templates: this.api.list(0, 100),
-      languages: this.portalLanguagesCatalog.load(),
-    }).subscribe({
-      next: ({ templates, languages }) => {
-        const usedLocales = [
-          ...new Set(templates.items.map((item) => item.locale.trim()).filter(Boolean)),
-        ];
-        const used = new Set(usedLocales);
-        const available = languages.filter(
-          (lang) => !!lang.locale?.trim() && !used.has(lang.locale.trim()),
-        );
-        if (available.length === 0) {
-          this.feedback.showWarning(FEEDBACK_GENERIC_WARNING_TITLE, PUBTEMPLATES_ERRORS_ALL_LOCALES_USED);
-          return;
-        }
-        this.openDialog({ usedLocales });
-      },
-      error: (err) => {
-        this.feedback.showApiError(err, {
-          fallbackMessage: PUBTEMPLATES_ERRORS_LIST + ' / ' + CATALOG_MSG_LOAD_PORTAL_LANGUAGES,
-        });
-      },
-    });
+    this.openDialog({});
   }
 
   openEdit(row: PublicationTemplateItem): void {
     if (!this.canEdit()) {
       return;
     }
-    this.api.list(0, 100).subscribe({
-      next: ({ items }) => {
-        const usedLocales = [...new Set(items.map((item) => item.locale.trim()).filter(Boolean))];
-        this.openDialog({ templateId: row.id, usedLocales });
-      },
-      error: (err) => {
-        this.feedback.showApiError(err, { fallbackMessage: PUBTEMPLATES_ERRORS_LIST });
-      },
-    });
+    this.openDialog({ templateId: row.id });
   }
 
   private openDialog(data: PublicationTemplateFormDialogData): void {

@@ -175,6 +175,11 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_PUBLICATION_READ,
   },
   {
+    label: $localize`:@@nav.settings.socialProfiles:Perfiles de plataformas`,
+    path: 'social-profiles',
+    authority: AppPermissions.SETTINGS_SOCIAL_PROFILE_READ,
+  },
+  {
     label: $localize`:@@nav.settings.documentTemplates:Plantillas de Documentos`,
     path: 'document-templates',
     authority: AppPermissions.SETTINGS_CATALOGS_READ,

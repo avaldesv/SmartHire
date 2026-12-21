@@ -1460,7 +1460,8 @@ export class PositionsTableComponent implements OnInit {
       .getById(row.id)
       .pipe(switchMap((detail) => this.resolvePublicationContact(detail)))
       .subscribe({
-        next: (contact) => this.openPublicationGenerateDialog(row.id, contact.email, contact.phone),
+        next: (contact) =>
+          this.openPublicationGenerateDialog(row.id, contact.email, contact.phone, row.name),
         error: (err) => {
           this.feedback.showApiError(err, { fallbackMessage: POSITIONS_GENERATE_PUBLICATION_LOAD_ERROR });
         },
@@ -1581,7 +1582,12 @@ export class PositionsTableComponent implements OnInit {
       });
   }
 
-  private openPublicationGenerateDialog(positionId: number, contactEmail: string, contactPhone: string): void {
+  private openPublicationGenerateDialog(
+    positionId: number,
+    contactEmail: string,
+    contactPhone: string,
+    positionName?: string | null,
+  ): void {
     this.dialog.open(PublicationGenerateDialogComponent, {
       ...catalogDialogConfig('1176px', {
         maxWidth: '98vw',
@@ -1589,7 +1595,7 @@ export class PositionsTableComponent implements OnInit {
         height: '95vh',
         autoFocus: 'first-heading',
       }),
-      data: { positionId, contactEmail, contactPhone } as PublicationGenerateDialogData,
+      data: { positionId, contactEmail, contactPhone, positionName } as PublicationGenerateDialogData,
     });
   }
 }

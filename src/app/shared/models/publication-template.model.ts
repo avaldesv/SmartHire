@@ -4,7 +4,8 @@ export interface PublicationTemplateItem {
   id: number;
   companyId: number | null;
   brandId: number | null;
-  locale: string;
+  platformId: number | null;
+  locale: string | null;
   name: string;
   htmlBody: string;
   isDefault: boolean;
@@ -15,7 +16,8 @@ export type PublicationTemplateListResponse = ApiPageResponse<PublicationTemplat
 
 export interface CreatePublicationTemplateRequest {
   brandId?: number;
-  locale: string;
+  platformId: number;
+  locale?: string;
   name: string;
   htmlBody: string;
   isDefault?: boolean;
@@ -23,7 +25,8 @@ export interface CreatePublicationTemplateRequest {
 
 export interface UpdatePublicationTemplateRequest {
   brandId?: number;
-  locale: string;
+  platformId: number;
+  locale?: string;
   name: string;
   htmlBody: string;
   isDefault: boolean;

@@ -4531,6 +4531,14 @@
         <source>Servicios de documentos</source>
         <target>Document services</target>
       </trans-unit>
+      <trans-unit id="catalogs.company.section.social" datatype="html">
+        <source>Redes sociales</source>
+        <target>Social networks</target>
+      </trans-unit>
+      <trans-unit id="catalogs.company.social.hint" datatype="html">
+        <source>El tenant solo podrá crear perfiles de las redes marcadas. Al deshabilitar una red, sus perfiles quedan inactivos.</source>
+        <target>The tenant can only create profiles for the selected networks. Disabling a network deactivates its profiles.</target>
+      </trans-unit>
       <trans-unit id="catalogs.company.nav.aria" datatype="html">
         <source>Secciones de configuración de empresa</source>
         <target>Company configuration sections</target>
@@ -6309,6 +6317,10 @@
       <trans-unit id="nav.settings.publicationTemplates" datatype="html">
         <source>Plantillas de publicación</source>
         <target>Publication templates</target>
+      </trans-unit>
+      <trans-unit id="nav.settings.socialProfiles" datatype="html">
+        <source>Perfiles de plataformas</source>
+        <target>Platform profiles</target>
       </trans-unit>
       <trans-unit id="nav.settings.documentTemplates" datatype="html">
         <source>Plantillas de Documentos</source>
@@ -8224,6 +8236,78 @@
         <source>No se pudo generar el anuncio</source>
         <target>Could not generate the announcement</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.channels.title" datatype="html">
+        <source>Elige dónde publicar</source>
+        <target>Choose where to publish</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.subtitle" datatype="html">
+        <source>Email y WhatsApp siempre están disponibles. Facebook aparece si la red está habilitada y hay un perfil activo.</source>
+        <target>Email and WhatsApp are always available. Facebook appears if the network is enabled and there is an active profile.</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.channels.error" datatype="html">
+        <source>No se pudieron cargar las plataformas</source>
+        <target>Could not load platforms</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.field.template" datatype="html">
+        <source>Plantilla</source>
+        <target>Template</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.back" datatype="html">
+        <source>Volver</source>
+        <target>Back</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.section" datatype="html">
+        <source>Facebook</source>
+        <target>Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.field.caption" datatype="html">
+        <source>Texto de la publicación</source>
+        <target>Post text</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.share.facebook" datatype="html">
+        <source>Compartir</source>
+        <target>Share</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.pagesTitle" datatype="html">
+        <source>Páginas de Facebook</source>
+        <target>Facebook pages</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.pagesEmpty" datatype="html">
+        <source>No se encontraron páginas para los perfiles configurados</source>
+        <target>No pages found for the configured profiles</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.pagesError" datatype="html">
+        <source>No se pudieron listar las páginas de Facebook</source>
+        <target>Could not list Facebook pages</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.publish" datatype="html">
+        <source>Publicar selección</source>
+        <target>Publish selection</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.success" datatype="html">
+        <source>Publicación enviada a Facebook</source>
+        <target>Publication sent to Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.partial" datatype="html">
+        <source>Algunas páginas se publicaron y otras fallaron</source>
+        <target>Some pages were published and others failed</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.error" datatype="html">
+        <source>No se pudo publicar en Facebook</source>
+        <target>Could not publish to Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.loading" datatype="html">
+        <source>Publicando en Facebook…</source>
+        <target>Publishing to Facebook…</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.errors.noTemplatePlatform" datatype="html">
+        <source>No hay plantillas activas para esta plataforma</source>
+        <target>There are no active templates for this platform</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.captionDefault" datatype="html">
+        <source>Estamos buscando <x id="positionName" equiv-text="positionName" />. Postúlate.</source>
+        <target>We are hiring <x id="positionName" equiv-text="positionName" />. Apply now.</target>
+      </trans-unit>
       <trans-unit id="publicationTemplates.pageTitle" datatype="html">
         <source>Plantillas de publicación</source>
         <target>Publication templates</target>
@@ -8247,6 +8331,18 @@
       <trans-unit id="publicationTemplates.col.locale" datatype="html">
         <source>Idioma</source>
         <target>Language</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.col.platform" datatype="html">
+        <source>Plataforma</source>
+        <target>Platform</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.field.platform" datatype="html">
+        <source>Plataforma</source>
+        <target>Platform</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.errors.noPlatforms" datatype="html">
+        <source>No hay plataformas disponibles para crear una plantilla</source>
+        <target>No platforms available to create a template</target>
       </trans-unit>
       <trans-unit id="publicationTemplates.col.default" datatype="html">
         <source>Predeterminada</source>
@@ -11755,6 +11851,110 @@
         <target>
           <x id="start" equiv-text="start" /> – <x id="end" equiv-text="end" /> de <x id="total" equiv-text="length" />
         </target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.pageTitle" datatype="html">
+        <source>Perfiles de plataformas</source>
+        <target>Platform profiles</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.newButton" datatype="html">
+        <source>Nuevo perfil</source>
+        <target>New profile</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.col.name" datatype="html">
+        <source>Nombre</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.col.platform" datatype="html">
+        <source>Plataforma</source>
+        <target>Platform</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.col.token" datatype="html">
+        <source>Token</source>
+        <target>Token</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.col.active" datatype="html">
+        <source>Activo</source>
+        <target>Active</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.empty" datatype="html">
+        <source>No hay perfiles de plataformas configurados</source>
+        <target>No platform profiles configured</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.list" datatype="html">
+        <source>No se pudieron cargar los perfiles</source>
+        <target>Could not load profiles</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.save" datatype="html">
+        <source>No se pudo guardar el perfil</source>
+        <target>Could not save the profile</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.delete" datatype="html">
+        <source>No se pudo eliminar el perfil</source>
+        <target>Could not delete the profile</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.load" datatype="html">
+        <source>No se pudo cargar el perfil</source>
+        <target>Could not load the profile</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.errors.noPlatforms" datatype="html">
+        <source>No hay redes sociales habilitadas para esta empresa</source>
+        <target>No social networks are enabled for this company</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.success.saved" datatype="html">
+        <source>Perfil guardado</source>
+        <target>Profile saved</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.success.deleted" datatype="html">
+        <source>Perfil eliminado</source>
+        <target>Profile deleted</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.cancel" datatype="html">
+        <source>Cancelar</source>
+        <target>Cancel</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.save" datatype="html">
+        <source>Guardar</source>
+        <target>Save</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.saving" datatype="html">
+        <source>Guardando...</source>
+        <target>Saving...</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.name" datatype="html">
+        <source>Nombre</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.platform" datatype="html">
+        <source>Plataforma</source>
+        <target>Platform</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.token" datatype="html">
+        <source>Token de acceso</source>
+        <target>Access token</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.tokenHint" datatype="html">
+        <source>Deja el token en blanco para conservar el actual</source>
+        <target>Leave the token blank to keep the current one</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.field.active" datatype="html">
+        <source>Activo</source>
+        <target>Active</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.dialog.new" datatype="html">
+        <source>Nuevo perfil de plataforma</source>
+        <target>New platform profile</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.dialog.edit" datatype="html">
+        <source>Editar perfil de plataforma</source>
+        <target>Edit platform profile</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.search" datatype="html">
+        <source>Buscar perfil</source>
+        <target>Search profile</target>
+      </trans-unit>
+      <trans-unit id="socialProfiles.delete.confirm" datatype="html">
+        <source>¿Eliminar el perfil <x id="PH" equiv-text="name" />?</source>
+        <target>Delete profile <x id="PH" equiv-text="name" />?</target>
       </trans-unit>
       <trans-unit id="surveys.pageTitle" datatype="html">
         <source>Encuestas WhatsApp</source>
