@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -31,6 +31,9 @@ import {
   PUBTEMPLATES_FIELD_HTML_BODY,
   PUBTEMPLATES_FIELD_PLATFORM,
   PUBTEMPLATES_FIELD_NAME,
+  PUBTEMPLATES_INSERT_VARIABLE,
+  PUBTEMPLATES_VARIABLES_HINT,
+  PUBTEMPLATES_VARIABLES_LABEL,
   PUBTEMPLATES_PREVIEW_EMPTY,
   PUBTEMPLATES_PREVIEW_LOADING,
   PUBTEMPLATES_PREVIEW_TITLE,
@@ -50,6 +53,17 @@ import { ShFilterableSelectComponent } from '../../../shared/components/filterab
 export interface PublicationTemplateFormDialogData {
   templateId?: number;
 }
+
+const PUBLICATION_TEMPLATE_VARIABLES = [
+  'jobTitle',
+  'publicUrl',
+  'qrImageDataUrl',
+  'contactEmail',
+  'contactPhone',
+  'brandName',
+  'emailSubject',
+  'legal',
+] as const;
 
 @Component({
   selector: 'sh-publication-template-form-dialog',
@@ -78,7 +92,11 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
   private readonly sanitizer = inject(DomSanitizer);
   private readonly socialPlatformApi = inject(SocialPlatformApiService);
 
+  @ViewChild('htmlBodyInput') private htmlBodyInput?: ElementRef<HTMLTextAreaElement>;
+
   platformOptions: { value: number; label: string }[] = [];
+  readonly templateVariables = PUBLICATION_TEMPLATE_VARIABLES;
+  private htmlCaret: { start: number; end: number } | null = null;
 
   loading = true;
   saving = false;
@@ -91,6 +109,9 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
   readonly fieldName = PUBTEMPLATES_FIELD_NAME;
   readonly fieldPlatform = PUBTEMPLATES_FIELD_PLATFORM;
   readonly fieldHtmlBody = PUBTEMPLATES_FIELD_HTML_BODY;
+  readonly variablesLabel = PUBTEMPLATES_VARIABLES_LABEL;
+  readonly variablesHint = PUBTEMPLATES_VARIABLES_HINT;
+  readonly insertVariableLabel = PUBTEMPLATES_INSERT_VARIABLE;
   readonly fieldDefault = PUBTEMPLATES_FIELD_DEFAULT;
   readonly fieldActive = PUBTEMPLATES_FIELD_ACTIVE;
   readonly previewTitle = PUBTEMPLATES_PREVIEW_TITLE;
@@ -154,6 +175,50 @@ export class PublicationTemplateFormDialogComponent implements OnInit, OnDestroy
 
   ngOnDestroy(): void {
     this.previewSub?.unsubscribe();
+  }
+
+  captureHtmlCaret(): void {
+    const el = this.htmlBodyInput?.nativeElement;
+    if (!el) {
+      return;
+    }
+    this.htmlCaret = {
+      start: el.selectionStart ?? 0,
+      end: el.selectionEnd ?? 0,
+    };
+  }
+
+  insertVariable(variable: string): void {
+    const token = `{{${variable}}}`;
+    const control = this.form.controls.htmlBody;
+    const current = control.value ?? '';
+    const el = this.htmlBodyInput?.nativeElement;
+    const live =
+      el && document.activeElement === el
+        ? { start: el.selectionStart ?? 0, end: el.selectionEnd ?? 0 }
+        : this.htmlCaret;
+    let start = live?.start ?? current.length;
+    let end = live?.end ?? current.length;
+    start = Math.max(0, Math.min(start, current.length));
+    end = Math.max(start, Math.min(end, current.length));
+
+    const before = current.slice(0, start);
+    const after = current.slice(end);
+    const next = `${before}${token}${after}`;
+    const newPos = before.length + token.length;
+
+    control.setValue(next);
+    control.markAsDirty();
+    this.htmlCaret = { start: newPos, end: newPos };
+
+    queueMicrotask(() => {
+      const input = this.htmlBodyInput?.nativeElement;
+      if (!input) {
+        return;
+      }
+      input.focus();
+      input.setSelectionRange(newPos, newPos);
+    });
   }
 
   private enableLivePreview(): void {

@@ -175,7 +175,7 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_PUBLICATION_READ,
   },
   {
-    label: $localize`:@@nav.settings.socialProfiles:Perfiles de plataformas`,
+    label: $localize`:@@nav.settings.socialProfiles:Redes Sociales`,
     path: 'social-profiles',
     authority: AppPermissions.SETTINGS_SOCIAL_PROFILE_READ,
   },

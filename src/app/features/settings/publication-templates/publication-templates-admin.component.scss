@@ -25,6 +25,12 @@ code {
   color: rgba(0, 0, 0, 0.38);
 }
 
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
 :host ::ng-deep .mat-column-actions {
   width: 1%;
   white-space: nowrap;

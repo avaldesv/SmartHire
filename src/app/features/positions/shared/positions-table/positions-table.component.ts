@@ -1465,10 +1465,22 @@ export class PositionsTableComponent implements OnInit {
     }
     this.positionService
       .getById(row.id)
-      .pipe(switchMap((detail) => this.resolvePublicationContact(detail)))
+      .pipe(
+        switchMap((detail) =>
+          this.resolvePublicationContact(detail).pipe(
+            map((contact) => ({ contact, jobDescription: detail.jobDescription })),
+          ),
+        ),
+      )
       .subscribe({
-        next: (contact) =>
-          this.openPublicationGenerateDialog(row.id, contact.email, contact.phone, row.name),
+        next: ({ contact, jobDescription }) =>
+          this.openPublicationGenerateDialog(
+            row.id,
+            contact.email,
+            contact.phone,
+            row.name,
+            jobDescription,
+          ),
         error: (err) => {
           this.feedback.showApiError(err, { fallbackMessage: POSITIONS_GENERATE_PUBLICATION_LOAD_ERROR });
         },
@@ -1594,6 +1606,7 @@ export class PositionsTableComponent implements OnInit {
     contactEmail: string,
     contactPhone: string,
     positionName?: string | null,
+    jobDescription?: string | null,
   ): void {
     this.dialog.open(PublicationGenerateDialogComponent, {
       ...catalogDialogConfig('1080px', {
@@ -1603,7 +1616,13 @@ export class PositionsTableComponent implements OnInit {
         autoFocus: 'first-heading',
         panelClass: [CATALOG_FORM_DIALOG_PANEL_CLASS, 'sh-publication-generate-dialog-panel'],
       }),
-      data: { positionId, contactEmail, contactPhone, positionName } as PublicationGenerateDialogData,
+      data: {
+        positionId,
+        contactEmail,
+        contactPhone,
+        positionName,
+        jobDescription,
+      } as PublicationGenerateDialogData,
     });
   }
 }

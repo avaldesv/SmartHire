@@ -13193,7 +13193,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="nav.settings.socialProfiles" datatype="html">
-        <source>Perfiles de plataformas</source>
+        <source>Redes Sociales</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
           <context context-type="linenumber">178</context>
@@ -17562,6 +17562,13 @@
           <context context-type="linenumber">15</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="publicationTemplates.errors.duplicate" datatype="html">
+        <source>No se pudo duplicar la plantilla</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="publicationTemplates.errors.load" datatype="html">
         <source>No se pudo cargar la plantilla</source>
         <context-group purpose="location">
@@ -17588,6 +17595,20 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
           <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.success.duplicated" datatype="html">
+        <source>Plantilla duplicada</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.duplicateButton" datatype="html">
+        <source>Duplicar</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationTemplates.cancel" datatype="html">
@@ -17636,7 +17657,28 @@
         <source>Contenido HTML</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.variables.label" datatype="html">
+        <source>Variables</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.variables.hint" datatype="html">
+        <source>Haz clic en una variable para insertarla en el HTML.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.variables.insert" datatype="html">
+        <source>Insertar variable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/i18n/publication-templates-labels.ts</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicationTemplates.field.default" datatype="html">
@@ -23821,7 +23863,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="socialProfiles.pageTitle" datatype="html">
-        <source>Perfiles de plataformas</source>
+        <source>Redes Sociales</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/social-profiles-labels.ts</context>
           <context context-type="linenumber">1</context>
@@ -23863,7 +23905,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="socialProfiles.empty" datatype="html">
-        <source>No hay perfiles de plataformas configurados</source>
+        <source>No hay perfiles de redes sociales configurados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/social-profiles-labels.ts</context>
           <context context-type="linenumber">7</context>
@@ -23975,14 +24017,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="socialProfiles.dialog.new" datatype="html">
-        <source>Nuevo perfil de plataforma</source>
+        <source>Nuevo perfil de red social</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/social-profiles-labels.ts</context>
           <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="socialProfiles.dialog.edit" datatype="html">
-        <source>Editar perfil de plataforma</source>
+        <source>Editar perfil de red social</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/social-profiles-labels.ts</context>
           <context context-type="linenumber">24</context>

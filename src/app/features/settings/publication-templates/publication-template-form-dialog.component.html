@@ -18,9 +18,36 @@
           />
         </div>
 
+        <div class="variables-panel">
+          <p class="variables-label">{{ variablesLabel }}</p>
+          <p class="variables-hint">{{ variablesHint }}</p>
+          <div class="variable-chips">
+            @for (variable of templateVariables; track variable) {
+              <button
+                type="button"
+                mat-stroked-button
+                class="variable-chip"
+                [attr.aria-label]="insertVariableLabel + ' ' + variable"
+                (mousedown)="$event.preventDefault()"
+                (click)="insertVariable(variable)"
+              >
+                <code>{{ '{{' + variable + '}}' }}</code>
+              </button>
+            }
+          </div>
+        </div>
+
         <mat-form-field appearance="outline" class="html-field">
           <mat-label>{{ fieldHtmlBody }}</mat-label>
-          <textarea matInput rows="6" formControlName="htmlBody"></textarea>
+          <textarea
+            #htmlBodyInput
+            matInput
+            rows="14"
+            formControlName="htmlBody"
+            (click)="captureHtmlCaret()"
+            (keyup)="captureHtmlCaret()"
+            (select)="captureHtmlCaret()"
+          ></textarea>
         </mat-form-field>
 
         <div class="checkbox-row">
