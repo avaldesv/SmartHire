@@ -3442,10 +3442,6 @@
           <context context-type="linenumber">41</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">26</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/position-applications-dialog-labels.ts</context>
           <context context-type="linenumber">6</context>
         </context-group>
@@ -3849,10 +3845,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/notifications-labels.ts</context>
           <context context-type="linenumber">38</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">21</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/questionnaire-categories-labels.ts</context>
@@ -5045,10 +5037,6 @@
           <context context-type="linenumber">40</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">23</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/prompts-i18n-labels.ts</context>
           <context context-type="linenumber">28</context>
         </context-group>
@@ -5560,10 +5548,6 @@
           <context context-type="linenumber">16</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">24</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
           <context context-type="linenumber">312</context>
         </context-group>
@@ -5589,10 +5573,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/interview-calendar-labels.ts</context>
           <context context-type="linenumber">17</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/requisition-wizard-labels.ts</context>
@@ -6226,10 +6206,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/notifications-labels.ts</context>
           <context context-type="linenumber">39</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">22</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/prompts-i18n-labels.ts</context>
@@ -10652,7 +10628,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="groups.pageTitle" datatype="html">
-        <source>Grupos de usuarios</source>
+        <source>Roles de usuarios</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/groups-labels.ts</context>
           <context context-type="linenumber">1</context>
@@ -10747,10 +10723,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/groups-labels.ts</context>
           <context context-type="linenumber">15</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">5</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/prompts-i18n-labels.ts</context>
@@ -10928,10 +10900,6 @@
           <context context-type="linenumber">16</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">6</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/prompts-i18n-labels.ts</context>
           <context context-type="linenumber">24</context>
         </context-group>
@@ -11105,10 +11073,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/groups-labels.ts</context>
           <context context-type="linenumber">17</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">7</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/prompts-i18n-labels.ts</context>
@@ -11617,10 +11581,6 @@
           <context context-type="linenumber">19</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">11</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/recruiter-group-dialog-labels.ts</context>
           <context context-type="linenumber">13</context>
         </context-group>
@@ -11862,10 +11822,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/groups-labels.ts</context>
           <context context-type="linenumber">20</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/prompts-i18n-labels.ts</context>
@@ -13144,7 +13100,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="nav.settings.groups" datatype="html">
-        <source>Grupos</source>
+        <source>Roles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
           <context context-type="linenumber">143</context>
@@ -13162,13 +13118,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
           <context context-type="linenumber">153</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="nav.settings.documents" datatype="html">
-        <source>Documentos</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
-          <context context-type="linenumber">158</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.settings.prompts" datatype="html">
@@ -13193,7 +13142,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="nav.settings.socialProfiles" datatype="html">
-        <source>Perfiles de plataformas</source>
+        <source>Redes Sociales</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
           <context context-type="linenumber">178</context>
@@ -13206,32 +13155,11 @@
           <context context-type="linenumber">183</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="nav.settings.cvs" datatype="html">
-        <source>CVs</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
-          <context context-type="linenumber">188</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="nav.settings.pipelineStages" datatype="html">
-        <source>Etapas</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
-          <context context-type="linenumber">193</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="nav.settings.requisitionFormConfig" datatype="html">
         <source>Formulario requisición</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
           <context context-type="linenumber">198</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="nav.settings.system" datatype="html">
-        <source>Sistema</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/nav-labels.ts</context>
-          <context context-type="linenumber">203</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.settings.audit" datatype="html">
@@ -13780,40 +13708,8 @@
           <context context-type="linenumber">112</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="pipelineStages.pageTitle" datatype="html">
-        <source>Etapas del pipeline</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">1</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.newButton" datatype="html">
-        <source>Nueva etapa</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">2</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.editTitle" datatype="html">
-        <source>Editar etapa</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">3</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.newTitle" datatype="html">
-        <source>Nueva etapa</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">4</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="catalogs.field.country" datatype="html">
         <source>País</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/recruiter-group-dialog-labels.ts</context>
           <context context-type="linenumber">10</context>
@@ -14109,10 +14005,6 @@
       </trans-unit>
       <trans-unit id="catalogs.field.code" datatype="html">
         <source>Clave</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">9</context>
-        </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/recruiter-group-dialog-labels.ts</context>
           <context context-type="linenumber">12</context>
@@ -14424,112 +14316,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/settings/catalogs/catalogs-admin.component.html</context>
           <context context-type="linenumber">4254</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.field.stage" datatype="html">
-        <source>Etapa</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">10</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">16</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.field.order" datatype="html">
-        <source>Orden</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">12</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.field.color" datatype="html">
-        <source>Color</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">17</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.column.order" datatype="html">
-        <source>Orden</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">15</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.column.reorder" datatype="html">
-        <source>Reordenar</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">18</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.moveUp" datatype="html">
-        <source>Subir</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.moveDown" datatype="html">
-        <source>Bajar</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">20</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.errors.load" datatype="html">
-        <source>No se pudieron cargar las etapas del pipeline</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">28</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.success.saved" datatype="html">
-        <source>Etapa guardada</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">29</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.errors.save" datatype="html">
-        <source>No se pudo guardar la etapa</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">30</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.success.deleted" datatype="html">
-        <source>Etapa eliminada</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">31</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.errors.delete" datatype="html">
-        <source>No se pudo eliminar la etapa</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">32</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.errors.reorder" datatype="html">
-        <source>No se pudo reordenar las etapas</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">33</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.confirm.delete" datatype="html">
-        <source>¿Eliminar la etapa &quot;<x id="name" equiv-text="name"/>&quot;?</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/pipeline-stages-labels.ts</context>
-          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="shell.portalCredentials" datatype="html">
@@ -23561,97 +23347,6 @@
           <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="documents.pageTitle" datatype="html">
-        <source>Documentos requeridos</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">5</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="documents.field.ine" datatype="html">
-        <source>INE obligatorio</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">6</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="documents.field.curp" datatype="html">
-        <source>CURP obligatorio</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">7</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="documents.field.rfc" datatype="html">
-        <source>RFC obligatorio</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="documents.field.proofOfAddress" datatype="html">
-        <source>Comprobante de domicilio</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">9</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="documents.field.deadlineDays" datatype="html">
-        <source>Días para entrega</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">10</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="documents.success.saved" datatype="html">
-        <source>Configuración de documentos guardada</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">11</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="cvs.pageTitle" datatype="html">
-        <source>Configuración de CVs</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">14</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="cvs.field.format" datatype="html">
-        <source>Formato aceptado</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">15</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="cvs.field.maxSizeMb" datatype="html">
-        <source>Tamaño máximo (MB)</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">16</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="cvs.field.autoParse" datatype="html">
-        <source>Parseo automático con IA</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">17</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="cvs.field.requirePhoto" datatype="html">
-        <source>Requerir fotografía</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">18</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="cvs.success.saved" datatype="html">
-        <source>Configuración de CVs guardada</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="interviews.pageTitle" datatype="html">
         <source>Configuración de entrevistas</source>
         <context-group purpose="location">
@@ -23708,69 +23403,6 @@
           <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="system.pageTitle" datatype="html">
-        <source>Configuración del sistema</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">32</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="system.field.instanceName" datatype="html">
-        <source>Nombre de la instancia</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">33</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="system.field.timezone" datatype="html">
-        <source>Zona horaria</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">34</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="system.field.defaultLocale" datatype="html">
-        <source>Idioma default</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">35</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="system.locale.esMx" datatype="html">
-        <source>Español (México)</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">36</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="system.field.maintenance" datatype="html">
-        <source>Modo mantenimiento</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">37</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="system.field.debugLogs" datatype="html">
-        <source>Logs de depuración</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">38</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="system.saveButton" datatype="html">
-        <source>Guardar configuración</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="system.success.saved" datatype="html">
-        <source>Configuración del sistema guardada</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/i18n/settings-config-labels.ts</context>
-          <context context-type="linenumber">40</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="paginator.itemsPerPage" datatype="html">
         <source>Elementos por página:</source>
         <context-group purpose="location">
@@ -23821,7 +23453,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="socialProfiles.pageTitle" datatype="html">
-        <source>Perfiles de plataformas</source>
+        <source>Redes Sociales</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/social-profiles-labels.ts</context>
           <context context-type="linenumber">1</context>
@@ -23863,7 +23495,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="socialProfiles.empty" datatype="html">
-        <source>No hay perfiles de plataformas configurados</source>
+        <source>No hay perfiles de redes sociales configurados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/social-profiles-labels.ts</context>
           <context context-type="linenumber">7</context>
@@ -23975,14 +23607,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="socialProfiles.dialog.new" datatype="html">
-        <source>Nuevo perfil de plataforma</source>
+        <source>Nuevo perfil de red social</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/social-profiles-labels.ts</context>
           <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="socialProfiles.dialog.edit" datatype="html">
-        <source>Editar perfil de plataforma</source>
+        <source>Editar perfil de red social</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/i18n/social-profiles-labels.ts</context>
           <context context-type="linenumber">24</context>
@@ -26393,13 +26025,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/settings/layout/settings-layout.component.html</context>
           <context context-type="linenumber">2,3</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pipelineStages.search" datatype="html">
-        <source>Buscar etapa</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/pipeline-stages/pipeline-stages.component.ts</context>
-          <context context-type="linenumber">115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="prompts.search" datatype="html">

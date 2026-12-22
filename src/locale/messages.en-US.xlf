@@ -5801,8 +5801,8 @@
         <target>Attention</target>
       </trans-unit>
       <trans-unit id="groups.pageTitle" datatype="html">
-        <source>Grupos de usuarios</source>
-        <target>User groups</target>
+        <source>Roles de usuarios</source>
+        <target>User roles</target>
       </trans-unit>
       <trans-unit id="groups.newButton" datatype="html">
         <source>Nuevo grupo</source>
@@ -6303,8 +6303,8 @@
         <target>Vínculo usuario-cliente</target>
       </trans-unit>
       <trans-unit id="nav.settings.groups" datatype="html">
-        <source>Grupos</source>
-        <target>Groups</target>
+        <source>Roles</source>
+        <target>Roles</target>
       </trans-unit>
       <trans-unit id="nav.settings.catalogs" datatype="html">
         <source>Catálogos</source>
@@ -6313,10 +6313,6 @@
       <trans-unit id="nav.settings.notifications" datatype="html">
         <source>Notificaciones</source>
         <target>Notifications</target>
-      </trans-unit>
-      <trans-unit id="nav.settings.documents" datatype="html">
-        <source>Documentos</source>
-        <target>Documents</target>
       </trans-unit>
       <trans-unit id="nav.settings.prompts" datatype="html">
         <source>Prompts IA</source>
@@ -6331,28 +6327,16 @@
         <target>Publication templates</target>
       </trans-unit>
       <trans-unit id="nav.settings.socialProfiles" datatype="html">
-        <source>Perfiles de plataformas</source>
-        <target>Platform profiles</target>
+        <source>Redes Sociales</source>
+        <target>Social networks</target>
       </trans-unit>
       <trans-unit id="nav.settings.documentTemplates" datatype="html">
         <source>Plantillas de Documentos</source>
         <target>Plantillas de Documentos</target>
       </trans-unit>
-      <trans-unit id="nav.settings.cvs" datatype="html">
-        <source>CVs</source>
-        <target>CVs</target>
-      </trans-unit>
-      <trans-unit id="nav.settings.pipelineStages" datatype="html">
-        <source>Etapas</source>
-        <target>Stages</target>
-      </trans-unit>
       <trans-unit id="nav.settings.requisitionFormConfig" datatype="html">
         <source>Formulario requisición</source>
         <target>Requisition form</target>
-      </trans-unit>
-      <trans-unit id="nav.settings.system" datatype="html">
-        <source>Sistema</source>
-        <target>System</target>
       </trans-unit>
       <trans-unit id="nav.settings.audit" datatype="html">
         <source>Bitácoras</source>
@@ -6670,22 +6654,6 @@
         <source>Inbox</source>
         <target>Inbox</target>
       </trans-unit>
-      <trans-unit id="pipelineStages.pageTitle" datatype="html">
-        <source>Etapas del pipeline</source>
-        <target>Pipeline stages</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.newButton" datatype="html">
-        <source>Nueva etapa</source>
-        <target>New stage</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.editTitle" datatype="html">
-        <source>Editar etapa</source>
-        <target>Edit stage</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.newTitle" datatype="html">
-        <source>Nueva etapa</source>
-        <target>New stage</target>
-      </trans-unit>
       <trans-unit id="catalogs.field.country" datatype="html">
         <source>País</source>
         <target>Country</target>
@@ -6693,62 +6661,6 @@
       <trans-unit id="catalogs.field.code" datatype="html">
         <source>Clave</source>
         <target>Code</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.field.stage" datatype="html">
-        <source>Etapa</source>
-        <target>Stage</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.field.order" datatype="html">
-        <source>Orden</source>
-        <target>Order</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.field.color" datatype="html">
-        <source>Color</source>
-        <target>Color</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.column.order" datatype="html">
-        <source>Orden</source>
-        <target>Order</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.column.reorder" datatype="html">
-        <source>Reordenar</source>
-        <target>Reorder</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.moveUp" datatype="html">
-        <source>Subir</source>
-        <target>Move up</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.moveDown" datatype="html">
-        <source>Bajar</source>
-        <target>Move down</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.errors.load" datatype="html">
-        <source>No se pudieron cargar las etapas del pipeline</source>
-        <target>Could not load pipeline stages</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.success.saved" datatype="html">
-        <source>Etapa guardada</source>
-        <target>Stage saved</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.errors.save" datatype="html">
-        <source>No se pudo guardar la etapa</source>
-        <target>Could not save stage</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.success.deleted" datatype="html">
-        <source>Etapa eliminada</source>
-        <target>Stage deleted</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.errors.delete" datatype="html">
-        <source>No se pudo eliminar la etapa</source>
-        <target>Could not delete stage</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.errors.reorder" datatype="html">
-        <source>No se pudo reordenar las etapas</source>
-        <target>Could not reorder stages</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.confirm.delete" datatype="html">
-        <source>¿Eliminar la etapa "<x id="name" equiv-text="name" />"?</source>
-        <target>Delete stage "<x id="name" equiv-text="name" />"?</target>
       </trans-unit>
       <trans-unit id="shell.portalCredentials" datatype="html">
         <source>Credenciales de portales</source>
@@ -11818,58 +11730,6 @@
         <source>Análisis</source>
         <target>Analysis</target>
       </trans-unit>
-      <trans-unit id="documents.pageTitle" datatype="html">
-        <source>Documentos requeridos</source>
-        <target>Required documents</target>
-      </trans-unit>
-      <trans-unit id="documents.field.ine" datatype="html">
-        <source>INE obligatorio</source>
-        <target>INE required</target>
-      </trans-unit>
-      <trans-unit id="documents.field.curp" datatype="html">
-        <source>CURP obligatorio</source>
-        <target>CURP required</target>
-      </trans-unit>
-      <trans-unit id="documents.field.rfc" datatype="html">
-        <source>RFC obligatorio</source>
-        <target>RFC required</target>
-      </trans-unit>
-      <trans-unit id="documents.field.proofOfAddress" datatype="html">
-        <source>Comprobante de domicilio</source>
-        <target>Proof of address</target>
-      </trans-unit>
-      <trans-unit id="documents.field.deadlineDays" datatype="html">
-        <source>Días para entrega</source>
-        <target>Days to submit</target>
-      </trans-unit>
-      <trans-unit id="documents.success.saved" datatype="html">
-        <source>Configuración de documentos guardada</source>
-        <target>Documents configuration saved</target>
-      </trans-unit>
-      <trans-unit id="cvs.pageTitle" datatype="html">
-        <source>Configuración de CVs</source>
-        <target>CV configuration</target>
-      </trans-unit>
-      <trans-unit id="cvs.field.format" datatype="html">
-        <source>Formato aceptado</source>
-        <target>Accepted format</target>
-      </trans-unit>
-      <trans-unit id="cvs.field.maxSizeMb" datatype="html">
-        <source>Tamaño máximo (MB)</source>
-        <target>Maximum size (MB)</target>
-      </trans-unit>
-      <trans-unit id="cvs.field.autoParse" datatype="html">
-        <source>Parseo automático con IA</source>
-        <target>Automatic AI parsing</target>
-      </trans-unit>
-      <trans-unit id="cvs.field.requirePhoto" datatype="html">
-        <source>Requerir fotografía</source>
-        <target>Require photo</target>
-      </trans-unit>
-      <trans-unit id="cvs.success.saved" datatype="html">
-        <source>Configuración de CVs guardada</source>
-        <target>CV configuration saved</target>
-      </trans-unit>
       <trans-unit id="interviews.pageTitle" datatype="html">
         <source>Configuración de entrevistas</source>
         <target>Interview configuration</target>
@@ -11901,42 +11761,6 @@
       <trans-unit id="interviews.success.saved" datatype="html">
         <source>Configuración de entrevistas guardada</source>
         <target>Interview configuration saved</target>
-      </trans-unit>
-      <trans-unit id="system.pageTitle" datatype="html">
-        <source>Configuración del sistema</source>
-        <target>System configuration</target>
-      </trans-unit>
-      <trans-unit id="system.field.instanceName" datatype="html">
-        <source>Nombre de la instancia</source>
-        <target>Instance name</target>
-      </trans-unit>
-      <trans-unit id="system.field.timezone" datatype="html">
-        <source>Zona horaria</source>
-        <target>Timezone</target>
-      </trans-unit>
-      <trans-unit id="system.field.defaultLocale" datatype="html">
-        <source>Idioma default</source>
-        <target>Default language</target>
-      </trans-unit>
-      <trans-unit id="system.locale.esMx" datatype="html">
-        <source>Español (México)</source>
-        <target>Spanish (Mexico)</target>
-      </trans-unit>
-      <trans-unit id="system.field.maintenance" datatype="html">
-        <source>Modo mantenimiento</source>
-        <target>Maintenance mode</target>
-      </trans-unit>
-      <trans-unit id="system.field.debugLogs" datatype="html">
-        <source>Logs de depuración</source>
-        <target>Debug logs</target>
-      </trans-unit>
-      <trans-unit id="system.saveButton" datatype="html">
-        <source>Guardar configuración</source>
-        <target>Save configuration</target>
-      </trans-unit>
-      <trans-unit id="system.success.saved" datatype="html">
-        <source>Configuración del sistema guardada</source>
-        <target>System configuration saved</target>
       </trans-unit>
       <trans-unit id="paginator.itemsPerPage" datatype="html">
         <source>Elementos por página:</source>
@@ -11973,8 +11797,8 @@
         </target>
       </trans-unit>
       <trans-unit id="socialProfiles.pageTitle" datatype="html">
-        <source>Perfiles de plataformas</source>
-        <target>Platform profiles</target>
+        <source>Redes Sociales</source>
+        <target>Social networks</target>
       </trans-unit>
       <trans-unit id="socialProfiles.newButton" datatype="html">
         <source>Nuevo perfil</source>
@@ -11997,8 +11821,8 @@
         <target>Active</target>
       </trans-unit>
       <trans-unit id="socialProfiles.empty" datatype="html">
-        <source>No hay perfiles de plataformas configurados</source>
-        <target>No platform profiles configured</target>
+        <source>No hay perfiles de redes sociales configurados</source>
+        <target>No social network profiles configured</target>
       </trans-unit>
       <trans-unit id="socialProfiles.errors.list" datatype="html">
         <source>No se pudieron cargar los perfiles</source>
@@ -12061,12 +11885,12 @@
         <target>Active</target>
       </trans-unit>
       <trans-unit id="socialProfiles.dialog.new" datatype="html">
-        <source>Nuevo perfil de plataforma</source>
-        <target>New platform profile</target>
+        <source>Nuevo perfil de red social</source>
+        <target>New social network profile</target>
       </trans-unit>
       <trans-unit id="socialProfiles.dialog.edit" datatype="html">
-        <source>Editar perfil de plataforma</source>
-        <target>Edit platform profile</target>
+        <source>Editar perfil de red social</source>
+        <target>Edit social network profile</target>
       </trans-unit>
       <trans-unit id="socialProfiles.search" datatype="html">
         <source>Buscar perfil</source>
@@ -13383,10 +13207,6 @@
       <trans-unit id="nav.settings.title" datatype="html">
         <source>Configuraciones</source>
         <target>Settings</target>
-      </trans-unit>
-      <trans-unit id="pipelineStages.search" datatype="html">
-        <source>Buscar etapa</source>
-        <target>Buscar etapa</target>
       </trans-unit>
       <trans-unit id="prompts.search" datatype="html">
         <source>Buscar prompt</source>

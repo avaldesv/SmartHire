@@ -378,12 +378,6 @@ export const routes: Routes = [
               import('./features/settings/notifications/notifications-admin.component').then((m) => m.NotificationsAdminComponent),
           },
           {
-            path: 'documents',
-            canActivate: [permissionGuard],
-            data: { authorities: [AppPermissions.SETTINGS_SYSTEM_READ] },
-            loadComponent: () => import('./features/settings/documents/documents-config.component').then((m) => m.DocumentsConfigComponent),
-          },
-          {
             path: 'prompts',
             canActivate: [permissionGuard],
             data: { authorities: [AppPermissions.SETTINGS_PROMPTS_READ] },
@@ -426,18 +420,6 @@ export const routes: Routes = [
               ),
           },
           {
-            path: 'cvs',
-            canActivate: [permissionGuard],
-            data: { authorities: [AppPermissions.SETTINGS_SYSTEM_READ] },
-            loadComponent: () => import('./features/settings/cvs/cvs-config.component').then((m) => m.CvsConfigComponent),
-          },
-          {
-            path: 'pipeline-stages',
-            canActivate: [permissionGuard],
-            data: { authorities: [AppPermissions.SETTINGS_SYSTEM_READ] },
-            loadComponent: () => import('./features/settings/pipeline-stages/pipeline-stages.component').then((m) => m.PipelineStagesComponent),
-          },
-          {
             path: 'requisition-form-config',
             canActivate: [permissionGuard],
             data: { authorities: [AppPermissions.REQUISITION_FORM_CONFIG_READ] },
@@ -445,12 +427,6 @@ export const routes: Routes = [
               import('./features/settings/requisition-form-config/requisition-form-config.component').then(
                 (m) => m.RequisitionFormConfigComponent,
               ),
-          },
-          {
-            path: 'system',
-            canActivate: [permissionGuard],
-            data: { authorities: [AppPermissions.SETTINGS_SYSTEM_READ] },
-            loadComponent: () => import('./features/settings/system/system-config.component').then((m) => m.SystemConfigComponent),
           },
           {
             path: 'audit',

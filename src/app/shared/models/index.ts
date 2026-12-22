@@ -172,14 +172,6 @@ export interface Question {
   maxSeconds: number;
 }
 
-export interface PipelineStage {
-  id: number;
-  name: string;
-  order: number;
-  color: string;
-  candidatesCount: number;
-}
-
 export interface ReportKpi {
   label: string;
   value: string | number;

@@ -1,4 +1,4 @@
-import { SystemUser, UserGroup, CatalogItem, NotificationTemplate, Questionnaire, PipelineStage, AuditLog } from '../../shared/models';
+import { SystemUser, UserGroup, CatalogItem, NotificationTemplate, Questionnaire, AuditLog } from '../../shared/models';
 
 export const MOCK_SYSTEM_USERS: SystemUser[] = Array.from({ length: 504 }, (_, i) => ({
   id: i + 1,
@@ -45,15 +45,6 @@ export const MOCK_QUESTIONNAIRES: Questionnaire[] = [
   { id: 1, name: 'Evaluación Técnica Finanzas', category: 'Finanzas', questionsCount: 15, acceptancePercent: 70, type: 'Escrita', active: true },
   { id: 2, name: 'Prueba Lógica General', category: 'Generales', questionsCount: 20, acceptancePercent: 60, type: 'Escrita', active: true },
   { id: 3, name: 'Inglés B2', category: 'Idiomas', questionsCount: 10, acceptancePercent: 80, type: 'Escrita', active: true },
-];
-
-export const MOCK_PIPELINE: PipelineStage[] = [
-  { id: 1, name: 'Postulados', order: 1, color: '#64748b', candidatesCount: 128 },
-  { id: 2, name: 'Preselección', order: 2, color: '#2563eb', candidatesCount: 45 },
-  { id: 3, name: 'Entrevista', order: 3, color: '#8b5cf6', candidatesCount: 18 },
-  { id: 4, name: 'Evaluación', order: 4, color: '#f97316', candidatesCount: 12 },
-  { id: 5, name: 'Documentos', order: 5, color: '#0d9488', candidatesCount: 8 },
-  { id: 6, name: 'Contratados', order: 6, color: '#16a34a', candidatesCount: 2 },
 ];
 
 export const MOCK_AUDIT_LOGS: AuditLog[] = Array.from({ length: 50 }, (_, i) => ({
