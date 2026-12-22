@@ -8400,6 +8400,10 @@
         <source>No se pudo eliminar la plantilla</source>
         <target>No se pudo eliminar la plantilla</target>
       </trans-unit>
+      <trans-unit id="publicationTemplates.errors.duplicate" datatype="html">
+        <source>No se pudo duplicar la plantilla</source>
+        <target>No se pudo duplicar la plantilla</target>
+      </trans-unit>
       <trans-unit id="publicationTemplates.errors.load" datatype="html">
         <source>No se pudo cargar la plantilla</source>
         <target>No se pudo cargar la plantilla</target>
@@ -8415,6 +8419,14 @@
       <trans-unit id="publicationTemplates.success.deleted" datatype="html">
         <source>Plantilla eliminada</source>
         <target>Plantilla eliminada</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.success.duplicated" datatype="html">
+        <source>Plantilla duplicada</source>
+        <target>Plantilla duplicada</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.duplicateButton" datatype="html">
+        <source>Duplicar</source>
+        <target>Duplicar</target>
       </trans-unit>
       <trans-unit id="publicationTemplates.cancel" datatype="html">
         <source>Cancelar</source>
@@ -8443,6 +8455,18 @@
       <trans-unit id="publicationTemplates.field.htmlBody" datatype="html">
         <source>Contenido HTML</source>
         <target>Contenido HTML</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.variables.label" datatype="html">
+        <source>Variables</source>
+        <target>Variables</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.variables.hint" datatype="html">
+        <source>Haz clic en una variable para insertarla en el HTML.</source>
+        <target>Haz clic en una variable para insertarla en el HTML.</target>
+      </trans-unit>
+      <trans-unit id="publicationTemplates.variables.insert" datatype="html">
+        <source>Insertar variable</source>
+        <target>Insertar variable</target>
       </trans-unit>
       <trans-unit id="publicationTemplates.field.default" datatype="html">
         <source>Plantilla predeterminada</source>

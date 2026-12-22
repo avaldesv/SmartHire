@@ -52,6 +52,14 @@ export class PublicationTemplateApiService {
     });
   }
 
+  duplicate(id: number): Observable<PublicationTemplateItem> {
+    return this.http.post<PublicationTemplateItem>(
+      this.api.apiUrl(`/api/v1/publication-templates/${id}/duplicate`),
+      null,
+      { headers: this.api.buildHeaders() },
+    );
+  }
+
   update(id: number, request: UpdatePublicationTemplateRequest): Observable<PublicationTemplateItem> {
     return this.http.put<PublicationTemplateItem>(this.api.apiUrl(`/api/v1/publication-templates/${id}`), request, {
       headers: this.api.buildHeaders(),

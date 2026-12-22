@@ -92,6 +92,11 @@
   min-width: 0;
 }
 
+.full-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
 /* Same 48px outline height for inputs, selects, template and phone fields. */
 :host ::ng-deep .generate-layout .mat-mdc-form-field {
   --mat-form-field-container-height: 48px;

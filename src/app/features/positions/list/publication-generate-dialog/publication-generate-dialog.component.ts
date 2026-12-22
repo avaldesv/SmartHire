@@ -93,6 +93,7 @@ import {
   ShModalFormComponent,
 } from '../../../../shared/components/modal-form/sh-modal-form.component';
 import { ShPhoneFieldsComponent } from '../../../../shared/components/phone-fields/sh-phone-fields.component';
+import { sanitizeJobDescriptionChatMessage } from '../../wizard/job-description-ai-field/sanitize-job-description-chat';
 import { PublicationNoTemplateDialogComponent } from '../publication-no-template-dialog.component';
 import { ShFilterableSelectComponent } from '../../../../shared/components/filterable-select/sh-filterable-select.component';
 import { ShPaginatorComponent } from '../../../../shared/components/paginator/sh-paginator.component';
@@ -102,6 +103,7 @@ export interface PublicationGenerateDialogData {
   contactEmail: string;
   contactPhone: string;
   positionName?: string | null;
+  jobDescription?: string | null;
 }
 
 const DEFAULT_DIAL_CODE = '+52';
@@ -439,8 +441,7 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
           this.formatForm.controls.format.setValue('JPG', { emitEvent: false });
         }
         if (channel.code === 'FACEBOOK' && !this.configForm.controls.caption.value.trim()) {
-          const positionName = (this.data.positionName ?? '').trim() || `#${this.data.positionId}`;
-          this.configForm.controls.caption.setValue(pubgenFacebookCaptionDefault(positionName));
+          this.configForm.controls.caption.setValue(this.defaultFacebookCaption());
         }
       },
       error: (err) => {
@@ -671,6 +672,31 @@ export class PublicationGenerateDialogComponent implements OnInit, OnDestroy {
 
   close(): void {
     this.dialogRef.close();
+  }
+
+  private defaultFacebookCaption(): string {
+    const fromPosition = this.toCaptionText(this.data.jobDescription);
+    if (fromPosition) {
+      return fromPosition;
+    }
+    const positionName = (this.data.positionName ?? '').trim() || `#${this.data.positionId}`;
+    return pubgenFacebookCaptionDefault(positionName);
+  }
+
+  private toCaptionText(raw: string | null | undefined): string {
+    const decoded = sanitizeJobDescriptionChatMessage(raw ?? '');
+    if (!decoded) {
+      return '';
+    }
+    if (!/[<>]/.test(decoded)) {
+      return decoded;
+    }
+    return decoded
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/p>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
   }
 
   private hasTemplate(): boolean {

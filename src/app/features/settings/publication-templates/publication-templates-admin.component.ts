@@ -9,6 +9,7 @@ import { PageEvent } from '@angular/material/paginator';
 import { ShPaginatorComponent } from '../../../shared/components/paginator/sh-paginator.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { FeedbackDialogService } from '../../../core/feedback/feedback-dialog.service';
 import { COMMON_CLEAR_FILTERS } from '../../../core/i18n/common-labels';
 import { FEEDBACK_GENERIC_WARNING_TITLE } from '../../../core/i18n/feedback-labels';
@@ -19,12 +20,15 @@ import {
   PUBTEMPLATES_COL_DEFAULT,
   PUBTEMPLATES_COL_PLATFORM,
   PUBTEMPLATES_COL_NAME,
+  PUBTEMPLATES_DUPLICATE_BUTTON,
   PUBTEMPLATES_EMPTY,
   PUBTEMPLATES_ERRORS_DELETE,
+  PUBTEMPLATES_ERRORS_DUPLICATE,
   PUBTEMPLATES_ERRORS_LIST,
   PUBTEMPLATES_NEW_BUTTON,
   PUBTEMPLATES_PAGE_TITLE,
   PUBTEMPLATES_SUCCESS_DELETED,
+  PUBTEMPLATES_SUCCESS_DUPLICATED,
   PUBTEMPLATES_SUCCESS_SAVED,
   publicationTemplatesDeleteConfirm,
 } from '../../../core/i18n/publication-templates-labels';
@@ -51,6 +55,7 @@ import {
     MatFormFieldModule,
     MatInputModule,
     MatDialogModule,
+    MatTooltipModule,
     TableRowActionsComponent,
   ],
   templateUrl: './publication-templates-admin.component.html',
@@ -66,6 +71,7 @@ export class PublicationTemplatesAdminComponent implements OnInit {
 
   loading = true;
   deletingId: number | null = null;
+  duplicatingId: number | null = null;
   private allItems: PublicationTemplateItem[] = [];
   data: PublicationTemplateItem[] = [];
   total = 0;
@@ -82,6 +88,7 @@ export class PublicationTemplatesAdminComponent implements OnInit {
   readonly columnDefault = PUBTEMPLATES_COL_DEFAULT;
   readonly columnActive = PUBTEMPLATES_COL_ACTIVE;
   readonly emptyLabel = PUBTEMPLATES_EMPTY;
+  readonly duplicateLabel = PUBTEMPLATES_DUPLICATE_BUTTON;
   readonly clearFiltersLabel = COMMON_CLEAR_FILTERS;
   readonly searchLabel = $localize`:@@pubtemplates.search:Buscar plantilla`;
 
@@ -192,6 +199,24 @@ export class PublicationTemplatesAdminComponent implements OnInit {
         this.feedback.showSuccess(PUBTEMPLATES_SUCCESS_SAVED);
         this.load();
       });
+  }
+
+  duplicateTemplate(row: PublicationTemplateItem): void {
+    if (!this.canCreate() || this.duplicatingId != null) {
+      return;
+    }
+    this.duplicatingId = row.id;
+    this.api.duplicate(row.id).subscribe({
+      next: () => {
+        this.duplicatingId = null;
+        this.feedback.showSuccess(PUBTEMPLATES_SUCCESS_DUPLICATED);
+        this.load();
+      },
+      error: (err) => {
+        this.duplicatingId = null;
+        this.feedback.showApiError(err, { fallbackMessage: PUBTEMPLATES_ERRORS_DUPLICATE });
+      },
+    });
   }
 
   deleteTemplate(row: PublicationTemplateItem): void {
