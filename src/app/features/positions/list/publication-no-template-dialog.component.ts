@@ -9,11 +9,6 @@ import {
   POSITIONS_NO_PUBLICATION_TEMPLATE_TITLE,
 } from '../../../core/i18n/positions-labels';
 
-/** Optional dialog payload when opened from generate flow. */
-export interface PublicationNoTemplateDialogData {
-  locale?: string;
-}
-
 /** Result when the user chooses to create a template in Settings. */
 export type PublicationNoTemplateDialogResult = 'goto-templates' | void;
 

@@ -1456,6 +1456,10 @@ export class PositionsTableComponent implements OnInit {
   }
 
   generatePublication(row: PositionListItem): void {
+    this.openPublicationFlow(row);
+  }
+
+  private openPublicationFlow(row: PositionListItem): void {
     if (!this.canEdit() || row.status !== 'PUBLISHED') {
       return;
     }
@@ -1592,9 +1596,10 @@ export class PositionsTableComponent implements OnInit {
     positionName?: string | null,
   ): void {
     this.dialog.open(PublicationGenerateDialogComponent, {
-      ...catalogDialogConfig('720px', {
+      ...catalogDialogConfig('1080px', {
         maxWidth: '96vw',
         maxHeight: '92vh',
+        height: 'min(780px, 92vh)',
         autoFocus: 'first-heading',
         panelClass: [CATALOG_FORM_DIALOG_PANEL_CLASS, 'sh-publication-generate-dialog-panel'],
       }),

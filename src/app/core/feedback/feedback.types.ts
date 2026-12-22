@@ -22,6 +22,13 @@ export interface FeedbackDialogData {
   redirectToLogin?: boolean;
 }
 
+export interface SuccessChoiceOptions {
+  title: string;
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
+}
+
 export interface ResolvedApiError {
   code: string | null;
   title: string;

@@ -9,7 +9,12 @@
   </mat-dialog-content>
 
   <mat-dialog-actions align="end" class="sh-feedback-dialog__actions">
-    @if (data.type === 'confirm') {
+    @if (hasChoiceActions) {
+      <button mat-flat-button type="button" color="primary" (click)="close(true)">
+        {{ confirmLabel }}
+      </button>
+      <button mat-stroked-button type="button" (click)="close(false)">{{ cancelLabel }}</button>
+    } @else if (data.type === 'confirm') {
       <button mat-stroked-button type="button" (click)="close(false)">{{ cancelLabel }}</button>
       <button
         mat-flat-button
