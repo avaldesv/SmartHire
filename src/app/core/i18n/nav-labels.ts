@@ -135,14 +135,14 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_USERS_READ,
   },
   {
-    label: $localize`:@@nav.settings.userClients:Vínculo usuario-cliente`,
-    path: 'user-clients',
-    authority: AppPermissions.SETTINGS_USER_CLIENT_READ,
-  },
-  {
     label: $localize`:@@nav.settings.groups:Roles`,
     path: 'groups',
     authority: AppPermissions.SETTINGS_GROUPS_READ,
+  },
+  {
+    label: $localize`:@@nav.settings.userClients:Vínculo usuario-cliente`,
+    path: 'user-clients',
+    authority: AppPermissions.SETTINGS_USER_CLIENT_READ,
   },
   {
     label: $localize`:@@nav.settings.catalogs:Catálogos`,
@@ -155,9 +155,9 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_NOTIFICATIONS_READ,
   },
   {
-    label: $localize`:@@nav.settings.prompts:Prompts IA`,
-    path: 'prompts',
-    authority: AppPermissions.SETTINGS_PROMPTS_READ,
+    label: $localize`:@@nav.settings.requisitionFormConfig:Formulario requisición`,
+    path: 'requisition-form-config',
+    authority: AppPermissions.REQUISITION_FORM_CONFIG_READ,
   },
   {
     label: $localize`:@@nav.settings.aiInterviewProfiles:Perfiles Entrevista IA`,
@@ -170,19 +170,19 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_PUBLICATION_READ,
   },
   {
-    label: $localize`:@@nav.settings.socialProfiles:Redes Sociales`,
-    path: 'social-profiles',
-    authority: AppPermissions.SETTINGS_SOCIAL_PROFILE_READ,
-  },
-  {
     label: $localize`:@@nav.settings.documentTemplates:Plantillas de Documentos`,
     path: 'document-templates',
     authority: AppPermissions.SETTINGS_CATALOGS_READ,
   },
   {
-    label: $localize`:@@nav.settings.requisitionFormConfig:Formulario requisición`,
-    path: 'requisition-form-config',
-    authority: AppPermissions.REQUISITION_FORM_CONFIG_READ,
+    label: $localize`:@@nav.settings.prompts:Prompts IA`,
+    path: 'prompts',
+    authority: AppPermissions.SETTINGS_PROMPTS_READ,
+  },
+  {
+    label: $localize`:@@nav.settings.socialProfiles:Redes Sociales`,
+    path: 'social-profiles',
+    authority: AppPermissions.SETTINGS_SOCIAL_PROFILE_READ,
   },
   {
     label: $localize`:@@nav.settings.audit:Bitácoras`,
