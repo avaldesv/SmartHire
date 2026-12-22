@@ -1,4 +1,4 @@
-export const GROUPS_PAGE_TITLE = $localize`:@@groups.pageTitle:Grupos de usuarios`;
+export const GROUPS_PAGE_TITLE = $localize`:@@groups.pageTitle:Roles de usuarios`;
 export const GROUPS_NEW_BUTTON = $localize`:@@groups.newButton:Nuevo grupo`;
 export const GROUPS_EDIT_TITLE = $localize`:@@groups.editTitle:Editar grupo`;
 export const GROUPS_NEW_TITLE = $localize`:@@groups.newTitle:Nuevo grupo`;

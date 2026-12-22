@@ -6,7 +6,6 @@ import {
   ListQuery,
   NotificationTemplate,
   PaginatedResult,
-  PipelineStage,
   Questionnaire,
   SystemUser,
   UserGroup,
@@ -17,7 +16,6 @@ import {
   MOCK_GROUPS,
   MOCK_MMR_ROWS,
   MOCK_NOTIFICATIONS,
-  MOCK_PIPELINE,
   MOCK_QUESTIONNAIRES,
   MOCK_REPORT_KPIS,
   MOCK_SYSTEM_USERS,
@@ -58,10 +56,6 @@ export class SettingsService {
 
   getQuestionnaires(): Observable<Questionnaire[]> {
     return of(MOCK_QUESTIONNAIRES).pipe(delay(150));
-  }
-
-  getPipeline(): Observable<PipelineStage[]> {
-    return of(MOCK_PIPELINE).pipe(delay(150));
   }
 
   getAuditLogs(): Observable<AuditLog[]> {

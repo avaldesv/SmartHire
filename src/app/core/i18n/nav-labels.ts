@@ -140,7 +140,7 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_USER_CLIENT_READ,
   },
   {
-    label: $localize`:@@nav.settings.groups:Grupos`,
+    label: $localize`:@@nav.settings.groups:Roles`,
     path: 'groups',
     authority: AppPermissions.SETTINGS_GROUPS_READ,
   },
@@ -153,11 +153,6 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     label: $localize`:@@nav.settings.notifications:Notificaciones`,
     path: 'notifications',
     authority: AppPermissions.SETTINGS_NOTIFICATIONS_READ,
-  },
-  {
-    label: $localize`:@@nav.settings.documents:Documentos`,
-    path: 'documents',
-    authority: AppPermissions.SETTINGS_SYSTEM_READ,
   },
   {
     label: $localize`:@@nav.settings.prompts:Prompts IA`,
@@ -175,7 +170,7 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_PUBLICATION_READ,
   },
   {
-    label: $localize`:@@nav.settings.socialProfiles:Perfiles de plataformas`,
+    label: $localize`:@@nav.settings.socialProfiles:Redes Sociales`,
     path: 'social-profiles',
     authority: AppPermissions.SETTINGS_SOCIAL_PROFILE_READ,
   },
@@ -185,24 +180,9 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
     authority: AppPermissions.SETTINGS_CATALOGS_READ,
   },
   {
-    label: $localize`:@@nav.settings.cvs:CVs`,
-    path: 'cvs',
-    authority: AppPermissions.SETTINGS_SYSTEM_READ,
-  },
-  {
-    label: $localize`:@@nav.settings.pipelineStages:Etapas`,
-    path: 'pipeline-stages',
-    authority: AppPermissions.SETTINGS_SYSTEM_READ,
-  },
-  {
     label: $localize`:@@nav.settings.requisitionFormConfig:Formulario requisición`,
     path: 'requisition-form-config',
     authority: AppPermissions.REQUISITION_FORM_CONFIG_READ,
-  },
-  {
-    label: $localize`:@@nav.settings.system:Sistema`,
-    path: 'system',
-    authority: AppPermissions.SETTINGS_SYSTEM_READ,
   },
   {
     label: $localize`:@@nav.settings.audit:Bitácoras`,
