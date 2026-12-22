@@ -7196,6 +7196,10 @@
         <source>Generar publicación</source>
         <target>Generar publicación</target>
       </trans-unit>
+      <trans-unit id="positions.action.generatePublicationTabs" datatype="html">
+        <source>Generar publicación Tab</source>
+        <target>Generar publicación Tab</target>
+      </trans-unit>
       <trans-unit id="positions.action.publishOnPortal" datatype="html">
         <source>Publicar en portal candidatos</source>
         <target>Publicar en portal candidatos</target>
@@ -8200,6 +8204,18 @@
         <source>Publicación enviada por WhatsApp</source>
         <target>Publicación enviada por WhatsApp</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.share.successTitle" datatype="html">
+        <source>Publicación enviada</source>
+        <target>Publicación enviada</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.share.successAsk" datatype="html">
+        <source>Publicación enviada por WhatsApp. ¿Desea enviar otra publicación?</source>
+        <target>Publicación enviada por WhatsApp. ¿Desea enviar otra publicación?</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.share.sendAnother" datatype="html">
+        <source>Enviar otra</source>
+        <target>Enviar otra</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.share.error" datatype="html">
         <source>No se pudo compartir por WhatsApp</source>
         <target>No se pudo compartir por WhatsApp</target>
@@ -8211,6 +8227,10 @@
       <trans-unit id="publicationGenerate.email.success" datatype="html">
         <source>Publicación enviada por correo</source>
         <target>Publicación enviada por correo</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.email.successAsk" datatype="html">
+        <source>Publicación enviada por correo. ¿Desea enviar otra publicación?</source>
+        <target>Publicación enviada por correo. ¿Desea enviar otra publicación?</target>
       </trans-unit>
       <trans-unit id="publicationGenerate.email.error" datatype="html">
         <source>No se pudo enviar la publicación por correo</source>
@@ -8260,6 +8280,10 @@
         <source>No se pudieron cargar las plataformas</source>
         <target>No se pudieron cargar las plataformas</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.channels.emailName" datatype="html">
+        <source>Correo</source>
+        <target>Correo</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.channels.emailHint" datatype="html">
         <source>Plantillas de correo</source>
         <target>Plantillas de correo</target>
@@ -8280,6 +8304,46 @@
         <source>Plantilla</source>
         <target>Plantilla</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.field.templates" datatype="html">
+        <source>Plantillas</source>
+        <target>Plantillas</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.next" datatype="html">
+        <source>Siguiente</source>
+        <target>Siguiente</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.tab.channel" datatype="html">
+        <source>Paso 1 Canal</source>
+        <target>Paso 1 Canal</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.tab.preview" datatype="html">
+        <source>Paso 2 Vista previa</source>
+        <target>Paso 2 Vista previa</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.tab.pages" datatype="html">
+        <source>Paso 3 Páginas de Facebook</source>
+        <target>Paso 3 Páginas de Facebook</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.tabs.aria" datatype="html">
+        <source>Pasos de la publicación</source>
+        <target>Pasos de la publicación</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.email.subject" datatype="html">
+        <source>Publicación posición <x id="positionId" equiv-text="positionId"/></source>
+        <target>Publicación posición <x id="positionId" equiv-text="positionId"/></target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.pages.col.profile" datatype="html">
+        <source>Perfil</source>
+        <target>Perfil</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.pages.col.page" datatype="html">
+        <source>Página</source>
+        <target>Página</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.pages.selectAllAria" datatype="html">
+        <source>Seleccionar o quitar todas las páginas</source>
+        <target>Seleccionar o quitar todas las páginas</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.back" datatype="html">
         <source>Volver</source>
         <target>Volver</target>
@@ -8292,9 +8356,17 @@
         <source>Texto de la publicación</source>
         <target>Texto de la publicación</target>
       </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.variablesLabel" datatype="html">
+        <source>Variables</source>
+        <target>Variables</target>
+      </trans-unit>
+      <trans-unit id="publicationGenerate.facebook.variablesHint" datatype="html">
+        <source>Haz clic para insertarlas en el texto. Se reemplazan al publicar.</source>
+        <target>Haz clic para insertarlas en el texto. Se reemplazan al publicar.</target>
+      </trans-unit>
       <trans-unit id="publicationGenerate.share.facebook" datatype="html">
-        <source>Compartir</source>
-        <target>Compartir</target>
+        <source>Publicar</source>
+        <target>Publicar</target>
       </trans-unit>
       <trans-unit id="publicationGenerate.facebook.pagesTitle" datatype="html">
         <source>Páginas de Facebook</source>

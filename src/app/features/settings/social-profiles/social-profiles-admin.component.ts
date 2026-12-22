@@ -10,6 +10,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
 import { debounceTime, filter } from 'rxjs';
 import { AppPermissions } from '../../../core/auth/app-permissions';
+import {
+  CATALOG_FORM_DIALOG_PANEL_CLASS,
+  catalogDialogConfig,
+} from '../../../core/dialog/catalog-dialog.constants';
 import { FeedbackDialogService } from '../../../core/feedback/feedback-dialog.service';
 import { COMMON_CLEAR_FILTERS } from '../../../core/i18n/common-labels';
 import { FEEDBACK_GENERIC_WARNING_TITLE } from '../../../core/i18n/feedback-labels';
@@ -176,7 +180,11 @@ export class SocialProfilesAdminComponent implements OnInit {
   private openDialog(data: SocialProfileFormDialogData): void {
     const ref = this.dialog.open<SocialProfileFormDialogComponent, SocialProfileFormDialogData, boolean>(
       SocialProfileFormDialogComponent,
-      { width: '520px', maxWidth: '95vw', autoFocus: 'first-heading', data },
+      catalogDialogConfig('520px', {
+        autoFocus: 'first-heading',
+        panelClass: [CATALOG_FORM_DIALOG_PANEL_CLASS, 'sh-social-profile-form-dialog-panel'],
+        data,
+      }),
     );
     ref
       .afterClosed()

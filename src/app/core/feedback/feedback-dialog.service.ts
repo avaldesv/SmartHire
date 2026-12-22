@@ -13,7 +13,7 @@ import {
 } from '../services/api-error-resolver.service';
 import { AuthService } from '../services/auth.service';
 import { FeedbackDialogComponent } from './feedback-dialog.component';
-import { ConfirmOptions, FeedbackDialogData, FeedbackType } from './feedback.types';
+import { ConfirmOptions, FeedbackDialogData, FeedbackType, SuccessChoiceOptions } from './feedback.types';
 
 @Injectable({ providedIn: 'root' })
 export class FeedbackDialogService {
@@ -53,6 +53,23 @@ export class FeedbackDialogService {
       title: title || FEEDBACK_GENERIC_SUCCESS_TITLE,
       message: message ?? title,
     });
+  }
+
+  /** Success dialog with a primary follow-up action and a close action. */
+  showSuccessChoice(options: SuccessChoiceOptions): Observable<boolean> {
+    return this.dialog
+      .open(FeedbackDialogComponent, {
+        ...this.dialogConfig('success'),
+        disableClose: true,
+        data: {
+          type: 'success',
+          title: options.title || FEEDBACK_GENERIC_SUCCESS_TITLE,
+          message: options.message,
+          confirmLabel: options.confirmLabel,
+          cancelLabel: options.cancelLabel,
+        } satisfies FeedbackDialogData,
+      })
+      .afterClosed();
   }
 
   confirm(options: ConfirmOptions): Observable<boolean> {

@@ -1,15 +1,55 @@
 <sh-modal-form [title]="currentTitle" [subtitle]="currentSubtitle" contentClass="dialog-body">
+  <nav class="pub-tabs" [attr.aria-label]="tabsAriaLabel">
+    <button
+      type="button"
+      class="pub-tabs__item"
+      [class.pub-tabs__item--active]="step === 'channels'"
+      [disabled]="!canOpenTab('channels')"
+      (click)="goToTab('channels')"
+    >
+      {{ tabChannelLabel }}
+    </button>
+    <button
+      type="button"
+      class="pub-tabs__item"
+      [class.pub-tabs__item--active]="step === 'compose'"
+      [disabled]="!canOpenTab('compose')"
+      (click)="goToTab('compose')"
+    >
+      {{ tabPreviewLabel }}
+    </button>
+    @if (selectedChannel?.code === 'FACEBOOK') {
+      <button
+        type="button"
+        class="pub-tabs__item"
+        [class.pub-tabs__item--active]="step === 'pages'"
+        [disabled]="!canOpenTab('pages')"
+        (click)="goToTab('pages')"
+      >
+        {{ tabPagesLabel }}
+      </button>
+    }
+  </nav>
   @if (step === 'channels') {
     @if (loadingChannels) {
       <div class="loading-wrap"><mat-spinner diameter="36" /></div>
     } @else {
       <div class="channel-cards">
         @for (channel of channels; track channel.platformId) {
-          <button type="button" class="channel-card" (click)="selectChannel(channel)">
+          <button
+            type="button"
+            class="channel-card"
+            [class.channel-card--selected]="selectedChannel?.platformId === channel.platformId"
+            (click)="selectChannel(channel)"
+          >
             <span class="channel-icon" [attr.data-code]="channel.code">
-              <mat-icon>{{ channelIcon(channel.code) }}</mat-icon>
+              @if (channel.code === 'FACEBOOK') {
+                <ng-container [ngTemplateOutlet]="facebookIcon" />
+              } @else {
+                <mat-icon>{{ channelIcon(channel.code) }}</mat-icon>
+              }
             </span>
-            <strong>{{ channel.name }}</strong>
+            <strong>{{ channelLabel(channel) }}</strong>
             <small>{{ channelHint(channel.code) }}</small>
           </button>
         }
@@ -21,26 +61,44 @@
     } @else if (!facebookPages.length) {
       <p class="pages-empty">{{ facebookPagesEmpty }}</p>
     } @else {
-      <div class="pages-toolbar">
-        <button type="button" class="pages-select-all" (click)="toggleAllPages()">
-          {{ allPagesSelected ? facebookDeselectAllLabel : facebookSelectAllLabel }}
-        </button>
-      </div>
-      <div class="facebook-pages">
-        @for (group of pageGroups; track group.profileId) {
-          <section class="page-group">
-            <h4>{{ group.profileName }}</h4>
-            @for (page of group.pages; track page.profileId + '-' + page.pageId) {
-              <label class="facebook-page-row">
+      <div class="facebook-pages-table-wrap">
+        <table class="facebook-pages-table">
+          <thead>
+            <tr>
+              <th class="facebook-pages-table__check">
                 <mat-checkbox
-                  [checked]="isPageSelected(page)"
-                  (change)="togglePage(page, $event.checked)"
+                  [checked]="allPagesSelected"
+                  [indeterminate]="somePagesSelected"
+                  [aria-label]="pagesSelectAllAria"
+                  (change)="toggleAllPages()"
                 />
-                <span>{{ page.pageName }}</span>
-              </label>
+              </th>
+              <th>{{ pagesColProfile }}</th>
+              <th>{{ pagesColPage }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (page of pagedFacebookPages; track page.profileId + '-' + page.pageId) {
+              <tr>
+                <td class="facebook-pages-table__check">
+                  <mat-checkbox
+                    [checked]="isPageSelected(page)"
+                    (change)="togglePage(page, $event.checked)"
+                  />
+                </td>
+                <td>{{ page.profileName }}</td>
+                <td>{{ page.pageName }}</td>
+              </tr>
             }
-          </section>
-        }
+          </tbody>
+        </table>
+        <sh-paginator
+          [length]="facebookPages.length"
+          [pageIndex]="pagesPageIndex"
+          [pageSize]="pagesPageSize"
+          [pageSizeOptions]="[10, 25, 50]"
+          (page)="onPagesPage($event)"
+        />
       </div>
     }
   } @else {
@@ -60,11 +118,12 @@
               <input matInput formControlName="contactPhone" />
             </mat-form-field>
 
-            <div class="field-row">
+            <div class="field-row" [class.field-row--single]="selectedChannel?.code !== 'EMAIL'">
               <sh-filterable-select
                 class="half-field"
-                [label]="fieldTemplate"
+                [label]="selectorLabel"
                 [options]="templateOptions"
+                subscriptSizing="dynamic"
                 formControlName="templateId"
               />
 
@@ -87,22 +146,6 @@
             <div class="section-block section-block--separated">
               <div class="section-title">{{ whatsappSectionLabel }}</div>
               <sh-phone-fields [form]="shareForm" prefixControl="countryPrefix" phoneControl="phoneNumber" />
-              <button
-                mat-flat-button
-                color="primary"
-                type="button"
-                class="action-btn"
-                [disabled]="!canShareWhatsApp"
-                [matTooltip]="formatForm.controls.format.value !== 'JPG' ? shareJpgHint : ''"
-                (click)="shareWhatsApp()"
-              >
-                @if (sharing) {
-                  <mat-spinner diameter="18" />
-                } @else {
-                  <mat-icon>share</mat-icon>
-                }
-                {{ sharing ? shareLoadingLabel : shareWhatsAppLabel }}
-              </button>
             </div>
           }
 
@@ -113,55 +156,45 @@
                 <mat-label>{{ fieldShareEmail }}</mat-label>
                 <input matInput type="email" formControlName="email" />
               </mat-form-field>
-              <button mat-stroked-button type="button" class="action-btn" [disabled]="!canSendEmail" (click)="sendEmail()">
-                @if (sendingEmail) {
-                  <mat-spinner diameter="18" />
-                } @else {
-                  <mat-icon>email</mat-icon>
-                }
-                {{ sendingEmail ? emailLoadingLabel : sendEmailLabel }}
-              </button>
             </div>
           }
 
           @if (selectedChannel?.code === 'FACEBOOK') {
             <div class="section-block section-block--separated">
               <div class="section-title">{{ facebookSectionLabel }}</div>
+              <div class="caption-variables">
+                <p class="caption-variables__label">{{ facebookVariablesLabel }}</p>
+                <p class="caption-variables__hint">{{ facebookVariablesHint }}</p>
+                <div class="caption-variables__chips">
+                  @for (token of facebookCaptionVariables; track token) {
+                    <button
+                      type="button"
+                      class="caption-variables__chip"
+                      (mousedown)="$event.preventDefault()"
+                      (click)="insertCaptionVariable(token)"
+                    >
+                      <code>{{ '{{' + token + '}}' }}</code>
+                    </button>
+                  }
+                </div>
+              </div>
               <mat-form-field appearance="outline" class="full-field" subscriptSizing="dynamic" [formGroup]="configForm">
                 <mat-label>{{ fieldCaption }}</mat-label>
-                <textarea matInput rows="4" formControlName="caption"></textarea>
+                <textarea
+                  #captionInput
+                  matInput
+                  rows="4"
+                  formControlName="caption"
+                  (select)="rememberCaptionSelection($event)"
+                  (keyup)="rememberCaptionSelection($event)"
+                  (mouseup)="rememberCaptionSelection($event)"
+                  (click)="rememberCaptionSelection($event)"
+                  (blur)="rememberCaptionSelection($event)"
+                ></textarea>
               </mat-form-field>
-              <button
-                mat-flat-button
-                color="primary"
-                type="button"
-                class="action-btn"
-                [disabled]="!canOpenFacebookPages || loadingPages"
-                (click)="openFacebookPages()"
-              >
-                @if (loadingPages) {
-                  <mat-spinner diameter="18" />
-                } @else {
-                  <mat-icon>public</mat-icon>
-                }
-                {{ shareFacebookLabel }}
-              </button>
             </div>
           }
 
-          <div class="section-block section-block--separated">
-            <div class="section-title">{{ downloadLabel }}</div>
-            <button
-              mat-stroked-button
-              type="button"
-              class="download-btn"
-              [disabled]="generating || (!previewImageSrc && !previewPdfUrl)"
-              (click)="download()"
-            >
-              <mat-icon>download</mat-icon>
-              {{ downloadLabel }}
-            </button>
-          </div>
         </form>
       </section>
 
@@ -173,6 +206,11 @@
               <mat-spinner diameter="16" />
               {{ previewLoadingLabel }}
             </span>
+          } @else if (previewImageSrc || previewPdfUrl) {
+            <button mat-stroked-button type="button" class="download-btn" (click)="download()">
+              <mat-icon>download</mat-icon>
+              {{ downloadLabel }}
+            </button>
           }
         </div>
 
@@ -192,11 +230,43 @@
   }
 
   <div shModalActions>
-    @if (step === 'compose') {
-      <button mat-stroked-button type="button" (click)="backToChannels()">{{ backLabel }}</button>
+    @if (step !== 'channels') {
+      <button mat-stroked-button type="button" (click)="tabsBack()">{{ backLabel }}</button>
+    }
+    @if (step === 'channels') {
+      <button mat-flat-button color="primary" type="button" [disabled]="!canLeaveChannels" (click)="tabsNext()">
+        {{ nextLabel }}
+      </button>
+    }
+    @if (step === 'compose' && selectedChannel?.code === 'FACEBOOK') {
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        [disabled]="!canOpenFacebookPages || loadingPages"
+        (click)="tabsNext()"
+      >
+        {{ nextLabel }}
+      </button>
+    }
+    @if (step === 'compose' && selectedChannel?.code === 'WHATSAPP') {
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        [disabled]="!canShareWhatsApp"
+        [matTooltip]="formatForm.controls.format.value !== 'JPG' ? shareJpgHint : ''"
+        (click)="shareWhatsApp()"
+      >
+        {{ sharing ? shareLoadingLabel : shareWhatsAppLabel }}
+      </button>
+    }
+    @if (step === 'compose' && selectedChannel?.code === 'EMAIL') {
+      <button mat-flat-button color="primary" type="button" [disabled]="!canSendEmail" (click)="sendEmail()">
+        {{ sendingEmail ? emailLoadingLabel : sendEmailLabel }}
+      </button>
     }
     @if (step === 'pages') {
-      <button mat-stroked-button type="button" (click)="backToCompose()">{{ backLabel }}</button>
       <button mat-flat-button color="primary" type="button" [disabled]="!canPublishFacebook" (click)="publishFacebook()">
         {{ facebookPublishLabel }}
       </button>
@@ -204,3 +274,12 @@
     <button mat-stroked-button type="button" (click)="close()">{{ closeLabel }}</button>
   </div>
 </sh-modal-form>
+
+<ng-template #facebookIcon>
+  <svg class="facebook-mark" viewBox="3.2 4.8 18.9 18.9" aria-hidden="true" focusable="false">
+    <path
+      fill="currentColor"
+      d="M9.101 23.691v-7.98H6.634v-3.667h2.467v-1.58c0-2.264.916-5.464 5.464-5.464l4.008.017v3.9h-2.91c-.477 0-1.149.238-1.149 1.252v1.875h4.059l-.475 3.667h-3.584v7.98h-5.413z"
+    />
+  </svg>
+</ng-template>

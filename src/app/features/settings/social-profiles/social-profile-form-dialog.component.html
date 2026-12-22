@@ -4,15 +4,21 @@
   } @else {
     <form [formGroup]="form" class="profile-form">
       <sh-filterable-select
+        subscriptSizing="dynamic"
         [label]="fieldPlatform"
         [options]="platformOptions"
         formControlName="platformId"
       />
-      <mat-form-field appearance="outline">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>{{ fieldName }}</mat-label>
         <input matInput formControlName="name" />
       </mat-form-field>
-      <mat-form-field appearance="outline">
+      <mat-form-field
+        appearance="outline"
+        subscriptSizing="dynamic"
+        class="profile-form__token"
+        [class.profile-form__token--hint]="!!editingId"
+      >
         <mat-label>{{ fieldToken }}</mat-label>
         <input matInput type="password" formControlName="accessToken" autocomplete="new-password" />
         @if (editingId) {
@@ -20,7 +26,7 @@
         }
       </mat-form-field>
       @if (editingId) {
-        <mat-checkbox formControlName="isActive">{{ fieldActive }}</mat-checkbox>
+        <mat-checkbox formControlName="isActive" class="profile-form__active">{{ fieldActive }}</mat-checkbox>
       }
     </form>
   }

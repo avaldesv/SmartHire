@@ -57,6 +57,10 @@ export class FeedbackDialogComponent {
     return this.data.type === 'success' ? this.continueLabel : this.understoodLabel;
   }
 
+  get hasChoiceActions(): boolean {
+    return !!this.data.confirmLabel && !!this.data.cancelLabel;
+  }
+
   close(confirmed = false): void {
     this.dialogRef.close(confirmed);
   }
